@@ -1,7 +1,7 @@
 {
   "name": "wellness",
   "private": true,
-  "version": "0.1.0",
+  "version": "2.0.0",
   "type": "module",
   "scripts": {
     "dev": "tsx --env-file=.env server.ts",
@@ -10,6 +10,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
+    "verify": "tsc --noEmit && vitest run",
+    "version:sync": "node scripts/sync-version.mjs",
     "android": "npx cap open android",
     "ios": "npx cap open ios",
     "sync": "npx cap sync"

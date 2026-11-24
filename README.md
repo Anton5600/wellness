@@ -1,20 +1,71 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# «Внутренний компас»
 
-# Run and deploy your AI Studio app
+Мобильное приложение для эмоционального самопознания: короткий микро-ввод состояния → векторная модель Плутчика → **одна** конкретная рекомендация на день (масло dōTERRA + минутная дыхательная практика).
 
-This contains everything you need to run your app locally.
+Продакшн-контур: <https://wellness-anton56.amvera.io>
 
-View your app in AI Studio: https://ai.studio/apps/d2cca559-d5d6-46d4-bfeb-7696862ce7d8
+## Стек
 
-## Run Locally
+| Слой | Технологии |
+|---|---|
+| Клиент | React 18, Vite 5, HashRouter, Tailwind, Recharts, framer-motion |
+| Нативно | Capacitor 8 (Android / iOS), Capgo (обновления веб-слоя) |
+| Сервер | Express 5 (`server.ts` → `dist/server.cjs`), Yandex SpeechKit (STT) |
+| Данные | Firebase Auth + Firestore (коллекции `emotionalGraph`, `plutchikProfiles`, `streaks`, `userOils`, `orders`, `oils`) |
+| LLM | DeepSeek (основной) → Gemini (резерв) → локальный шаблон |
+| Хостинг | Amvera (`amvera.yml`, Node 22, порт 3000) |
 
-**Prerequisites:**  Node.js
+Архитектура, методология и карта функций — в [`PROJECT_DEFENSE.md`](PROJECT_DEFENSE.md). Что реально реализовано и что устарело в документации — в [`ACTUAL_STATUS.md`](ACTUAL_STATUS.md).
 
+## Быстрый старт
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+```bash
+npm install
+cp .env.example .env      # заполнить значения (Firebase, ключи LLM, VK/Яндекс)
+npm run dev               # Express + API на http://localhost:3000
+```
+
+Без `.env` приложение всё равно соберётся: `firebaseConfig.ts` подставляет заглушки, а LLM-слой уходит в локальный шаблон.
+
+## Скрипты
+
+| Команда | Что делает |
+|---|---|
+| `npm run dev` | сервер + API через `tsx` с `.env` |
+| `npm test` | vitest, 255 тестов / 28 файлов |
+| `npm run verify` | `tsc --noEmit` + тесты (то же, что гоняет CI) |
+| `npm run build` | `vite build` + esbuild-бандл сервера в `dist/server.cjs` |
+| `npm start` | прод-запуск собранного сервера |
+| `npm run version:sync` | перенос версии из `package.json` в нативные проекты |
+| `npm run sync` / `npm run android` / `npm run ios` | Capacitor |
+
+## Версия приложения
+
+Единый источник — поле `version` в `package.json`. У нативных проектов свои копии, их синхронизирует скрипт:
+
+```bash
+npm run version:sync               # применить
+npm run version:sync -- --dry-run  # только показать diff
+npm run version:sync -- --code=8   # задать versionCode вручную
+```
+
+- `version` → `versionName` (Android) и `MARKETING_VERSION` (iOS);
+- `versionCode` / `CURRENT_PROJECT_VERSION` выводятся из semver: `major*10000 + minor*100 + patch` (`2.0.0` → `20000`);
+- `versionCode` может только расти: сторы не примут повтор или понижение.
+
+## Нативные проекты
+
+`android/` и `ios/` лежат в `.gitignore`: в `android/` около 490 МБ сборочных артефактов, версионировать их в git бессмысленно. На чистой машине проекты восстанавливаются из конфигурации Capacitor:
+
+```bash
+npx cap add android
+npx cap add ios
+npm run build && npm run sync
+npm run version:sync    # вернуть актуальные версии
+```
+
+Иконки и сплэши генерируются из `assets/` через `@capacitor/assets`; гайды по стору — [`APP_STORE_GUIDE.md`](APP_STORE_GUIDE.md), [`RUSTORE_GUIDE.md`](RUSTORE_GUIDE.md), по OTA-обновлениям — [`CAPGO_GUIDE.md`](CAPGO_GUIDE.md).
+
+## Проверки
+
+`.github/workflows/ci.yml` на каждый push в `main` и каждый pull request гоняет `npm ci` → `tsc --noEmit` → `npm test` → `npm run build`.
