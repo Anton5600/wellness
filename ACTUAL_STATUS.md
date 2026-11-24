@@ -60,6 +60,7 @@
 1. Единый чанк 2.07 МБ (596 КБ gzip): на Android WebView это заметный холодный старт. Нужен `React.lazy` по маршрутам + manualChunks для recharts/jspdf/html2canvas/firebase.
 2. ~~Три разные версии~~ — **закрыто 24.11.2026**: `package.json` = `2.0.0` — единый источник, `npm run version:sync` переносит его в `versionName`/`versionCode` (Android) и `MARKETING_VERSION`/`CURRENT_PROJECT_VERSION` (iOS); `versionCode` выводится как `major*10000+minor*100+patch` (сейчас `20000`).
 3. ~~`.env.example` рассинхронизирован~~ — **закрыто**: добавлены `DEEPSEEK_MODEL`, `YANDEX_CLIENT_ID`, `YANDEX_CLIENT_SECRET`, `VITE_YANDEX_CLIENT_ID`, файл разбит по группам.
+4. ~~`android/gradle/wrapper/gradle-wrapper.jar` был битым~~ — **закрыто 24.11.2026**: `gradlew` падал с `Invalid or corrupt jarfile` (файл 74 КБ вместо 43 КБ), wrapper перегенерирован через Gradle 8.14.3. Проверено сборкой: `assembleDebug` → `app-debug.apk` (67 МБ, `com.wellness.app`, versionCode `20000`, versionName `2.0.0`, minSdk 24, targetSdk 36).
 
 **P1 — качество и поддержка**
 4. Админ-аналитика на legacy `emotionHistory` — либо дочистить контур, либо оставить сознательно и записать это как решение.
