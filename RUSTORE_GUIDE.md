@@ -80,4 +80,4 @@
 
 *   **Иконка:** Чтобы изменить иконку приложения, замените файлы в папке `android/app/src/main/res/mipmap-*`.
 *   **Название:** Чтобы изменить название на экране телефона, отредактируйте файл `android/app/src/main/res/values/strings.xml`.
-*   **Обновления:** Чтобы выпустить обновление, измените версию в `android/app/build.gradle` (поля `versionCode` и `versionName`), снова соберите APK и загрузите новую версию в консоль RuStore.
+*   **Обновления:** Версия задаётся в одном месте — поле `version` в `package.json`. Чтобы выпустить обновление: поднимите версию (`npm version patch|minor|major --no-git-tag-version`), выполните `npm run version:sync` — он перенесёт `versionName` и `versionCode` в `android/app/build.gradle`, затем снова соберите APK и загрузите его в консоль RuStore. `versionCode` только растёт: `major*10000 + minor*100 + patch`.

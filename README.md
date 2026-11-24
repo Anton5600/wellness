@@ -55,13 +55,12 @@ npm run version:sync -- --code=8   # задать versionCode вручную
 
 ## Нативные проекты
 
-`android/` и `ios/` лежат в `.gitignore`: в `android/` около 490 МБ сборочных артефактов, версионировать их в git бессмысленно. На чистой машине проекты восстанавливаются из конфигурации Capacitor:
+Исходники `android/` и `ios/` версионируются в git: манифесты, gradle-конфиги, иконки и сплэши. Артефакты сборки — нет: их отсекают `android/.gitignore`, `ios/.gitignore` и правило `android/app/release/` в корневом `.gitignore`. Ключи подписи (`*.jks`, `*.keystore`) в репозиторий не попадают.
 
 ```bash
-npx cap add android
-npx cap add ios
-npm run build && npm run sync
-npm run version:sync    # вернуть актуальные версии
+npm run build && npm run sync   # скопировать web-сборку в нативные проекты
+npm run android                 # открыть Android Studio
+npm run ios                     # открыть Xcode
 ```
 
 Иконки и сплэши генерируются из `assets/` через `@capacitor/assets`; гайды по стору — [`APP_STORE_GUIDE.md`](APP_STORE_GUIDE.md), [`RUSTORE_GUIDE.md`](RUSTORE_GUIDE.md), по OTA-обновлениям — [`CAPGO_GUIDE.md`](CAPGO_GUIDE.md).

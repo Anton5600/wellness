@@ -65,7 +65,7 @@
 4. Админ-аналитика на legacy `emotionHistory` — либо дочистить контур, либо оставить сознательно и записать это как решение.
 5. ~~`PROJECT_DEFENSE.md` §10–§11 устарел~~ — **закрыто**: сверено с кодом, §10 и §11 переписаны.
 6. ~~Нет CI~~ — **закрыто**: `.github/workflows/ci.yml` (node 22, `npm ci` → `tsc --noEmit` → `npm test` → `npm run build`).
-7. `android/` и `ios/` в `.gitignore`: решение — оставить вне git (в `android/` ~490 МБ сборочных артефактов), нативные проекты восстанавливаются через `npx cap add android|ios` + `npm run sync` + `npm run version:sync` (описано в `README.md`). Если нужны ревью нативных диффов — отдельный срез: завести `android/` в git без `app/build/` и `.gradle/`.
+7. ~~`android/` и `ios/` в `.gitignore`~~ — **закрыто**: нативные исходники версионируются (57 файлов Android + 19 iOS), корневой `.gitignore` больше не прячет проекты целиком — артефакты отсекаются `android/.gitignore`, `ios/.gitignore` и правилом `android/app/release/`; из индекса убраны сборочные `baselineProfiles/*.dm` и `output-metadata.json`; `*.jks` / `*.keystore` исключены явно.
 
 **P2 — продуктовое**
 8. Бленды (день 21) не реализованы, хотя заявлены в UX-пути.
