@@ -13,6 +13,8 @@
     "verify": "tsc --noEmit && vitest run",
     "version:sync": "node scripts/sync-version.mjs",
     "images:optimize": "node scripts/optimize-cards.mjs",
+    "android:prepare": "npm run build && npx cap sync android",
+    "android:run": "npm run android:prepare && npx cap run android",
     "android": "npx cap open android",
     "ios": "npx cap open ios",
     "sync": "npx cap sync"

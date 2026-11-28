@@ -69,7 +69,7 @@ cd android && ./gradlew clean bundleRelease
 
 `clean` перед релизом обязателен: инкрементальная упаковка AGP дописывает новый APK поверх старого и оставляет мёртвое место (однажды так набежало 50 МБ при содержимом 20 МБ).
 
-Иконки и сплэши генерируются из `assets/` через `@capacitor/assets`; гайды по стору — [`APP_STORE_GUIDE.md`](APP_STORE_GUIDE.md), [`RUSTORE_GUIDE.md`](RUSTORE_GUIDE.md), по OTA-обновлениям — [`CAPGO_GUIDE.md`](CAPGO_GUIDE.md).
+Иконки и сплэши генерируются из `assets/` через `@capacitor/assets`; гайды по стору — [`APP_STORE_GUIDE.md`](APP_STORE_GUIDE.md), [`RUSTORE_GUIDE.md`](RUSTORE_GUIDE.md), по OTA-обновлениям — [`CAPGO_GUIDE.md`](CAPGO_GUIDE.md). Пошаговый запуск и проверка на устройстве — [`RUN_ANDROID.md`](RUN_ANDROID.md).
 
 ## Проверки
 
