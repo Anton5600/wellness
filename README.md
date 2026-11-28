@@ -37,6 +37,7 @@ npm run dev               # Express + API на http://localhost:3000
 | `npm run build` | `vite build` + esbuild-бандл сервера в `dist/server.cjs` |
 | `npm start` | прод-запуск собранного сервера |
 | `npm run version:sync` | перенос версии из `package.json` в нативные проекты |
+| `npm run images:optimize` | PNG арта карт → WebP (идемпотентно, −92 % веса) |
 | `npm run sync` / `npm run android` / `npm run ios` | Capacitor |
 
 ## Версия приложения
@@ -61,7 +62,12 @@ npm run version:sync -- --code=8   # задать versionCode вручную
 npm run build && npm run sync   # скопировать web-сборку в нативные проекты
 npm run android                 # открыть Android Studio
 npm run ios                     # открыть Xcode
+
+# релизный APK/AAB — только из чистой сборки:
+cd android && ./gradlew clean bundleRelease
 ```
+
+`clean` перед релизом обязателен: инкрементальная упаковка AGP дописывает новый APK поверх старого и оставляет мёртвое место (однажды так набежало 50 МБ при содержимом 20 МБ).
 
 Иконки и сплэши генерируются из `assets/` через `@capacitor/assets`; гайды по стору — [`APP_STORE_GUIDE.md`](APP_STORE_GUIDE.md), [`RUSTORE_GUIDE.md`](RUSTORE_GUIDE.md), по OTA-обновлениям — [`CAPGO_GUIDE.md`](CAPGO_GUIDE.md).
 
