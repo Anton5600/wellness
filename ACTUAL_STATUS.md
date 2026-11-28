@@ -57,10 +57,15 @@
 ## 6. Техдолг с приоритетом
 
 **P0 — влияет на релиз**
-1. Единый чанк 2.07 МБ (596 КБ gzip): на Android WebView это заметный холодный старт. Нужен `React.lazy` по маршрутам + manualChunks для recharts/jspdf/html2canvas/firebase.
-2. ~~Три разные версии~~ — **закрыто 24.11.2026**: `package.json` = `2.0.0` — единый источник, `npm run version:sync` переносит его в `versionName`/`versionCode` (Android) и `MARKETING_VERSION`/`CURRENT_PROJECT_VERSION` (iOS); `versionCode` выводится как `major*10000+minor*100+patch` (сейчас `20000`).
-3. ~~`.env.example` рассинхронизирован~~ — **закрыто**: добавлены `DEEPSEEK_MODEL`, `YANDEX_CLIENT_ID`, `YANDEX_CLIENT_SECRET`, `VITE_YANDEX_CLIENT_ID`, файл разбит по группам.
-4. ~~`android/gradle/wrapper/gradle-wrapper.jar` был битым~~ — **закрыто 24.11.2026**: `gradlew` падал с `Invalid or corrupt jarfile` (файл 74 КБ вместо 43 КБ), wrapper перегенерирован через Gradle 8.14.3. Проверено сборкой: `assembleDebug` → `app-debug.apk` (67 МБ, `com.wellness.app`, versionCode `20000`, versionName `2.0.0`, minSdk 24, targetSdk 36).
+1. ~~Единый чанк 2.07 МБ~~ — **закрыто 28.11.2026**: `React.lazy` на 22 экрана + `manualChunks` (firebase / charts / pdf / motion). Главный чанк 2 076 кБ → **218 кБ**; recharts и jspdf грузятся только при входе в «Динамику» (`charts` 497 кБ, `pdf` 756 кБ — ленивые).
+2. **Вес картинок — 56 МБ PNG в сборке** (главная причина APK на 67 МБ):
+   - `public/cards/` — 20 файлов, **39.7 МБ**, скопированы в `dist/cards/` как статика, но **на них нет ни одной ссылки** в коде (0 совпадений по `cards/` в ts/tsx/html/json/md и в `server.ts`);
+   - `src/assets/cards/` — те же 20 карт, 736×1308 PNG, **16 МБ**, уже сжаты сборщиком в `dist/assets`.
+   Лечение: убрать `public/cards` из сборки (в `dist` минус 40 МБ) и перевести используемые карты в WebP/AVIF ~1200 px (16 МБ → ~2 МБ).
+3. ~~Три разные версии~~ — **закрыто 24.11.2026**: `package.json` = `2.0.0` — единый источник, `npm run version:sync` переносит его в `versionName`/`versionCode` (Android) и `MARKETING_VERSION`/`CURRENT_PROJECT_VERSION` (iOS); `versionCode` выводится как `major*10000+minor*100+patch` (сейчас `20000`).
+4. ~~`.env.example` рассинхронизирован~~ — **закрыто**: добавлены `DEEPSEEK_MODEL`, `YANDEX_CLIENT_ID`, `YANDEX_CLIENT_SECRET`, `VITE_YANDEX_CLIENT_ID`, файл разбит по группам.
+5. ~~`android/gradle/wrapper/gradle-wrapper.jar` был битым~~ — **закрыто 24.11.2026**: `gradlew` падал с `Invalid or corrupt jarfile` (файл 74 КБ вместо 43 КБ), wrapper перегенерирован через Gradle 8.14.3. Проверено сборкой: `assembleDebug` → `app-debug.apk` (67 МБ, `com.wellness.app`, versionCode `20000`, versionName `2.0.0`, minSdk 24, targetSdk 36).
+6. **Ключ подписи в публичном репозитории**: `wellness_key_rustore` (PKCS#12) закоммичен с первого коммита, репозиторий публичный. Смену ключа отложили сознательно 28.11.2026 — приложение опубликовано в RuStore (v7), ротация требует поддержки RuStore. До ротации релизы подписываются этим ключом.
 
 **P1 — качество и поддержка**
 4. Админ-аналитика на legacy `emotionHistory` — либо дочистить контур, либо оставить сознательно и записать это как решение.
@@ -78,8 +83,9 @@
 | Срез | Что делаем | Оценка | Риск |
 |---|---|---|---|
 | **A. Релизная гигиена** ✅ | `.env.example` ⇄ код; версии (`package.json` / `versionName` / `versionCode`) и `npm run version:sync`; README; CI; `PROJECT_DEFENSE.md` §10–§11 | сделано 24.11.2026 | низкий |
-| **B. Code-splitting** | `React.lazy` на тяжёлые экраны (Progress, Cabinet, Admin*, Wearables), `manualChunks`; замер «до/после» по `dist/assets` | 1 заход | средний (маршруты) |
+| **B. Code-splitting** ✅ | `React.lazy` на 22 экрана + `manualChunks` (firebase / charts / pdf / motion); главный чанк 2 076 → 218 кБ | сделано 28.11.2026 | средний (маршруты) |
+| **B2. Вес картинок** | убрать неиспользуемые `public/cards` (39.7 МБ) из сборки, перевести используемые карты в WebP ~1200 px (16 МБ → ~2 МБ); ожидаемый APK ~10–12 МБ вместо 67 | 1 заход | низкий (нужна проверка вида карт) |
 | **C. Legacy-контур** | Перевести `AdminScreen` на `emotionalGraph` или зафиксировать legacy как осознанное решение + пометить `@deprecated` | 1 заход | средний |
 | **D. Wearables / бленды** | Решить судьбу готового, но недостижимого кода: подключить маршрут и навигацию либо удалить | 1 заход | средний |
 
-Рекомендация: срез **A** закрыт 24.11.2026, следующий — **B** (код-сплиттинг): самый ощутимый для пользователя эффект.
+Рекомендация: срезы **A** и **B** закрыты (24–28.11.2026). Следующий по эффекту — **B2**: 56 МБ картинок в сборке при 2.2 МБ JS, то есть 96 % веса APK — это картинки, а не код.

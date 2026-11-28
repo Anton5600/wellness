@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { Suspense, lazy, useState, useEffect, useCallback } from 'react';
 import { HashRouter, Routes, Route, Navigate, Outlet, useNavigate, useLocation } from 'react-router-dom';
 import { App as CapacitorApp } from '@capacitor/app';
 import { AuthProvider, useAuth } from './context/AuthContext';
@@ -7,30 +7,33 @@ import { ThemeProvider } from './context/ThemeContext';
 import { CartProvider } from './context/CartContext';
 import SignInScreen from './screens/SignInScreen';
 import DashboardScreen from './screens/DashboardScreen';
-import QuizQuestionScreen from './screens/QuizQuestionScreen';
-import QuizResultScreen from './screens/QuizResultScreen';
-import RitualSetupScreen from './screens/RitualSetupScreen';
-import OnboardingResultScreen from './screens/OnboardingResultScreen';
-import HistoryScreen from './screens/HistoryScreen';
-import ProgressScreen from './screens/ProgressScreen';
 import OnboardingScreen from './screens/OnboardingScreen';
-import ProfileScreen from './screens/ProfileScreen';
-import SecurityScreen from './screens/SecurityScreen';
 import LockScreen from './screens/LockScreen';
-import NotificationsScreen from './screens/NotificationsScreen';
-import CheckInScreen from './screens/CheckInScreen';
-import EntryBridgeScreen from './screens/EntryBridgeScreen';
-import ResourcesScreen from './screens/ResourcesScreen';
-import PracticeScreen from './screens/PracticeScreen';
-import VerifyEmailScreen from './screens/VerifyEmailScreen';
-import CabinetScreen from './screens/CabinetScreen';
-import AdminScreen from './screens/AdminScreen';
-import AdminOilsScreen from './screens/AdminOilsScreen';
-import AdminOrdersScreen from './screens/AdminOrdersScreen';
-import AdminCardsScreen from './screens/AdminCardsScreen';
-import CartScreen from './screens/CartScreen';
-import SymbolsDictionaryScreen from './screens/SymbolsDictionaryScreen';
-import LegalScreen from './screens/LegalScreen';
+
+// Тяжёлые экраны грузим по требованию: главный бандл меньше, холодный старт на Android быстрее.
+// Eager остаются только те, что видны на входе: дашборд, вход, онбординг и PIN-лок.
+const QuizQuestionScreen = lazy(() => import('./screens/QuizQuestionScreen'));
+const QuizResultScreen = lazy(() => import('./screens/QuizResultScreen'));
+const RitualSetupScreen = lazy(() => import('./screens/RitualSetupScreen'));
+const OnboardingResultScreen = lazy(() => import('./screens/OnboardingResultScreen'));
+const HistoryScreen = lazy(() => import('./screens/HistoryScreen'));
+const ProgressScreen = lazy(() => import('./screens/ProgressScreen'));
+const ProfileScreen = lazy(() => import('./screens/ProfileScreen'));
+const SecurityScreen = lazy(() => import('./screens/SecurityScreen'));
+const NotificationsScreen = lazy(() => import('./screens/NotificationsScreen'));
+const CheckInScreen = lazy(() => import('./screens/CheckInScreen'));
+const EntryBridgeScreen = lazy(() => import('./screens/EntryBridgeScreen'));
+const ResourcesScreen = lazy(() => import('./screens/ResourcesScreen'));
+const PracticeScreen = lazy(() => import('./screens/PracticeScreen'));
+const VerifyEmailScreen = lazy(() => import('./screens/VerifyEmailScreen'));
+const CabinetScreen = lazy(() => import('./screens/CabinetScreen'));
+const AdminScreen = lazy(() => import('./screens/AdminScreen'));
+const AdminOilsScreen = lazy(() => import('./screens/AdminOilsScreen'));
+const AdminOrdersScreen = lazy(() => import('./screens/AdminOrdersScreen'));
+const AdminCardsScreen = lazy(() => import('./screens/AdminCardsScreen'));
+const CartScreen = lazy(() => import('./screens/CartScreen'));
+const SymbolsDictionaryScreen = lazy(() => import('./screens/SymbolsDictionaryScreen'));
+const LegalScreen = lazy(() => import('./screens/LegalScreen'));
 import { myTrackerService } from './services/myTrackerService';
 import { compassService } from './services/compassService';
 import { checkPlutchikProfile } from './services/firestoreService';
@@ -118,6 +121,13 @@ const App: React.FC = () => {
 
 const GateSpinner: React.FC = () => (
   <div className="flex min-h-[100dvh] items-center justify-center bg-background-light dark:bg-background-dark">
+    <div className="size-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+  </div>
+);
+
+/** Заглушка на время загрузки ленивого экрана: без полноэкранной вспышки фона. */
+const ScreenFallback: React.FC = () => (
+  <div className="flex min-h-[60dvh] items-center justify-center">
     <div className="size-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
   </div>
 );
@@ -300,50 +310,52 @@ const AppRoutes: React.FC = () => {
   return (
     <HashRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
       <BackButtonHandler />
-      <Routes>
-        <Route path="/legal/:documentType" element={<LegalScreen />} />
-        {user ? (
-          <>
-            {/* Онбординг нового пользователя: ритуалы → квиз Плутчика → результат.
-                Обёрнут в RequireNoOnboarding: если профиль уже есть — сразу на дашборд. */}
-            <Route element={<RequireNoOnboarding />}>
-              <Route path="/rituals" element={<RitualSetupScreen />} />
-              <Route path="/quiz" element={<QuizQuestionScreen />} />
-              <Route path="/onboarding-result" element={<OnboardingResultScreen />} />
-            </Route>
-            <Route path="/verify-email" element={<VerifyEmailScreen />} />
+      <Suspense fallback={<ScreenFallback />}>
+        <Routes>
+          <Route path="/legal/:documentType" element={<LegalScreen />} />
+          {user ? (
+            <>
+              {/* Онбординг нового пользователя: ритуалы → квиз Плутчика → результат.
+                  Обёрнут в RequireNoOnboarding: если профиль уже есть — сразу на дашборд. */}
+              <Route element={<RequireNoOnboarding />}>
+                <Route path="/rituals" element={<RitualSetupScreen />} />
+                <Route path="/quiz" element={<QuizQuestionScreen />} />
+                <Route path="/onboarding-result" element={<OnboardingResultScreen />} />
+              </Route>
+              <Route path="/verify-email" element={<VerifyEmailScreen />} />
 
-            {/* Основное приложение (доступно после онбординга) */}
-            <Route element={<RequireOnboarding />}>
-              <Route path="/" element={<DashboardScreen />} />
-              <Route path="/result" element={<QuizResultScreen />} />
-              <Route path="/history" element={<HistoryScreen />} />
-              <Route path="/progress" element={<ProgressScreen />} />
-              <Route path="/cabinet" element={<CabinetScreen />} />
-              <Route path="/cart" element={<CartScreen />} />
-              <Route path="/profile" element={<ProfileScreen />} />
-              <Route path="/security" element={<SecurityScreen />} />
-              <Route path="/notifications" element={<NotificationsScreen />} />
-              <Route path="/check-in" element={<CheckInScreen />} />
-              <Route path="/entry" element={<EntryBridgeScreen />} />
-              <Route path="/resources" element={<ResourcesScreen />} />
-              <Route path="/practice/:id" element={<PracticeScreen />} />
-              <Route path="/admin" element={<AdminScreen />} />
-              <Route path="/admin-oils" element={<AdminOilsScreen />} />
-              <Route path="/admin-orders" element={<AdminOrdersScreen />} />
-              <Route path="/admin-cards" element={<AdminCardsScreen />} />
-              <Route path="/symbols-dictionary" element={<SymbolsDictionaryScreen />} />
-              <Route path="*" element={<Navigate to="/" />} />
-            </Route>
-          </>
-        ) : (
-          <>
-            <Route path="/onboarding" element={<OnboardingScreen />} />
-            <Route path="/signin" element={<SignInScreen />} />
-            <Route path="*" element={<Navigate to="/onboarding" />} />
-          </>
-        )}
-      </Routes>
+              {/* Основное приложение (доступно после онбординга) */}
+              <Route element={<RequireOnboarding />}>
+                <Route path="/" element={<DashboardScreen />} />
+                <Route path="/result" element={<QuizResultScreen />} />
+                <Route path="/history" element={<HistoryScreen />} />
+                <Route path="/progress" element={<ProgressScreen />} />
+                <Route path="/cabinet" element={<CabinetScreen />} />
+                <Route path="/cart" element={<CartScreen />} />
+                <Route path="/profile" element={<ProfileScreen />} />
+                <Route path="/security" element={<SecurityScreen />} />
+                <Route path="/notifications" element={<NotificationsScreen />} />
+                <Route path="/check-in" element={<CheckInScreen />} />
+                <Route path="/entry" element={<EntryBridgeScreen />} />
+                <Route path="/resources" element={<ResourcesScreen />} />
+                <Route path="/practice/:id" element={<PracticeScreen />} />
+                <Route path="/admin" element={<AdminScreen />} />
+                <Route path="/admin-oils" element={<AdminOilsScreen />} />
+                <Route path="/admin-orders" element={<AdminOrdersScreen />} />
+                <Route path="/admin-cards" element={<AdminCardsScreen />} />
+                <Route path="/symbols-dictionary" element={<SymbolsDictionaryScreen />} />
+                <Route path="*" element={<Navigate to="/" />} />
+              </Route>
+            </>
+          ) : (
+            <>
+              <Route path="/onboarding" element={<OnboardingScreen />} />
+              <Route path="/signin" element={<SignInScreen />} />
+              <Route path="*" element={<Navigate to="/onboarding" />} />
+            </>
+          )}
+        </Routes>
+      </Suspense>
     </HashRouter>
   );
 };
