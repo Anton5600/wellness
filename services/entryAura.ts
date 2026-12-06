@@ -1,17 +1,17 @@
 /**
- * «Аура дня» для экрана «Утренний мост»: мягкая заливка, которая меняется каждый день,
- * но остаётся спокойной — высокая светлота, умеренная насыщенность.
+ * «Аура дня» для экрана «Утренний мост».
  *
- * Цвет выводится детерминированно из даты (UTC-день), а не из случайности:
- *  - в один и тот же день фон всегда один и тот же (перезагрузка, другое устройство);
- *  - на следующий день — другой оттенок;
- *  - шаг по hue — «золотой угол» (137.5°), поэтому соседние дни далеко расходятся
- *    по спектру, а полный круг занимает ~2.6 года без повторов подряд.
+ * Два слоя:
+ *  1. `getDailyAura` — базовая мягкая палитра, своя на каждую дату (детерминированно
+ *     от UTC-дня). Используется как фон колонки и как подложка под пятна.
+ *  2. `getAuraScene` — сцена для анимированного фона: несколько крупных цветовых пятен,
+ *     которые медленно двигаются и перекрёстно проявляются. Цвета и геометрия выводятся
+ *     из той же даты, поэтому «картинка дня» стабильна, а движение — бесконечное.
  *
- * Функции чистые, без DOM: их удобно проверять тестами.
+ * Функции чистые, без DOM: проверяются тестами.
  */
 
-/** Шаг по цветовому кругу: соседние дни не похожи, но распределение равномерное. */
+/** Шаг по цветовому кругу: соседние дни не похожи, распределение равномерное. */
 const GOLDEN_ANGLE = 137.508;
 
 const DAY_MS = 86_400_000;
@@ -34,7 +34,40 @@ export interface DailyAura {
   dark: AuraPalette;
 }
 
+/** Одно цветовое пятно: цвет задаётся относительно оттенка дня. */
+export interface AuraBlob {
+  /** Сдвиг оттенка относительно дня, градусы. */
+  hueOffset: number;
+  /** Насыщенность, %. */
+  saturation: number;
+  /** Светлота, %. */
+  lightness: number;
+  /** Непрозрачность в пике «дыхания». */
+  alpha: number;
+  /** Размер в % от ширины экрана (пятно больше экрана, чтобы край не читался). */
+  size: number;
+  /** Левый край пятна, % от ширины родителя. */
+  left: number;
+  /** Верхний край пятна, % от высоты родителя. */
+  top: number;
+  /** Длительность дрейфа, с. */
+  duration: number;
+  /** Задержка анимации (отрицательная — чтобы пятна не стартовали синхронно). */
+  delay: number;
+  /** Вариант траектории из CSS (`aura-drift-a|b|c`). */
+  variant: 'a' | 'b' | 'c';
+}
+
+export interface AuraScene {
+  /** Базовая подложка: почти чёрная в тёмной теме, пастельная — в светлой. */
+  base: string;
+  hue: number;
+  blobs: AuraBlob[];
+}
+
 const clampHue = (hue: number): number => ((hue % 360) + 360) % 360;
+
+const round = (value: number): number => Math.round(value * 10) / 10;
 
 /** Номер дня от эпохи Unix — база для детерминированного оттенка. */
 const dayNumber = (date: string): number => {
@@ -68,10 +101,56 @@ export const getDailyAura = (date: string): DailyAura => {
   };
 };
 
-const round = (value: number): number => Math.round(value * 10) / 10;
-
 /** CSS-градиент на весь экран: диагональ сверху вниз, как мягкий рассвет. */
 export const auraGradient = (aura: DailyAura, dark: boolean): string => {
   const palette = dark ? aura.dark : aura.light;
   return `linear-gradient(165deg, ${palette.from} 0%, ${palette.to} 100%)`;
+};
+
+/** Детерминированный «шум» 0..1 из двух чисел — чтобы форма дня отличалась от соседних. */
+const wobble = (a: number, b: number): number => {
+  const x = Math.sin(a * 12.9898 + b * 78.233) * 43758.5453;
+  return x - Math.floor(x);
+};
+
+/**
+ * Сцена анимированного фона: тёмная тема повторяет настроение «Яндекс.Музыки» —
+ * почти чёрная подложка и три крупных насыщенных пятна; светлая — те же пятна,
+ * но пастельные и полупрозрачные, чтобы текст оставался читаемым.
+ */
+export const getAuraScene = (aura: DailyAura, dark: boolean): AuraScene => {
+  const day = dayNumber(aura.date);
+  const base = dark
+    ? `radial-gradient(120% 92% at 50% 34%, hsl(${round(aura.hue)}, 52%, 22%) 0%, hsl(${round(aura.hue)}, 42%, 11%) 46%, #04040a 76%)`
+    : `linear-gradient(165deg, ${aura.light.from} 0%, ${aura.light.to} 100%)`;
+
+  const spec = dark
+    ? { saturation: 78, lightness: 48, alpha: 0.7, sizeMin: 110, sizeMax: 150 }
+    : { saturation: 64, lightness: 76, alpha: 0.45, sizeMin: 120, sizeMax: 165 };
+
+  const offsets = [0, 42, -48];
+  const variants: Array<'a' | 'b' | 'c'> = ['a', 'b', 'c'];
+
+  const blobs: AuraBlob[] = offsets.map((hueOffset, index) => {
+    const spread = wobble(day + index, index + 1);
+    const size = round(spec.sizeMin + spread * (spec.sizeMax - spec.sizeMin));
+    // Пятно позиционируется левым верхним углом, поэтому центр переводим в угол.
+    const centerX = 50 + (spread - 0.5) * 40;
+    const centerY = 46 + (wobble(day, index + 7) - 0.5) * 30;
+
+    return {
+      hueOffset,
+      saturation: spec.saturation,
+      lightness: round(spec.lightness + (index - 1) * 4),
+      alpha: round(spec.alpha - index * 0.07),
+      size,
+      left: round(centerX - size / 2),
+      top: round(centerY - size / 2),
+      duration: 34 + index * 7,
+      delay: -index * 9,
+      variant: variants[index],
+    };
+  });
+
+  return { base, hue: round(aura.hue), blobs };
 };

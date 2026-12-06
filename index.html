@@ -98,6 +98,46 @@
       .practice-letter {
         will-change: transform, opacity, filter;
       }
+      /* Аура дня: крупные цветовые пятна медленно дышат и перетекают друг в друга.
+         Анимируем только transform и opacity — они уходят на композитор и не вызывают
+         перерисовку градиента (это важно для WebView на телефоне). */
+      @keyframes aura-drift-a {
+        0%   { transform: translate3d(-7%, -5%, 0) scale(1); }
+        50%  { transform: translate3d(8%, 6%, 0) scale(1.18); }
+        100% { transform: translate3d(-7%, -5%, 0) scale(1); }
+      }
+      @keyframes aura-drift-b {
+        0%   { transform: translate3d(8%, 3%, 0) scale(1.1); }
+        50%  { transform: translate3d(-9%, -6%, 0) scale(0.9); }
+        100% { transform: translate3d(8%, 3%, 0) scale(1.1); }
+      }
+      @keyframes aura-drift-c {
+        0%   { transform: translate3d(-5%, 8%, 0) scale(0.94); }
+        50%  { transform: translate3d(6%, -9%, 0) scale(1.22); }
+        100% { transform: translate3d(-5%, 8%, 0) scale(0.94); }
+      }
+      @keyframes aura-breathe {
+        0%, 100% { opacity: 0.55; }
+        50%      { opacity: 1; }
+      }
+      .aura-blob {
+        position: absolute;
+        border-radius: 9999px;
+        pointer-events: none;
+        will-change: transform, opacity;
+        animation-timing-function: ease-in-out;
+        animation-iteration-count: infinite;
+        animation-direction: alternate;
+      }
+      .aura-blob-0 { animation-name: aura-drift-a, aura-breathe; }
+      .aura-blob-1 { animation-name: aura-drift-b, aura-breathe; }
+      .aura-blob-2 { animation-name: aura-drift-c, aura-breathe; }
+      @media (prefers-reduced-motion: reduce) {
+        .aura-blob {
+          animation: none;
+          opacity: 0.85;
+        }
+      }
     </style>
 </head>
   <body>

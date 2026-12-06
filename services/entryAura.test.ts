@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { auraGradient, getDailyAura } from './entryAura';
+import { auraGradient, getAuraScene, getDailyAura } from './entryAura';
 
 const LIGHTNESS = /,\s*(\d+(?:\.\d+)?)%\)/;
 
@@ -62,6 +62,55 @@ describe('getDailyAura', () => {
 
   it('некорректная дата не роняет расчёт', () => {
     expect(() => getDailyAura('не-дата')).not.toThrow();
+  });
+});
+
+describe('getAuraScene', () => {
+  it('детерминирована для одной даты', () => {
+    expect(getAuraScene(getDailyAura('2026-12-06'), true)).toEqual(getAuraScene(getDailyAura('2026-12-06'), true));
+  });
+
+  it('даёт три пятна с разными оттенками', () => {
+    const scene = getAuraScene(getDailyAura('2026-12-06'), true);
+    expect(scene.blobs).toHaveLength(3);
+    expect(new Set(scene.blobs.map((blob) => blob.hueOffset)).size).toBe(3);
+  });
+
+  it('пятна больше экрана и перекрывают его центр', () => {
+    const scene = getAuraScene(getDailyAura('2026-12-06'), true);
+    for (const blob of scene.blobs) {
+      expect(blob.size).toBeGreaterThanOrEqual(100);
+      expect(blob.size).toBeLessThanOrEqual(170);
+      // центр пятна должен попадать в кадр
+      const centerX = blob.left + blob.size / 2;
+      const centerY = blob.top + blob.size / 2;
+      expect(centerX).toBeGreaterThan(0);
+      expect(centerX).toBeLessThan(100);
+      expect(centerY).toBeGreaterThan(0);
+      expect(centerY).toBeLessThan(100);
+    }
+  });
+
+  it('непрозрачность в допустимых пределах и убывает от первого пятна к третьему', () => {
+    const scene = getAuraScene(getDailyAura('2026-12-06'), true);
+    const alphas = scene.blobs.map((blob) => blob.alpha);
+    for (const alpha of alphas) {
+      expect(alpha).toBeGreaterThan(0);
+      expect(alpha).toBeLessThan(1);
+    }
+    expect(alphas[0]).toBeGreaterThan(alphas[2]);
+  });
+
+  it('тёмная тема — тёмная подложка, светлая — пастельный градиент', () => {
+    const aura = getDailyAura('2026-12-06');
+    expect(getAuraScene(aura, true).base).toContain('radial-gradient');
+    expect(getAuraScene(aura, false).base).toContain('linear-gradient');
+  });
+
+  it('форма дня отличается от соседней', () => {
+    const a = getAuraScene(getDailyAura('2026-12-06'), true).blobs.map((b) => `${b.size}:${b.left}:${b.top}`);
+    const b = getAuraScene(getDailyAura('2026-12-07'), true).blobs.map((b) => `${b.size}:${b.left}:${b.top}`);
+    expect(a).not.toEqual(b);
   });
 });
 

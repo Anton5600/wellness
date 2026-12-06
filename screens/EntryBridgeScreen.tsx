@@ -10,7 +10,8 @@ import {
 } from '../services/recommendation/entry';
 import { PRACTICE_BY_ID } from '../data/practices';
 import { EveningFeedback } from '../types';
-import { auraGradient, getDailyAura } from '../services/entryAura';
+import { getAuraScene, getDailyAura } from '../services/entryAura';
+import { AuraBackdrop } from '../components/AuraBackdrop';
 import { useIsDarkTheme } from '../hooks/useIsDarkTheme';
 
 const FEEDBACK_OPTIONS: Array<{ value: EveningFeedback; label: string; icon: string }> = [
@@ -52,12 +53,13 @@ const EntryBridgeScreen: React.FC = () => {
     return () => { cancelled = true; };
   }, [uid]);
 
-  // Аура дня: мягкая заливка, своя на каждую дату. Считаем до раннего return,
-  // чтобы не нарушать порядок хуков и показать цвет уже на спиннере загрузки.
+  // Аура дня: своя на каждую дату. Считаем до раннего return, чтобы не нарушать
+  // порядок хуков и показать цвет уже на спиннере загрузки.
   const isDark = useIsDarkTheme();
   const aura = useMemo(() => getDailyAura(compassService.getTodayDateStr()), []);
   const palette = isDark ? aura.dark : aura.light;
-  const background = useMemo(() => auraGradient(aura, isDark), [aura, isDark]);
+  const scene = useMemo(() => getAuraScene(aura, isDark), [aura, isDark]);
+  const background = scene.base;
 
   // Колонка приложения ограничена 430px: отдаём градиент наружу через CSS-переменную,
   // чтобы заливка занимала весь экран, а не только центральную колонку.
@@ -129,6 +131,9 @@ const EntryBridgeScreen: React.FC = () => {
       // одним и тем же полотном, поэтому на стыке нет шва.
       style={{ background, backgroundAttachment: 'fixed' }}
     >
+      {/* Живой фон: крупные пятна дрейфуют и перекрёстно проявляются (как в плеере). */}
+      <AuraBackdrop scene={scene} />
+
       {/* Тёплый свет разливается от центра (вчера был критический пульс). */}
       {decision.warmBackground && (
         <motion.div
@@ -142,7 +147,7 @@ const EntryBridgeScreen: React.FC = () => {
       )}
 
       {/* Ритуал входа: точка мягко раскрывается в круг. Контекст: свечение / частицы. */}
-      <div className="mb-6 flex justify-center">
+      <div className="relative z-10 mb-6 flex justify-center">
         <motion.div
           className="relative size-20"
           initial={{ opacity: 0 }}
@@ -173,7 +178,7 @@ const EntryBridgeScreen: React.FC = () => {
         </motion.div>
       </div>
 
-      <div className="space-y-6">
+      <div className="relative z-10 space-y-6">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
