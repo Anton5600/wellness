@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
@@ -10,6 +10,8 @@ import {
 } from '../services/recommendation/entry';
 import { PRACTICE_BY_ID } from '../data/practices';
 import { EveningFeedback } from '../types';
+import { auraGradient, getDailyAura } from '../services/entryAura';
+import { useIsDarkTheme } from '../hooks/useIsDarkTheme';
 
 const FEEDBACK_OPTIONS: Array<{ value: EveningFeedback; label: string; icon: string }> = [
   { value: 'better', label: 'Помогло', icon: 'thumb_up' },
@@ -50,9 +52,26 @@ const EntryBridgeScreen: React.FC = () => {
     return () => { cancelled = true; };
   }, [uid]);
 
+  // Аура дня: мягкая заливка, своя на каждую дату. Считаем до раннего return,
+  // чтобы не нарушать порядок хуков и показать цвет уже на спиннере загрузки.
+  const isDark = useIsDarkTheme();
+  const aura = useMemo(() => getDailyAura(compassService.getTodayDateStr()), []);
+  const palette = isDark ? aura.dark : aura.light;
+  const background = useMemo(() => auraGradient(aura, isDark), [aura, isDark]);
+
+  // Колонка приложения ограничена 430px: отдаём градиент наружу через CSS-переменную,
+  // чтобы заливка занимала весь экран, а не только центральную колонку.
+  useEffect(() => {
+    const root = document.documentElement;
+    root.style.setProperty('--entry-aura', background);
+    return () => {
+      root.style.removeProperty('--entry-aura');
+    };
+  }, [background]);
+
   if (!ctx) {
     return (
-      <div className="flex min-h-[100dvh] items-center justify-center bg-background-light dark:bg-background-dark">
+      <div className="flex min-h-[100dvh] items-center justify-center" style={{ background }}>
         <div className="size-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
       </div>
     );
@@ -105,11 +124,10 @@ const EntryBridgeScreen: React.FC = () => {
 
   return (
     <div
-      className={`relative overflow-hidden flex min-h-[100dvh] flex-col justify-center px-6 py-10 ${
-        decision.warmBackground
-          ? 'bg-gradient-to-b from-amber-50 to-background-light dark:from-amber-500/10 dark:to-background-dark'
-          : 'bg-background-light dark:bg-background-dark'
-      }`}
+      className="relative overflow-hidden flex min-h-[100dvh] flex-col justify-center px-6 py-10"
+      // `fixed` держит градиент в координатах экрана: колонка и внешний фон красятся
+      // одним и тем же полотном, поэтому на стыке нет шва.
+      style={{ background, backgroundAttachment: 'fixed' }}
     >
       {/* Тёплый свет разливается от центра (вчера был критический пульс). */}
       {decision.warmBackground && (
@@ -137,8 +155,8 @@ const EntryBridgeScreen: React.FC = () => {
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 1.1, ease: 'easeOut' }}
             style={{
-              background: 'radial-gradient(circle, rgba(152,194,129,0.55), rgba(152,194,129,0) 70%)',
-              boxShadow: streakGlow ? '0 0 28px 8px rgba(152,194,129,0.35)' : undefined,
+              background: `radial-gradient(circle, ${palette.glow}, transparent 70%)`,
+              boxShadow: streakGlow ? `0 0 28px 8px ${palette.glow}` : undefined,
             }}
           />
           {isUnlockDay &&
