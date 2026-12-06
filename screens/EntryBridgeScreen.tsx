@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
@@ -62,18 +62,23 @@ const EntryBridgeScreen: React.FC = () => {
   const background = scene.base;
 
   // Колонка приложения ограничена 430px: отдаём градиент наружу через CSS-переменную,
-  // чтобы заливка занимала весь экран, а не только центральную колонку.
-  useEffect(() => {
+  // а саму колонку на время экрана делаем прозрачной. Красит ровно один слой — иначе
+  // внешний фон, колонка и пятна дают на стыке чёткую границу.
+  // Layout-эффект: колонка должна стать прозрачной до первой отрисовки, иначе на тёмной
+  // теме успевает мигнуть белая полоса.
+  useLayoutEffect(() => {
     const root = document.documentElement;
+    root.classList.add('entry-aura');
     root.style.setProperty('--entry-aura', background);
     return () => {
+      root.classList.remove('entry-aura');
       root.style.removeProperty('--entry-aura');
     };
   }, [background]);
 
   if (!ctx) {
     return (
-      <div className="flex min-h-[100dvh] items-center justify-center" style={{ background }}>
+      <div className="flex min-h-[100dvh] items-center justify-center">
         <div className="size-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
       </div>
     );
@@ -125,13 +130,9 @@ const EntryBridgeScreen: React.FC = () => {
   );
 
   return (
-    <div
-      className="relative overflow-hidden flex min-h-[100dvh] flex-col justify-center px-6 py-10"
-      // `fixed` держит градиент в координатах экрана: колонка и внешний фон красятся
-      // одним и тем же полотном, поэтому на стыке нет шва.
-      style={{ background, backgroundAttachment: 'fixed' }}
-    >
-      {/* Живой фон: крупные пятна дрейфуют и перекрёстно проявляются (как в плеере). */}
+    <div className="relative overflow-hidden flex min-h-[100dvh] flex-col justify-center px-6 py-10">
+      {/* Живой фон: крупные пятна дрейфуют и перекрёстно проявляются (как в плеере).
+          Подложку рисует внешний контейнер через --entry-aura. */}
       <AuraBackdrop scene={scene} />
 
       {/* Тёплый свет разливается от центра (вчера был критический пульс). */}

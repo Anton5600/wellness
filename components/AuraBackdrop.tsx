@@ -11,15 +11,27 @@ const blobGradient = (blob: AuraBlob, hue: number): string => {
 };
 
 /**
- * Анимированный фон «аура дня»: тёмная (или пастельная) подложка и три крупных пятна,
- * которые медленно дрейфуют и перекрёстно проявляются. Траектории и «дыхание» живут
- * в CSS (`index.html`), здесь — только цвета и геометрия конкретного дня.
+ * Анимированный фон «аура дня»: три крупных пятна, которые медленно дрейфуют и
+ * перекрёстно проявляются. Траектории и «дыхание» живут в CSS (`index.html`), здесь —
+ * только цвета и геометрия конкретного дня.
+ *
+ * Подложку не рисуем: её красит внешний контейнер приложения (`--entry-aura`), иначе
+ * несколько слоёв дают на стыке колонки видимую границу.
+ *
+ * Виньетка по краям (`mask-image`) гасит пятна до обрезки по границе экрана — резкой
+ * кромки не возникает, а по краям получается мягкое затемнение, как в плеере.
  *
  * Слой декоративный: `aria-hidden` и `pointer-events-none`, на чтение с экрана не влияет.
  */
 export const AuraBackdrop: React.FC<{ scene: AuraScene }> = ({ scene }) => (
-  <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-    <div className="absolute inset-0" style={{ background: scene.base }} />
+  <div
+    aria-hidden
+    className="pointer-events-none absolute inset-0 overflow-hidden"
+    style={{
+      maskImage: 'radial-gradient(125% 100% at 50% 46%, #000 58%, transparent 100%)',
+      WebkitMaskImage: 'radial-gradient(125% 100% at 50% 46%, #000 58%, transparent 100%)',
+    }}
+  >
     {scene.blobs.map((blob, index) => (
       <div
         key={`${blob.variant}-${index}`}

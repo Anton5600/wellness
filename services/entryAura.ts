@@ -146,8 +146,10 @@ export const getAuraScene = (aura: DailyAura, dark: boolean): AuraScene => {
       size,
       left: round(centerX - size / 2),
       top: round(centerY - size / 2),
-      duration: 34 + index * 7,
-      delay: -index * 9,
+      // Цикл перетекания — 20 с, как просили. Задержки рассинхронивают пятна,
+      // чтобы картинка не «пульсировала» одним ритмом.
+      duration: 20,
+      delay: -index * 6.5,
       variant: variants[index],
     };
   });

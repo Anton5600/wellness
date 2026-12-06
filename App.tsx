@@ -110,11 +110,12 @@ const App: React.FC = () => {
         <CartProvider>
           <div
             className="bg-background-light dark:bg-background-dark min-h-[100dvh]"
-            // «Утренний мост» отдаёт сюда свою ауру дня: колонка шириной 430px не покрывает
-            // весь экран, а заливка должна быть цельной. Когда переменная не задана — обычный фон.
-            style={{ backgroundImage: 'var(--entry-aura, none)', backgroundAttachment: 'fixed' }}
+            // «Утренний мост» отдаёт сюда свою ауру дня. Красим ровно один слой:
+            // колонка на время этого экрана становится прозрачной (html.entry-aura),
+            // иначе внешний фон, колонка и слой пятен дают на стыке видимый шов.
+            style={{ backgroundImage: 'var(--entry-aura, none)' }}
           >
-            <div className="relative mx-auto flex h-full min-h-[100dvh] w-full max-w-[430px] flex-col overflow-x-hidden bg-white shadow-2xl dark:bg-[#0a0a0a] pb-[env(safe-area-inset-bottom)]">
+            <div className="app-column relative mx-auto flex h-full min-h-[100dvh] w-full max-w-[430px] flex-col overflow-x-hidden bg-white shadow-2xl dark:bg-[#0a0a0a] pb-[env(safe-area-inset-bottom)]">
                 <AppShell />
             </div>
           </div>
