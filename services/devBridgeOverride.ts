@@ -1,5 +1,6 @@
 import { EntryContext } from './recommendation/entry';
 import { TimeOfDayPattern } from './recommendation/pattern';
+import { devToolsEnabled } from './devTools';
 
 /**
  * Dev-only «тест Утреннего моста» — подменяет вчерашний контекст, чтобы вручную
@@ -25,7 +26,7 @@ export type DevEntryScenario =
   | 'warm_missed';
 
 export const readDevEntryOverride = (): DevEntryScenario | null => {
-  if (!import.meta.env.DEV) return null;
+  if (!devToolsEnabled()) return null;
   try {
     const raw = localStorage.getItem(ENTRY_KEY);
     return raw && (DEV_ENTRY_SCENARIOS as readonly string[]).includes(raw)
@@ -37,7 +38,7 @@ export const readDevEntryOverride = (): DevEntryScenario | null => {
 };
 
 export const setDevEntryOverride = (scenario: DevEntryScenario | null): void => {
-  if (!import.meta.env.DEV) return;
+  if (!devToolsEnabled()) return;
   try {
     if (scenario === null) localStorage.removeItem(ENTRY_KEY);
     else localStorage.setItem(ENTRY_KEY, scenario);
@@ -46,7 +47,7 @@ export const setDevEntryOverride = (scenario: DevEntryScenario | null): void => 
 
 /** День (14/30), для которого принудительно показать баннер «Открылось: …» после ритуала. */
 export const readDevUnlockOverride = (): number | null => {
-  if (!import.meta.env.DEV) return null;
+  if (!devToolsEnabled()) return null;
   try {
     const raw = localStorage.getItem(UNLOCK_KEY);
     if (raw === null) return null;
@@ -58,7 +59,7 @@ export const readDevUnlockOverride = (): number | null => {
 };
 
 export const setDevUnlockOverride = (day: number | null): void => {
-  if (!import.meta.env.DEV) return;
+  if (!devToolsEnabled()) return;
   try {
     if (day === null) localStorage.removeItem(UNLOCK_KEY);
     else localStorage.setItem(UNLOCK_KEY, String(day));
@@ -69,7 +70,7 @@ export const setDevUnlockOverride = (day: number | null): void => {
 export type DevPatternOverride = 'pattern' | 'insufficient';
 
 export const readDevPatternOverride = (): DevPatternOverride | null => {
-  if (!import.meta.env.DEV) return null;
+  if (!devToolsEnabled()) return null;
   try {
     const raw = localStorage.getItem(PATTERN_KEY);
     return raw === 'pattern' || raw === 'insufficient' ? (raw as DevPatternOverride) : null;
@@ -79,7 +80,7 @@ export const readDevPatternOverride = (): DevPatternOverride | null => {
 };
 
 export const setDevPatternOverride = (value: DevPatternOverride | null): void => {
-  if (!import.meta.env.DEV) return;
+  if (!devToolsEnabled()) return;
   try {
     if (value === null) localStorage.removeItem(PATTERN_KEY);
     else localStorage.setItem(PATTERN_KEY, value);

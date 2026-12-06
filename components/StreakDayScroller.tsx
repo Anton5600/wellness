@@ -1,6 +1,7 @@
 import React from 'react';
 import { readDevStreakOverride, setDevStreakOverride } from '../services/devStreakOverride';
 import { UNLOCK_DAYS } from '../services/recommendation/unlock';
+import { devToolsEnabled } from '../services/devTools';
 
 const MIN_DAY = 1;
 const MAX_DAY = 31; // 30 + 1, чтобы увидеть «всё открыто» и границу после последнего порога
@@ -12,7 +13,7 @@ const THRESHOLD_DAYS: Set<number> = new Set(Object.values(UNLOCK_DAYS));
  * В продакшене не рендерится вовсе (import.meta.env.DEV === false).
  */
 export const StreakDayScroller: React.FC = () => {
-  if (!import.meta.env.DEV) return null;
+  if (!devToolsEnabled()) return null;
 
   const current = readDevStreakOverride();
   const days = Array.from({ length: MAX_DAY - MIN_DAY + 1 }, (_, i) => MIN_DAY + i);
@@ -62,7 +63,8 @@ export const StreakDayScroller: React.FC = () => {
           })}
         </div>
         <p className="text-[10px] text-amber-600/80 dark:text-amber-400/70 mt-1.5 font-medium">
-          Точка сверху — порог разблокировки (3·5·10·14·21·30). Выбор применяется после перезагрузки.
+          Точка сверху — порог разблокировки ({THRESHOLD_DAYS.size ? [...THRESHOLD_DAYS].sort((a, b) => a - b).join('·') : '—'}).
+          Выбор применяется после перезагрузки.
         </p>
       </div>
     </div>

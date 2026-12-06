@@ -1,5 +1,6 @@
 import React from 'react';
 import { readDevDateOverride, setDevDateOverride } from '../services/devDateOverride';
+import { devToolsEnabled } from '../services/devTools';
 
 const toDateStr = (d: Date): string => d.toISOString().split('T')[0];
 
@@ -17,7 +18,7 @@ const shiftDays = (base: string, delta: number): string => {
  * ВРЕМЕННЫЙ инструмент — удалить вместе с devDateOverride.ts после приёмки.
  */
 export const DevDateTraveller: React.FC = () => {
-  if (!import.meta.env.DEV) return null;
+  if (!devToolsEnabled()) return null;
 
   const override = readDevDateOverride();
   const effective = override ?? toDateStr(new Date());

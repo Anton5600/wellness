@@ -31,3 +31,6 @@ jobs:
 
       - name: Сборка (клиент + сервер)
         run: npm run build
+
+      - name: Dev-инструменты не попали в релизный бандл
+        run: npm run check:devtools

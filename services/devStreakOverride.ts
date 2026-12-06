@@ -9,11 +9,13 @@
  * (необходимо, чтобы после смены дня все компоненты перечитали streak).
  */
 
+import { devToolsEnabled } from './devTools';
+
 const OVERRIDE_KEY = 'compass_dev_streak_override';
 
 /** Текущий принудительный день стрика (>=1) или null, если переключатель выключен. */
 export const readDevStreakOverride = (): number | null => {
-  if (!import.meta.env.DEV) return null;
+  if (!devToolsEnabled()) return null;
   try {
     const raw = localStorage.getItem(OVERRIDE_KEY);
     if (raw === null) return null;
@@ -26,7 +28,7 @@ export const readDevStreakOverride = (): number | null => {
 
 /** Задать день (или null — сбросить на реальное значение из хранилища). */
 export const setDevStreakOverride = (day: number | null): void => {
-  if (!import.meta.env.DEV) return;
+  if (!devToolsEnabled()) return;
   try {
     if (day === null) {
       localStorage.removeItem(OVERRIDE_KEY);

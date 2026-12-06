@@ -11,6 +11,7 @@ import {
   setDevPatternOverride,
   DevPatternOverride,
 } from '../services/devBridgeOverride';
+import { devToolsEnabled } from '../services/devTools';
 
 const SCENARIO_LABELS: Record<DevEntryScenario, string> = {
   fresh_returning: 'Fresh · возврат',
@@ -42,7 +43,7 @@ const PATTERN_OPTIONS: Array<{ value: DevPatternOverride; label: string }> = [
  */
 export const DevBridgeTester: React.FC = () => {
   const navigate = useNavigate();
-  if (!import.meta.env.DEV) return null;
+  if (!devToolsEnabled()) return null;
 
   const currentScenario = readDevEntryOverride();
   const currentUnlock = readDevUnlockOverride();

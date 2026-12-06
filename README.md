@@ -38,6 +38,9 @@ npm run dev               # Express + API на http://localhost:3000
 | `npm start` | прод-запуск собранного сервера |
 | `npm run version:sync` | перенос версии из `package.json` в нативные проекты |
 | `npm run images:optimize` | PNG арта карт → WebP (идемпотентно, −92 % веса) |
+| `npm run build:test` | прод-бандл с dev-панелями (день стрика, машина времени) — только для тестов |
+| `npm run check:devtools` | падает, если dev-панели попали в релизный бандл (гоняется в CI) |
+| `npm run android:prepare:test` | тестовая сборка + `cap sync` для прогона дней на устройстве |
 | `npm run sync` / `npm run android` / `npm run ios` | Capacitor |
 
 ## Версия приложения

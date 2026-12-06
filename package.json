@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "tsx --env-file=.env server.ts",
     "build": "vite build && esbuild server.ts --bundle --platform=node --format=cjs --packages=external --sourcemap --outfile=dist/server.cjs",
+    "build:test": "node scripts/build-test.mjs",
     "start": "NODE_ENV=production node dist/server.cjs",
     "preview": "vite preview",
     "test": "vitest run",
@@ -13,7 +14,9 @@
     "verify": "tsc --noEmit && vitest run",
     "version:sync": "node scripts/sync-version.mjs",
     "images:optimize": "node scripts/optimize-cards.mjs",
+    "check:devtools": "node scripts/check-devtools.mjs",
     "android:prepare": "npm run build && npx cap sync android",
+    "android:prepare:test": "npm run build:test && npx cap sync android",
     "android:run": "npm run android:prepare && npx cap run android",
     "android": "npx cap open android",
     "ios": "npx cap open ios",
