@@ -9,19 +9,22 @@ interface FeatureLockProps {
   dayRequired: number;
   /** Текущий день подряд у пользователя. */
   currentDay: number;
+  /** Без карточной обводки — для встраивания в раскрывашку или компактную строку. */
+  inline?: boolean;
   children: React.ReactNode;
 }
 
 /**
- * Показывает children, если фича открыта, иначе — компактную карточку-заглушку
- * с замком и прогрессом до открытия. Используется для streak-гейтинга
- * (карты/паттерны/каталог/PDF-экспорт).
+ * Показывает children, если фича открыта, иначе — карточку-заглушку с замком и
+ * прогрессом до открытия. Используется для streak-гейтинга (карты/паттерны/каталог/PDF).
+ * В режиме `inline` обводка и подложка убираются: блок живёт внутри другой карточки.
  */
 export const FeatureLock: React.FC<FeatureLockProps> = ({
   unlocked,
   title,
   dayRequired,
   currentDay,
+  inline = false,
   children,
 }) => {
   if (unlocked) return <>{children}</>;
@@ -29,7 +32,7 @@ export const FeatureLock: React.FC<FeatureLockProps> = ({
   const progress = Math.min(100, Math.round((currentDay / dayRequired) * 100));
 
   return (
-    <div className="bg-white dark:bg-[#1f1f1f] rounded-2xl p-5 shadow-sm border border-gray-100 dark:border-gray-800">
+    <div className={inline ? '' : 'bg-white dark:bg-[#1f1f1f] rounded-2xl p-5 shadow-sm border border-gray-100 dark:border-gray-800'}>
       <div className="flex items-start gap-3">
         <div className="size-11 rounded-xl bg-gray-100 dark:bg-gray-800 flex items-center justify-center shrink-0">
           <span className="material-symbols-outlined text-sage dark:text-gray-400 text-2xl">lock</span>

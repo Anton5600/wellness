@@ -15,6 +15,7 @@ import { readDevUnlockOverride, readDevPatternOverride, buildDevPattern } from '
 import { getPracticeFeedbackEntries, getTodayPartialSession } from '../services/practiceMemory';
 import { PulseCheckIn } from './PulseCheckIn';
 import { PatternCard } from './PatternCard';
+import { Disclosure } from './Disclosure';
 import { EMOTION_LABELS, dyadLabel } from '../services/recommendation/inference';
 import { detectCrisis, CrisisDetectedError } from '../services/recommendation/safety';
 import { CRISIS_RESOURCES, GROUNDING_EXERCISES } from '../data/crisis';
@@ -610,30 +611,40 @@ export const DailyRitual: React.FC = () => {
               </div>
             )}
 
-            <div className="space-y-3 pt-4 border-t border-dashed border-gray-200 dark:border-gray-700">
-              <p className="text-sm text-forest/90 dark:text-gray-200 leading-relaxed">
-                <span className="font-bold">Почему это масло:</span> {todayEntry.aromaReason}
-              </p>
+            <div className="pt-4 border-t border-dashed border-gray-200 dark:border-gray-700">
               <p className="text-sm text-forest/80 dark:text-gray-300 leading-relaxed">
                 <span className="font-bold">Напутствие:</span> {todayEntry.insight}
               </p>
-              {oil?.instruction && (
-                <p className="text-xs text-sage dark:text-gray-400 italic flex items-center gap-2">
-                  <span className="material-symbols-outlined text-primary text-base">touch_app</span>
-                  {oil.instruction}
-                </p>
-              )}
-              {alternativeOils.length > 0 && (
-                <p className="text-xs text-sage dark:text-gray-400 flex items-start gap-2">
-                  <span className="material-symbols-outlined text-primary text-base">spa</span>
-                  <span>
-                    {todayEntry.dyad ? 'Другие масла для этой смеси' : 'Другие масла для этого состояния'}
-                    {': '}
-                    {alternativeOils.map((o) => o.name).join(', ')}
-                  </span>
-                </p>
-              )}
             </div>
+
+            {/* Обоснование и детали убраны под раскрывашку: после ритуала нужен один
+                следующий шаг, а не три абзаца текста. */}
+            <Disclosure
+              className="mt-3"
+              title="Почему это масло"
+              icon="spa"
+              subtitle={oil?.instruction ? 'Обоснование и как наносить' : 'Обоснование выбора'}
+            >
+              <div className="space-y-3">
+                <p className="text-sm text-forest/90 dark:text-gray-200 leading-relaxed">{todayEntry.aromaReason}</p>
+                {oil?.instruction && (
+                  <p className="text-xs text-sage dark:text-gray-400 italic flex items-center gap-2">
+                    <span className="material-symbols-outlined text-primary text-base">touch_app</span>
+                    {oil.instruction}
+                  </p>
+                )}
+                {alternativeOils.length > 0 && (
+                  <p className="text-xs text-sage dark:text-gray-400 flex items-start gap-2">
+                    <span className="material-symbols-outlined text-primary text-base">spa</span>
+                    <span>
+                      {todayEntry.dyad ? 'Другие масла для этой смеси' : 'Другие масла для этого состояния'}
+                      {': '}
+                      {alternativeOils.map((o) => o.name).join(', ')}
+                    </span>
+                  </p>
+                )}
+              </div>
+            </Disclosure>
 
             {/* «Нет под рукой» — подмена альтернативой из аптечки или телесным якорем */}
             {!hasRecommendedOil && !substitution && (

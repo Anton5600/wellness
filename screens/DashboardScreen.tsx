@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { Capacitor } from '@capacitor/core';
 import { useAuth } from '../context/AuthContext';
 import { EmotionalGraphEntry } from '../types';
@@ -11,6 +11,7 @@ import { METAPHORIC_CARDS, MetaphoricCard } from '../data/cards';
 import { getQuoteForDay, getRandomQuote } from '../data/quotes';
 import DailyRitual from '../components/DailyRitual';
 import { FeatureLock } from '../components/FeatureLock';
+import { Disclosure } from '../components/Disclosure';
 import { StreakDayScroller } from '../components/StreakDayScroller';
 import { DevBridgeTester } from '../components/DevBridgeTester';
 import { DevDateTraveller } from '../components/DevDateTraveller';
@@ -68,6 +69,11 @@ const DashboardScreen: React.FC = () => {
   const [isStuck, setIsStuck] = useState(false);
   const [dayColor, setDayColor] = useState<string | undefined>();
   const { features, streak } = useUnlockedFeatures();
+
+  // Карта дня: компактная строка показывает прогресс, содержимое — внутри раскрывашки.
+  const cardsUnlocked = features?.cards ?? false;
+  const cardDay = streak?.longest ?? 0;
+  const cardProgress = Math.min(100, Math.round((cardDay / FEATURE_DAYS.cards) * 100));
 
   useEffect(() => {
     let interval: NodeJS.Timeout;
@@ -195,22 +201,6 @@ const DashboardScreen: React.FC = () => {
   }, [user?.uid, navigate]);
 
   const latestEmotion = history.length > 0 ? EMOTIONS[history[0].dominant] : null;
-
-  const formatDate = (timestamp: number) => {
-      const date = new Date(timestamp);
-      const today = new Date();
-      const yesterday = new Date(today);
-      yesterday.setDate(yesterday.getDate() - 1);
-
-      if (date.toDateString() === today.toDateString()) return 'Сегодня';
-      if (date.toDateString() === yesterday.toDateString()) return 'Вчера';
-      
-      const diffDays = Math.round((today.getTime() - date.getTime()) / (1000 * 60 * 60 * 24));
-      if (diffDays <= 4 && diffDays > 1) return `${diffDays} дня назад`;
-      if (diffDays === 1) return `1 день назад`;
-      
-      return date.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
-  }
 
   const handleSynthesis = async () => {
     if (!latestEmotion || !dailyCard) return;
@@ -340,87 +330,54 @@ const DashboardScreen: React.FC = () => {
           <DailyRitual />
         </div>
 
-        {(loading || latestEmotion) && (
-        <div className="p-6 flex flex-col rounded-2xl shadow-lg bg-white dark:bg-[#1a2d18] border border-[#e2e8e1] dark:border-sage/30">
+        {/* Компактная строка состояния: эмоция + последние дни. Детали — в «Истории». */}
+        <button
+          type="button"
+          onClick={() => navigate('/history')}
+          className="w-full flex items-center gap-3 rounded-2xl bg-white/80 dark:bg-white/5 border border-gray-100 dark:border-gray-800 px-4 py-3 text-left active:scale-[0.99] transition-transform"
+        >
           {loading ? (
-             <div className="animate-pulse">
-              <div className="flex items-center gap-4 mb-4">
-                <div className="size-14 rounded-full bg-gray-200 dark:bg-gray-700"></div>
-                <div className="space-y-2 flex-1">
-                  <div className="h-3 bg-gray-200 dark:bg-gray-700 rounded w-1/2"></div>
-                  <div className="h-6 bg-gray-200 dark:bg-gray-700 rounded w-3/4"></div>
-                </div>
-              </div>
-              <div className="space-y-4 pt-4 border-t border-dashed border-[#e2e8e1] dark:border-sage/30">
-                <div className="h-3 bg-gray-200 dark:bg-gray-700 rounded w-1/3 mb-2"></div>
-                {[1, 2, 3].map(i => (
-                  <div key={i} className="flex items-center justify-between">
-                    <div className="flex items-center gap-3 w-1/2">
-                      <div className="size-2 rounded-full bg-gray-200 dark:bg-gray-700"></div>
-                      <div className="h-3 bg-gray-200 dark:bg-gray-700 rounded w-full"></div>
-                    </div>
-                    <div className="h-3 bg-gray-200 dark:bg-gray-700 rounded w-1/4"></div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ) : (
+            <span className="h-3 w-40 rounded bg-gray-200 dark:bg-gray-700 animate-pulse" />
+          ) : latestEmotion ? (
             <>
-              <div className="flex items-center gap-4 mb-4">
-                <div className="relative">
-                  <div className={`size-14 rounded-full ${latestEmotion.color.replace('bg-', 'bg-opacity-20 ')} flex items-center justify-center`}>
-                    <span className={`material-symbols-outlined ${latestEmotion.color.replace('bg-', 'text-')} text-3xl`}>psychology</span>
-                  </div>
-                </div>
-                <div>
-                  <p className="text-sage dark:text-[#a0c09d] text-sm font-medium">Ваше текущее состояние</p>
-                  <p className="text-forest dark:text-white text-2xl font-bold">{latestEmotion.title}</p>
-                </div>
-              </div>
-              <div className="space-y-3 pt-4 border-t border-dashed border-[#e2e8e1] dark:border-sage/30">
-                <h4 className="text-forest dark:text-white font-bold text-sm">Недавняя активность:</h4>
-                {history.slice(1, 4).map(entry => {
-                    const emotion = EMOTIONS[entry.dominant];
-                    return (
-                         <div key={entry.date} className="flex items-center justify-between">
-                            <div className="flex items-center gap-3">
-                                <div className={`size-2 rounded-full ${emotion.color}`}></div>
-                                <p className="text-sm font-medium text-forest dark:text-[#e0e0e0]">{emotion.title}</p>
-                            </div>
-                            <p className="text-xs text-sage dark:text-[#a0c09d]">{formatDate(entry.timestamp)}</p>
-                        </div>
-                    )
-                })}
-              </div>
+              <span className={`size-2.5 rounded-full ${latestEmotion.color}`} />
+              <span className="text-sm font-medium text-forest dark:text-gray-200">
+                Сейчас: <span className="font-bold">{latestEmotion.title}</span>
+              </span>
+              <span className="ml-auto flex items-center gap-1.5">
+                {history.slice(1, 4).map((entry) => (
+                  <span key={entry.date} className={`size-2 rounded-full ${EMOTIONS[entry.dominant].color}`} />
+                ))}
+              </span>
+              <span className="material-symbols-outlined text-sage dark:text-gray-500 text-lg">chevron_right</span>
             </>
+          ) : (
+            <span className="text-sm text-sage dark:text-gray-400">Пока нет отметок — начните с ритуала</span>
           )}
-        </div>
-        )}
+        </button>
 
       </section>
       
-       <section className="grid grid-cols-2 gap-4 px-6 pb-4">
-            <Link to="/history" className="bg-beige-soft dark:bg-wood/30 flex flex-col items-start justify-between p-4 rounded-2xl aspect-[4/3] relative overflow-hidden group">
-                <div className="bg-white/90 dark:bg-black/20 backdrop-blur rounded-lg p-2 z-10">
-                    <span className="material-symbols-outlined text-wood dark:text-amber-100">calendar_month</span>
-                </div>
-                <div className="z-10">
-                    <p className="text-forest dark:text-white text-base font-extrabold leading-tight">История</p>
-                </div>
-            </Link>
-             <Link to="/progress" className="bg-beige-soft dark:bg-wood/30 flex flex-col items-start justify-between p-4 rounded-2xl aspect-[4/3] relative overflow-hidden group">
-                 <div className="bg-white/90 dark:bg-black/20 backdrop-blur rounded-lg p-2 z-10">
-                    <span className="material-symbols-outlined text-wood dark:text-amber-100">trending_up</span>
-                </div>
-                <div className="z-10">
-                    <p className="text-forest dark:text-white text-base font-extrabold leading-tight">Динамика</p>
-                </div>
-            </Link>
-        </section>
+      {/* Плитки «История/Динамика» убраны: они дублируют нижнюю навигацию. */}
 
-      <section className="px-6 pb-8">
-        <h3 className="text-forest dark:text-white text-lg font-bold leading-tight tracking-tight mb-4">Карта дня</h3>
-        <FeatureLock unlocked={features?.cards ?? false} title="Карта дня" dayRequired={FEATURE_DAYS.cards} currentDay={streak?.longest ?? 0}>
+      <section className="px-6 pb-4">
+        <Disclosure
+          title="Карта дня"
+          icon="auto_awesome"
+          subtitle={
+            !cardsUnlocked
+              ? `Откроется на ${FEATURE_DAYS.cards} дне · сейчас ${cardDay} дн.`
+              : cardRevealed && dailyCard
+                ? dailyCard.title
+                : 'Вытянуть метафорическую карту'
+          }
+          trailing={
+            !cardsUnlocked ? (
+              <span className="text-xs font-bold text-sage dark:text-gray-400">{cardProgress}%</span>
+            ) : undefined
+          }
+        >
+        <FeatureLock unlocked={cardsUnlocked} title="Карта дня" dayRequired={FEATURE_DAYS.cards} currentDay={cardDay} inline>
         {!cardRevealed ? (
             <div 
                 onClick={drawCard}
@@ -462,38 +419,33 @@ const DashboardScreen: React.FC = () => {
             </div>
         )}
         </FeatureLock>
+        </Disclosure>
       </section>
 
       <section className="px-6 pb-8">
-        <div className="flex items-center justify-between mb-4">
-          <h3 className="text-forest dark:text-white text-lg font-bold leading-tight tracking-tight">Мудрость дня</h3>
-          <button 
-            onClick={handleRefreshQuote}
-            className="flex items-center gap-1 text-xs text-primary hover:text-primary-dark font-medium transition-colors"
-          >
-            <span className="material-symbols-outlined text-[16px] animate-none">refresh</span>
-            <span>Другая фраза</span>
-          </button>
-        </div>
-        <div className="bg-primary/10 dark:bg-primary/5 rounded-2xl p-4 border border-primary/20">
-            <div className="flex gap-4">
-                <span className="material-symbols-outlined text-primary text-3xl">format_quote</span>
-                <div className="flex-1">
-                    {quoteLoading ? (
-                        <div className="animate-pulse flex flex-col gap-2 pt-1">
-                            <div className="h-3 bg-primary/20 rounded w-full"></div>
-                            <div className="h-3 bg-primary/20 rounded w-5/6"></div>
-                            <div className="h-3 bg-primary/20 rounded w-1/2 mt-2"></div>
-                        </div>
-                    ) : (
-                        <>
-                            <p className="text-forest dark:text-white text-sm font-bold italic leading-relaxed">«{quote?.text}»</p>
-                            <p className="text-sage dark:text-[#a0c09d] text-xs mt-2 text-right">— {quote?.author}</p>
-                        </>
-                    )}
-                </div>
-            </div>
-        </div>
+        <Disclosure
+          title="Мудрость дня"
+          icon="format_quote"
+          subtitle={quote ? `— ${quote.author}` : undefined}
+        >
+          <div className="flex-1">
+            {quoteLoading ? (
+              <div className="animate-pulse flex flex-col gap-2 pt-1">
+                <div className="h-3 bg-primary/20 rounded w-full"></div>
+                <div className="h-3 bg-primary/20 rounded w-5/6"></div>
+              </div>
+            ) : (
+              <p className="text-forest dark:text-white text-sm font-bold italic leading-relaxed">«{quote?.text}»</p>
+            )}
+            <button
+              onClick={handleRefreshQuote}
+              className="mt-3 flex items-center gap-1 text-xs text-primary hover:text-primary-dark font-medium transition-colors"
+            >
+              <span className="material-symbols-outlined text-[16px]">refresh</span>
+              <span>Другая фраза</span>
+            </button>
+          </div>
+        </Disclosure>
       </section>
 
       {latestEmotion && cardRevealed && dailyCard && (
