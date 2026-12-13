@@ -17,6 +17,8 @@ import { breathingPatternFor } from "./services/recommendation/breathing";
 import { colorForDominant, colorForDyad } from "./services/recommendation/color";
 import { detectCrisis } from "./services/recommendation/safety";
 import { oilsForEmotion } from "./data/emotionOils";
+import { findOilByName } from "./data/oilDatabase";
+import { pickDailyOil } from "./services/recommendation/dailyPick";
 import { emotionalReasonFor } from "./data/oilReasons";
 import { OilEntry, EmotionKey, EffectMode, MixedEmotion } from "./types";
 import { initializeApp, cert, getApps } from "firebase-admin/app";
@@ -898,10 +900,33 @@ async function startServer() {
         ? bumpPair(baseline, dyad.emotions[0], dyad.emotions[1])
         : bumpDominant(baseline, dominant);
       const dominantLabel = dyad ? dyadLabel(dyad) : EMOTION_LABELS[dominant];
-      const chosen =
+      const llmPick =
         selection && candidates.some((o) => o.id === selection.oilId)
           ? candidates.find((o) => o.id === selection.oilId)!
-          : candidates[0];
+          : undefined;
+
+      // Ротация от вчерашнего выбора: детерминированный движок при той же эмоции
+      // возвращал то же масло, и это выглядело как поломка. «Помогло» — закрепляем,
+      // иначе берём следующее масло той же эмоции.
+      const history = Array.isArray(emotionalHistory) ? emotionalHistory : [];
+      const yesterday = history.find((h: any) => h && (h.aromaId || h.aroma));
+      const pickContext = {
+        yesterdayOilId: yesterday?.aromaId ?? (yesterday?.aroma ? findOilByName(yesterday.aroma)?.id : undefined),
+        yesterdayFeedback: yesterday?.eveningFeedback,
+        repeatCount: 1,
+      };
+      const isRepeatOfYesterday =
+        Boolean(llmPick) &&
+        Boolean(pickContext.yesterdayOilId) &&
+        llmPick!.id === pickContext.yesterdayOilId &&
+        pickContext.yesterdayFeedback !== 'better';
+      const chosen = llmPick && !isRepeatOfYesterday
+        ? llmPick
+        : pickDailyOil(candidates, pickContext) ?? candidates[0];
+
+      // Тексты LLM привязаны к конкретному маслу: если ротация подменила выбор,
+      // берём шаблонные формулировки, иначе описание противоречило бы маслу.
+      const useLlmText = Boolean(selection) && chosen.id === selection!.oilId;
 
       res.json({
         result: {
@@ -910,11 +935,13 @@ async function startServer() {
           dyad: dyad ?? null,
           aroma: chosen.name,
           aromaId: chosen.id,
-          aromaReason: selection?.aromaReason || defaultAromaReason(chosen, dominant),
-          insight: selection?.insight || defaultInsight(chosen),
+          aromaReason: useLlmText ? selection!.aromaReason : defaultAromaReason(chosen, dominant),
+          insight: useLlmText ? selection!.insight : defaultInsight(chosen),
           breathing: breathingPatternFor(stuckFlag),
           color: dyad ? colorForDyad(dyad) : colorForDominant(dominant),
-          tomorrowTeaser: selection?.tomorrowTeaser || defaultTomorrowTeaser(dominantLabel),
+          tomorrowTeaser: useLlmText && selection!.tomorrowTeaser
+            ? selection!.tomorrowTeaser
+            : defaultTomorrowTeaser(dominantLabel),
         },
       });
     } catch (error: any) {

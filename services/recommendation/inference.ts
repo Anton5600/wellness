@@ -74,36 +74,39 @@ export const bumpPair = (baseline: PlutchikVector, a: EmotionKey, b: EmotionKey)
 };
 
 const KEYWORD_RULES: ReadonlyArray<{ emotion: EmotionKey; patterns: string[] }> = [
-  { emotion: 'joy', patterns: ['😊', '😄', 'радост', 'отлич', 'счаст', 'весел', 'прекрасн', 'супер', 'люблю', 'класс', 'здорово', 'бодр', 'заряж', 'драйв'] },
-  { emotion: 'trust', patterns: ['спокой', 'уверен', 'довер', 'расслаб', 'стабильн', 'благодар', 'умиротвор', 'безопасн'] },
-  { emotion: 'fear', patterns: ['тревог', 'тревож', 'страх', 'страшн', 'волнен', 'боюс', 'паник', 'пережива', 'неуверен', 'неспокой', 'неспокоен'] },
-  { emotion: 'surprise', patterns: ['удивл', 'неожидан', 'внезапн', 'шок', 'пораж', 'вот это да'] },
-  { emotion: 'sadness', patterns: ['😔', '😢', 'груст', 'устал', 'печал', 'тоск', 'плак', 'одинок', 'плохо', 'тяжело', 'опустош'] },
-  { emotion: 'disgust', patterns: ['отвращ', 'противн', 'тошн', 'неприятн', 'мерзк', 'надоел'] },
-  { emotion: 'anger', patterns: ['злюс', 'гнев', 'раздраж', 'бесит', 'злост', 'ярост', 'достал', 'ненавиж', 'зло'] },
-  { emotion: 'anticipation', patterns: ['жду', 'скорее бы', 'предвкуш', 'ожида', 'начну', 'план', 'вперёд', 'готов', 'действ', 'старт'] },
+  { emotion: 'joy', patterns: ['😊', '😄', 'радост', 'отлич', 'счаст', 'весел', 'прекрасн', 'супер', 'люблю', 'класс', 'здорово', 'бодр', 'заряж', 'драйв', 'хорош', 'позитив', 'улыб', 'вдохнов', 'энерги', 'лёгк', 'легк', 'кайф', 'благополуч'] },
+  { emotion: 'trust', patterns: ['спокой', 'уверен', 'довер', 'расслаб', 'стабильн', 'благодар', 'умиротвор', 'безопасн', 'нормальн', 'в порядке', 'всё ок', 'все ок', 'устойчив', 'принят', 'тепло', 'комфортн'] },
+  { emotion: 'fear', patterns: ['тревог', 'тревож', 'страх', 'страшн', 'волнен', 'боюс', 'паник', 'пережива', 'неуверен', 'неспокой', 'неспокоен', 'напряж', 'нервн', 'мандраж', 'дрож', 'опасн'] },
+  { emotion: 'surprise', patterns: ['удивл', 'неожидан', 'внезапн', 'шок', 'пораж', 'вот это да', 'ошараш'] },
+  { emotion: 'sadness', patterns: ['😔', '😢', 'груст', 'устал', 'устав', 'печал', 'тоск', 'плак', 'одинок', 'плохо', 'тяжело', 'опустош', 'выгор', 'нет сил', 'бессил', 'апати', 'пусто', 'уныл', 'слез', 'поник'] },
+  { emotion: 'disgust', patterns: ['отвращ', 'противн', 'тошн', 'неприятн', 'мерзк', 'надоел', 'брезг', 'фу'] },
+  { emotion: 'anger', patterns: ['злюс', 'гнев', 'раздраж', 'бесит', 'злост', 'ярост', 'достал', 'ненавиж', 'зло', 'обид', 'несправедлив', 'взбесил'] },
+  { emotion: 'anticipation', patterns: ['жду', 'скорее бы', 'предвкуш', 'ожида', 'начну', 'план', 'вперёд', 'готов', 'действ', 'старт', 'надеюс', 'хочу'] },
 ];
+
+/**
+ * Проверяет, встречается ли `pattern` как самостоятельное слово-ядро, а не как часть
+ * отрицания: «неспокойно» не должно считаться «спокойно», «не тревожно» — «тревожно».
+ * Отрицание ловится и слитно, и через пробел в пределах четырёх символов перед паттерном.
+ */
+const isNegated = (input: string, index: number): boolean =>
+  /(^|[^а-яё])не\s?$/.test(input.slice(Math.max(0, index - 4), index));
+
+const hasKeyword = (input: string, pattern: string): boolean => {
+  let idx = input.indexOf(pattern);
+  while (idx !== -1) {
+    if (!isNegated(input, idx)) return true;
+    idx = input.indexOf(pattern, idx + 1);
+  }
+  return false;
+};
+
 
 /**
  * Определяет доминирующую эмоцию по тексту микроввода и строит текущий
  * вектор Плутчика: baseline с «приподнятой» доминантой.
  * Чистая функция, без сайд-эффектов.
  */
-/**
- * Проверяет, встречается ли `pattern` в `input` как самостоятельное слово-ядро,
- * а не как часть отрицания «не…» (например, «неспокойно» не должно считаться
- * «спокойно», «неуверен» — «уверен»).
- */
-const hasKeyword = (input: string, pattern: string): boolean => {
-  let idx = input.indexOf(pattern);
-  while (idx !== -1) {
-    const prefix = input.slice(Math.max(0, idx - 2), idx);
-    if (!prefix.endsWith('не')) return true;
-    idx = input.indexOf(pattern, idx + 1);
-  }
-  return false;
-};
-
 /**
  * Считает «вес» каждой эмоции по тексту микроввода: сколько паттернов совпало
  * (через `hasKeyword`, с гвардом отрицаний «не…»). Нулевой вес — эмоция не выражена.
@@ -116,14 +119,19 @@ export const scoreEmotions = (inputLower: string): Record<EmotionKey, number> =>
   return scores;
 };
 
+const patternsFor = (emotion: EmotionKey): readonly string[] =>
+  KEYWORD_RULES.find((rule) => rule.emotion === emotion)?.patterns ?? [];
+
 export const inferEmotionState = (
   microInput: string,
   baseline: PlutchikVector
-): { vector: PlutchikVector; dominant: EmotionKey; dyad?: MixedEmotion } => {
+): { vector: PlutchikVector; dominant: EmotionKey; dyad?: MixedEmotion; matchedWords: string[] } => {
   const inputLower = microInput.toLowerCase();
   const scores = scoreEmotions(inputLower);
 
-  // Эмоции с ненулевым весом, отсортированные по (вес desc, порядок колеса asc).
+  // При равном весе эмоции упорядочены по колесу Плутчика: это стабильный и предсказуемый
+  // порядок (соседние эмоции — смежные), а «позже сказано» и «тяжелее» давали спорные
+  // результаты на коротких фразах вроде «бодро, хочется действовать».
   const matched = (Object.keys(scores) as EmotionKey[])
     .filter((e) => scores[e] > 0)
     .sort((a, b) => scores[b] - scores[a] || PLUTCHIK_ORDER.indexOf(a) - PLUTCHIK_ORDER.indexOf(b));
@@ -137,7 +145,15 @@ export const inferEmotionState = (
     ? bumpPair(baseline, dyad.emotions[0], dyad.emotions[1])
     : bumpDominant(baseline, dominant);
 
-  return dyad ? { vector, dominant, dyad } : { vector, dominant };
+  // Какие именно слова сработали — показываем в «Почему это масло», чтобы выбор
+  // не выглядел случайным.
+  const matchedWords = patternsFor(dominant)
+    .filter((pattern) => hasKeyword(inputLower, pattern))
+    .map((pattern) => pattern.trim());
+
+  return dyad
+    ? { vector, dominant, dyad, matchedWords }
+    : { vector, dominant, matchedWords };
 };
 
 /**

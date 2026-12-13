@@ -16,7 +16,7 @@ import { getPracticeFeedbackEntries, getTodayPartialSession } from '../services/
 import { PulseCheckIn } from './PulseCheckIn';
 import { PatternCard } from './PatternCard';
 import { Disclosure } from './Disclosure';
-import { EMOTION_LABELS, dyadLabel } from '../services/recommendation/inference';
+import { EMOTION_LABELS, dyadLabel, inferEmotionState } from '../services/recommendation/inference';
 import { detectCrisis, CrisisDetectedError } from '../services/recommendation/safety';
 import { CRISIS_RESOURCES, GROUNDING_EXERCISES } from '../data/crisis';
 import { EveningFeedback, EmotionalGraphEntry, PlutchikProfile } from '../types';
@@ -371,6 +371,13 @@ export const DailyRitual: React.FC = () => {
       : EMOTION_LABELS[todayEntry.dominant]
     : '';
   const isPositiveDominant = todayEntry ? !NEGATIVE_EMOTIONS.includes(todayEntry.dominant) : false;
+
+  // Какие слова из микроввода сработали — показываем в «Почему это масло»,
+  // чтобы выбор не выглядел случайным и было видно, что он реагирует на текст.
+  const matchedWords = useMemo(() => {
+    if (!todayEntry?.microInput || !profile?.baseline) return [];
+    return inferEmotionState(todayEntry.microInput, profile.baseline).matchedWords;
+  }, [todayEntry?.microInput, profile?.baseline]);
   const feedbackOptions = eveningFeedbackOptions(isPositiveDominant);
   const hasRecommendedOil = todayEntry?.aromaId ? ownedOilIds.has(todayEntry.aromaId) : true;
 
@@ -626,6 +633,11 @@ export const DailyRitual: React.FC = () => {
               subtitle={oil?.instruction ? 'Обоснование и как наносить' : 'Обоснование выбора'}
             >
               <div className="space-y-3">
+                {matchedWords.length > 0 && (
+                  <p className="text-[11px] text-sage dark:text-gray-500">
+                    Сработало на словах: «{matchedWords.join('», «')}»
+                  </p>
+                )}
                 <p className="text-sm text-forest/90 dark:text-gray-200 leading-relaxed">{todayEntry.aromaReason}</p>
                 {oil?.instruction && (
                   <p className="text-xs text-sage dark:text-gray-400 italic flex items-center gap-2">

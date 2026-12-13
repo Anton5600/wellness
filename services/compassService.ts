@@ -10,13 +10,15 @@ import {
   PulseScenario,
   PracticeId,
   MixedEmotion,
+  OilEntry,
 } from '../types';
 import { findOilByName } from '../data/oilDatabase';
 import { PRACTICE_BY_ID } from '../data/practices';
 import { computeUnlockedFeatures, UNLOCK_DAYS } from './recommendation/unlock';
 import { breathingPatternFor } from './recommendation/breathing';
 import { colorForDominant, colorForDyad } from './recommendation/color';
-import { inferEmotionState, isEmotionKey } from './recommendation/inference';
+import { inferEmotionState, isEmotionKey, EMOTION_LABELS } from './recommendation/inference';
+import { buildLocalRecommendation } from './recommendation/localRecommendation';
 import { dyadFor } from './recommendation/dyads';
 import { classifyPulse, pulseGate } from './recommendation/pulse';
 import { selectPractice, bannedPracticeIds, preferredPracticeIds } from './recommendation/practice';
@@ -74,6 +76,13 @@ const DEFAULT_PLUTCHIK: PlutchikVector = {
   anger: 0.2,
   anticipation: 0.6,
 };
+
+/**
+ * Каким путём получена последняя рекомендация. Нужен, чтобы на экране честно сказать
+ * «посчитано на устройстве»: офлайн-контур работает по тем же правилам, но без LLM.
+ */
+let lastRecommendationSource: 'server' | 'local' = 'server';
+export const getLastRecommendationSource = (): 'server' | 'local' => lastRecommendationSource;
 
 const defaultProfile = (): PlutchikProfile => ({
   baseline: DEFAULT_PLUTCHIK,
@@ -495,6 +504,7 @@ export class CompassService {
             practiceId: this.computePracticeId(dominant),
             dyad,
           };
+          lastRecommendationSource = 'server';
           return this.saveDailyEntry(entry);
         }
       }
@@ -505,7 +515,8 @@ export class CompassService {
       console.warn('[CompassService] Server synthesis fallback triggered', e);
     }
 
-    const fallbackEntry = this.generateLocalFallback(microInput, inputType, isStuck, profile.baseline);
+    lastRecommendationSource = 'local';
+    const fallbackEntry = this.generateLocalFallback(microInput, inputType, isStuck, profile.baseline, recent);
     return this.saveDailyEntry(fallbackEntry);
   }
 
@@ -513,53 +524,36 @@ export class CompassService {
     microInput: string,
     inputType: 'tap' | 'voice' | 'quick',
     isStuck: boolean,
-    baseline: PlutchikVector
+    baseline: PlutchikVector,
+    recent: Array<Partial<EmotionalGraphEntry> | null | undefined> = []
   ): EmotionalGraphEntry {
-    // Доминанта и вектор — из общего детерминированного матчера (без дублирования ключевиков).
-    const { vector, dominant, dyad } = inferEmotionState(microInput, baseline);
-
-    let aroma = 'Бергамот';
-    let aromaReason = 'Снимает внутреннее напряжение и помогает переключиться на вдохновляющее действие.';
-    let insight = 'Ты держишь фокус на задачах, но тело просит мягкого замедления перед активным стартом.';
-
-    if (dominant === 'sadness') {
-      aroma = 'Лаванда';
-      aromaReason = 'Мягко снижает уровень кортизола и возвращает чувство безопасности.';
-      insight = 'Грусть или усталость — это сигнал о том, что твой ресурс на пределе. Дай себе 60 секунд тишины.';
-    } else if (dominant === 'joy') {
-      aroma = 'Дикий Апельсин';
-      aromaReason = 'Усиливает жизненную энергию и закрепляет позитивный эмоциональный якорь.';
-      insight = 'Отличный уровень энергии. Используй этот момент для создания устойчивого состояния на весь день.';
-    } else if (dominant === 'fear') {
-      aroma = 'Ладан';
-      aromaReason = 'Глубоко умиротворяет ум, замедляет дыхание и снимает поверхностную тревожность.';
-      insight = 'Тревога — это неопределенность будущего. Дыхание возвращает тебя в единственную реальность — «Здесь и сейчас».';
-    }
-
-    if (isStuck) {
-      aroma = 'Иланг-Иланг';
-      aromaReason = 'Помогает разморозить накопившееся внутреннее сопротивление и смягчить напряжение.';
-      insight = 'Твой Компас заметил, что последние дни даются нелегко. Это не ошибка, а сигнал сбавить темп.';
-    }
+    // Тот же контур правил, что и на сервере: текст → доминанта → шорт-лист →
+    // привязка «эмоция → масло» → ротация от вчерашнего выбора.
+    const rec = buildLocalRecommendation({
+      microInput,
+      baseline,
+      recent,
+      today: this.getTodayDateStr(),
+    });
 
     return {
       date: this.getTodayDateStr(),
       timestamp: Date.now(),
       microInput,
       inputType,
-      plutchikInferred: vector,
-      dominant,
-      aroma,
-      aromaId: findOilByName(aroma)?.id,
-      aromaReason,
-      insight,
+      plutchikInferred: rec.vector,
+      dominant: rec.dominant,
+      aroma: rec.aroma,
+      aromaId: rec.aromaId,
+      aromaReason: rec.aromaReason,
+      insight: rec.insight,
       breathingDone: false,
       breathingPattern: breathingPatternFor(isStuck),
-      color: dyad ? colorForDyad(dyad) : colorForDominant(dominant),
-      tomorrowTeaser: 'Завтра твой Компас снова подскажет, куда направить внимание.',
+      color: rec.dyad ? colorForDyad(rec.dyad) : colorForDominant(rec.dominant),
+      tomorrowTeaser: `Завтра Компас снова посмотрит на состояние «${EMOTION_LABELS[rec.dominant].toLowerCase()}» и подберёт следующий шаг.`,
       stuckFlag: isStuck,
-      practiceId: this.computePracticeId(dominant),
-      dyad,
+      practiceId: this.computePracticeId(rec.dominant),
+      dyad: rec.dyad,
     };
   }
 }
