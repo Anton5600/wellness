@@ -1,5 +1,5 @@
 meta:
-  environment: node
+  environment: nodejs
   toolchain:
     name: npm
     version: 22
@@ -8,6 +8,6 @@ build:
   additionalCommands: npm install --include=dev && npm run build
 
 run:
-  scriptName: dist/server.cjs
-  persistencePath: /data
+  scriptName: npm run start
+  persistenceMount: /data
   containerPort: 3000
