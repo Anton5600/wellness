@@ -18,7 +18,7 @@
 1. Зайти на <https://amvera.ru> под тем же аккаунтом (`Anton56`).
 2. **Создать проект → Приложение (Node.js)**.
 3. Подключить GitHub-репозиторий `Anton5600/wellness`, ветка `main`. Если предлагают выбрать конфигурацию — «свой `amvera.yml`» (файл уже в репозитории).
-4. Имя проекта: чтобы вернуть старый адрес `https://wellness-anton56.amvera.io`, назвать проект `wellness` (в аккаунте `Anton56`). Если адрес выдался другой — записать его, он понадобится ниже.
+4. Имя проекта: чтобы вернуть старый адрес `https://wellness-anton56.mia0.amvera.tech`, назвать проект `wellness` (в аккаунте `Anton56`). Если адрес выдался другой — записать его, он понадобится ниже.
 
 ## 2. Переменные окружения
 
@@ -77,7 +77,7 @@ node dist/server.cjs
 3. Если домен изменился:
    - в настройках VK ID и Яндекс OAuth добавить redirect URI `https://<новый-домен>/api/auth/vk/callback` и `https://<новый-домен>/api/auth/yandex/callback`;
    - обновить `VITE_API_URL` в переменных Amvera (и в локальном `.env`);
-   - в `services/apiBase.ts` запасной адрес `wellness-anton56.amvera.io` заменить на новый (или обновить `.env` и пересобрать APK: `npm run android:prepare`, затем `gradlew clean assembleDebug`);
+   - в `services/apiBase.ts` запасной адрес `wellness-anton56.mia0.amvera.tech` заменить на новый (или обновить `.env` и пересобрать APK: `npm run android:prepare`, затем `gradlew clean assembleDebug`);
 4. Проверить с телефона: ритуал → рекомендация, голос, вход VK/Яндекс, Firestore.
 
 ## 5. Если GitHub-интеграция недоступна

@@ -17,7 +17,7 @@ export const resolveApiBaseUrl = (): string => {
       !envUrl.includes('10.0.2.2') &&
       !envUrl.includes('127.0.0.1') &&
       !envUrl.includes('onrender');
-    return (isValid ? envUrl! : 'https://wellness-anton56.amvera.io').replace(/\/+$/, '');
+    return (isValid ? envUrl! : 'https://wellness-anton56.mia0.amvera.tech').replace(/\/+$/, '');
   }
   return '';
 };
