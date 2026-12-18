@@ -1,5 +1,5 @@
 
-import React, { Suspense, lazy, useState, useEffect, useCallback } from 'react';
+import React, { Suspense, lazy, useMemo, useState, useEffect, useCallback } from 'react';
 import { HashRouter, Routes, Route, Navigate, Outlet, useNavigate, useLocation } from 'react-router-dom';
 import { App as CapacitorApp } from '@capacitor/app';
 import { AuthProvider, useAuth } from './context/AuthContext';
@@ -39,6 +39,9 @@ import { compassService } from './services/compassService';
 import { checkPlutchikProfile } from './services/firestoreService';
 import { useFirestoreSync, syncNow, SYNC_EVENT } from './hooks/useFirestoreSync';
 import { PullToRefresh } from './components/PullToRefresh';
+import { AuraBackdrop } from './components/AuraBackdrop';
+import { getAuraScene, getDailyAura } from './services/entryAura';
+import { useIsDarkTheme } from './hooks/useIsDarkTheme';
 
 const BackButtonHandler: React.FC = () => {
   const navigate = useNavigate();
@@ -104,18 +107,26 @@ const App: React.FC = () => {
     }
   }, []);
 
+  // Аура дня — общий фон всех экранов. Красим один слой вне колонки 430px:
+  // колонка прозрачная, экраны тоже, и пятна не дают шва на границе.
+  const isDark = useIsDarkTheme();
+  const auraDate = compassService.getTodayDateStr();
+  const aura = useMemo(() => getDailyAura(auraDate), [auraDate]);
+  const scene = useMemo(() => getAuraScene(aura, isDark), [aura, isDark]);
+
   return (
     <ThemeProvider>
       <AuthProvider>
         <CartProvider>
-          <div
-            className="bg-background-light dark:bg-background-dark min-h-[100dvh]"
-            // «Утренний мост» отдаёт сюда свою ауру дня. Красим ровно один слой:
-            // колонка на время этого экрана становится прозрачной (html.entry-aura),
-            // иначе внешний фон, колонка и слой пятен дают на стыке видимый шов.
-            style={{ backgroundImage: 'var(--entry-aura, none)' }}
-          >
-            <div className="app-column relative mx-auto flex h-full min-h-[100dvh] w-full max-w-[430px] flex-col overflow-x-hidden bg-white shadow-2xl dark:bg-[#0a0a0a] pb-[env(safe-area-inset-bottom)]">
+          <div className="relative min-h-[100dvh] bg-background-light dark:bg-background-dark">
+            <div
+              aria-hidden
+              className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+              style={{ background: scene.base }}
+            >
+              <AuraBackdrop scene={scene} />
+            </div>
+            <div className="app-column relative z-10 mx-auto flex h-full min-h-[100dvh] w-full max-w-[430px] flex-col overflow-x-hidden bg-transparent pb-[env(safe-area-inset-bottom)]">
                 <AppShell />
             </div>
           </div>
@@ -126,7 +137,7 @@ const App: React.FC = () => {
 };
 
 const GateSpinner: React.FC = () => (
-  <div className="flex min-h-[100dvh] items-center justify-center bg-background-light dark:bg-background-dark">
+  <div className="flex min-h-[100dvh] items-center justify-center">
     <div className="size-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
   </div>
 );
@@ -213,7 +224,7 @@ const usePlutchikProfileGate = (): { state: ProfileGateState; retry: () => void 
 
 /** Экран на случай, когда профиль прочитать не удалось: онбординг не показываем. */
 const ProfileUnavailable: React.FC<{ onRetry: () => void }> = ({ onRetry }) => (
-  <div className="flex min-h-[100dvh] flex-col items-center justify-center gap-3 bg-background-light px-10 text-center dark:bg-background-dark">
+  <div className="flex min-h-[100dvh] flex-col items-center justify-center gap-3 px-10 text-center">
     <span className="material-symbols-outlined text-[40px] text-sage dark:text-[#a0c09d]">cloud_off</span>
     <p className="font-semibold text-forest dark:text-white">Не удалось загрузить профиль</p>
     <p className="text-sm text-sage dark:text-[#a0c09d]">
@@ -285,7 +296,7 @@ const AppRoutes: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="bg-background-light dark:bg-background-dark min-h-[100dvh] flex flex-col">
+      <div className="min-h-[100dvh] flex flex-col">
         <div className="relative mx-auto flex h-full min-h-[100dvh] w-full max-w-[430px] flex-col overflow-x-hidden bg-white shadow-2xl dark:bg-[#0a0a0a] animate-pulse">
           <div className="flex items-center p-6 pb-2 justify-between">
             <div className="flex items-center gap-4">

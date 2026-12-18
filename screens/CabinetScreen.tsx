@@ -70,7 +70,7 @@ const CabinetScreen: React.FC = () => {
           );
 
     return (
-        <div className="pb-28 bg-background-light dark:bg-background-dark min-h-[100dvh]">
+        <div className="pb-4 bg-transparent min-h-[100dvh]">
             <header className="p-6 pt-8 flex justify-between items-start">
                 <div>
                     <h1 className="text-3xl font-extrabold text-forest dark:text-white">Моя аптечка</h1>

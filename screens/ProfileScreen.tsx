@@ -60,7 +60,7 @@ const ProfileScreen: React.FC = () => {
     ];
 
     return (
-        <div className="pb-28 bg-background-light dark:bg-background-dark min-h-[100dvh]">
+        <div className="pb-4 bg-transparent min-h-[100dvh]">
             <header className="p-6 pt-8 text-center">
                 <div className="flex justify-center mb-4">
                     <div className="relative">

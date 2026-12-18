@@ -128,7 +128,7 @@ const AdminScreen: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="flex h-screen items-center justify-center bg-background-light dark:bg-background-dark">
+      <div className="flex h-screen items-center justify-center bg-transparent">
         <div className="text-primary animate-spin">
           <span className="material-symbols-outlined text-4xl">refresh</span>
         </div>
@@ -138,7 +138,7 @@ const AdminScreen: React.FC = () => {
 
   if (error || !stats) {
     return (
-      <div className="flex h-screen flex-col items-center justify-center bg-background-light dark:bg-background-dark p-6 text-center">
+      <div className="flex h-screen flex-col items-center justify-center bg-transparent p-6 text-center">
         <span className="material-symbols-outlined text-red-500 text-6xl mb-4">gpp_bad</span>
         <h2 className="text-xl font-bold text-forest dark:text-white mb-2">Доступ запрещен</h2>
         <p className="text-sage mb-6">{error}</p>
@@ -164,7 +164,7 @@ const AdminScreen: React.FC = () => {
   });
 
   return (
-    <div className="min-h-[100dvh] bg-background-light dark:bg-background-dark font-display pb-10">
+    <div className="min-h-[100dvh] bg-transparent font-display pb-10">
       <header className="flex justify-between items-center p-4 bg-white dark:bg-[#1a2d18] shadow-sm sticky top-0 z-10">
         <div className="flex items-center gap-3">
           <button onClick={() => navigate(-1)} className="text-forest dark:text-white flex items-center justify-center p-2 rounded-full hover:bg-gray-100 dark:hover:bg-black/20">

@@ -37,7 +37,7 @@ const LegalScreen: React.FC = () => {
     ));
 
     return (
-        <div className="flex flex-col min-h-[100dvh] w-full bg-background-light dark:bg-background-dark font-display">
+        <div className="flex flex-col min-h-[100dvh] w-full bg-transparent font-display">
             <header className="flex items-center p-4 bg-white dark:bg-[#1f1f1f] shadow-sm sticky top-0 z-10 shrink-0">
                 <button 
                     onClick={() => navigate(-1)} 

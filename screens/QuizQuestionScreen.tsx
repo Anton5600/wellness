@@ -48,8 +48,8 @@ const QuizQuestionScreen: React.FC = () => {
     };
 
     return (
-        <div className="bg-background-light dark:bg-background-dark h-[100dvh] flex flex-col font-display">
-            <header className="flex items-center px-4 py-4 bg-background-light dark:bg-background-dark">
+        <div className="bg-transparent h-[100dvh] flex flex-col font-display">
+            <header className="flex items-center px-4 py-4 bg-transparent">
                 <button onClick={() => currentStep > 0 ? setCurrentStep(currentStep-1) : navigate(-1)} className="text-forest dark:text-white flex size-10 shrink-0 items-center justify-center cursor-pointer">
                     <span className="material-symbols-outlined">arrow_back_ios</span>
                 </button>

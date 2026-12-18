@@ -145,7 +145,7 @@ const ProgressScreen: React.FC = () => {
     };
 
     return (
-        <div className="pb-28 bg-background-light dark:bg-background-dark min-h-[100dvh] flex flex-col">
+        <div className="pb-4 bg-transparent min-h-[100dvh] flex flex-col">
             <header className="p-6 pt-8 flex items-start justify-between">
                 <div>
                     <h1 className="text-3xl font-extrabold text-forest dark:text-white">Динамика</h1>

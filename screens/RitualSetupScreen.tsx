@@ -55,7 +55,7 @@ const RitualSetupScreen: React.FC = () => {
   };
 
   return (
-    <div className="flex h-[100dvh] flex-col bg-background-light dark:bg-background-dark font-display">
+    <div className="flex h-[100dvh] flex-col bg-transparent font-display">
       <header className="flex items-center p-4 pb-2">
         <h2 className="text-forest dark:text-white text-lg font-bold flex-1 text-center">
           Настройка ритуалов

@@ -38,7 +38,7 @@ const OnboardingResultScreen: React.FC = () => {
   }, [user?.uid]);
 
   return (
-    <div className="flex min-h-[100dvh] flex-col bg-background-light dark:bg-background-dark font-display">
+    <div className="flex min-h-[100dvh] flex-col bg-transparent font-display">
       <main className="flex-1 overflow-y-auto px-6 pb-[calc(7rem+env(safe-area-inset-bottom))]">
         <div className="pt-10 text-center">
           <h1 className="text-forest dark:text-white text-3xl font-extrabold leading-tight">

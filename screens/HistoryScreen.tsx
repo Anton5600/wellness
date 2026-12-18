@@ -43,7 +43,7 @@ const HistoryScreen: React.FC = () => {
     };
 
     return (
-        <div className="pb-28 bg-background-light dark:bg-background-dark min-h-[100dvh]">
+        <div className="pb-4 bg-transparent min-h-[100dvh]">
             <header className="p-6 pt-8">
                 <h1 className="text-3xl font-extrabold text-forest dark:text-white">История</h1>
                 <p className="text-sage dark:text-gray-400 mt-1">Просмотрите свои прошлые эмоциональные состояния.</p>

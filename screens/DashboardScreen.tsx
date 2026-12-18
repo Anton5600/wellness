@@ -274,7 +274,7 @@ const DashboardScreen: React.FC = () => {
   }
 
   return (
-    <div className="pb-28 bg-background-light dark:bg-background-dark min-h-[100dvh]">
+    <div className="pb-4 bg-transparent min-h-[100dvh]">
       <header
         className="flex items-center p-6 pb-2 justify-between"
         style={dayColor && /^#[0-9a-f]{6}$/i.test(dayColor)

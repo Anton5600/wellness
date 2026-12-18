@@ -124,7 +124,7 @@ export const WearablesScreen: React.FC = () => {
   const stressColor = getStressColor(metrics.stressLevel);
 
   return (
-    <div className="pb-28 bg-background-light dark:bg-background-dark min-h-[100dvh]">
+    <div className="pb-4 bg-transparent min-h-[100dvh]">
       {/* Header */}
       <header className="p-6 pt-8 bg-white dark:bg-[#1f1f1f] border-b border-gray-100 dark:border-white/10 shadow-sm">
         <div className="flex items-center justify-between">

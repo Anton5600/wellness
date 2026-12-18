@@ -10,7 +10,7 @@ const OnboardingScreen: React.FC = () => {
     };
 
     return (
-        <div className="relative flex h-[100dvh] w-full flex-col overflow-hidden bg-background-light dark:bg-background-dark">
+        <div className="relative flex h-[100dvh] w-full flex-col overflow-hidden bg-transparent">
             <div className="absolute top-0 left-0 right-0 h-[65%]">
                 <div 
                     className="absolute inset-0 bg-cover bg-center" 

@@ -110,8 +110,8 @@ const SecurityScreen: React.FC = () => {
     };
 
     return (
-        <div className="pb-28 bg-background-light dark:bg-background-dark min-h-[100dvh]">
-            <header className="flex items-center p-4 pb-2 sticky top-0 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md z-40">
+        <div className="pb-4 bg-transparent min-h-[100dvh]">
+            <header className="flex items-center p-4 pb-2 sticky top-0 bg-white/70 dark:bg-black/60 backdrop-blur-md z-40">
                 <button onClick={() => navigate(-1)} className="text-forest dark:text-white flex size-12 shrink-0 items-center justify-center cursor-pointer">
                     <span className="material-symbols-outlined text-2xl">arrow_back_ios_new</span>
                 </button>

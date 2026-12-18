@@ -72,7 +72,7 @@ const AdminOrdersScreen: React.FC = () => {
   };
 
   return (
-    <div className="min-h-[100dvh] bg-background-light dark:bg-background-dark font-display pb-10">
+    <div className="min-h-[100dvh] bg-transparent font-display pb-10">
       <header className="flex justify-between items-center p-4 bg-white dark:bg-[#1a2d18] shadow-sm sticky top-0 z-10">
         <div className="flex items-center gap-3">
           <button onClick={() => navigate(-1)} className="text-forest dark:text-white flex items-center justify-center p-2 rounded-full hover:bg-gray-100 dark:hover:bg-black/20">

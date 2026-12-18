@@ -1,4 +1,4 @@
-import React, { useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
@@ -10,8 +10,7 @@ import {
 } from '../services/recommendation/entry';
 import { PRACTICE_BY_ID } from '../data/practices';
 import { EveningFeedback } from '../types';
-import { getAuraScene, getDailyAura } from '../services/entryAura';
-import { AuraBackdrop } from '../components/AuraBackdrop';
+import { getDailyAura } from '../services/entryAura';
 import { useIsDarkTheme } from '../hooks/useIsDarkTheme';
 
 const FEEDBACK_OPTIONS: Array<{ value: EveningFeedback; label: string; icon: string }> = [
@@ -53,28 +52,11 @@ const EntryBridgeScreen: React.FC = () => {
     return () => { cancelled = true; };
   }, [uid]);
 
-  // Аура дня: своя на каждую дату. Считаем до раннего return, чтобы не нарушать
-  // порядок хуков и показать цвет уже на спиннере загрузки.
+  // Аура дня: своя на каждую дату. Общий фон (подложка + пятна) теперь рисуется
+  // на уровне App — здесь только цвет свечения вокруг точки.
   const isDark = useIsDarkTheme();
   const aura = useMemo(() => getDailyAura(compassService.getTodayDateStr()), []);
   const palette = isDark ? aura.dark : aura.light;
-  const scene = useMemo(() => getAuraScene(aura, isDark), [aura, isDark]);
-  const background = scene.base;
-
-  // Колонка приложения ограничена 430px: отдаём градиент наружу через CSS-переменную,
-  // а саму колонку на время экрана делаем прозрачной. Красит ровно один слой — иначе
-  // внешний фон, колонка и пятна дают на стыке чёткую границу.
-  // Layout-эффект: колонка должна стать прозрачной до первой отрисовки, иначе на тёмной
-  // теме успевает мигнуть белая полоса.
-  useLayoutEffect(() => {
-    const root = document.documentElement;
-    root.classList.add('entry-aura');
-    root.style.setProperty('--entry-aura', background);
-    return () => {
-      root.classList.remove('entry-aura');
-      root.style.removeProperty('--entry-aura');
-    };
-  }, [background]);
 
   if (!ctx) {
     return (
@@ -131,9 +113,7 @@ const EntryBridgeScreen: React.FC = () => {
 
   return (
     <div className="relative overflow-hidden flex min-h-[100dvh] flex-col justify-center px-6 py-10">
-      {/* Живой фон: крупные пятна дрейфуют и перекрёстно проявляются (как в плеере).
-          Подложку рисует внешний контейнер через --entry-aura. */}
-      <AuraBackdrop scene={scene} />
+      {/* Живой фон рисует App (общий для всех экранов). */}
 
       {/* Тёплый свет разливается от центра (вчера был критический пульс). */}
       {decision.warmBackground && (

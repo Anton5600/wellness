@@ -1,5 +1,6 @@
 
 import React from 'react';
+import { createPortal } from 'react-dom';
 import { Link, useLocation } from 'react-router-dom';
 
 interface NavItemProps {
@@ -31,23 +32,34 @@ const BottomNavBar: React.FC = () => {
     { to: '/profile', icon: 'person', label: 'Профиль' },
   ];
   
+  // Панель рендерим порталом в body: PullToRefresh оборачивает экран в элемент
+  // с transform, а transform делает `position: fixed` дочерним относительно него —
+  // панель «приклеивалась» к концу контента и перекрывала последний блок.
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 mx-auto max-w-[430px] bg-white/80 backdrop-blur-xl dark:bg-background-dark/80 border-t border-gray-100 dark:border-white/10 pb-[env(safe-area-inset-bottom)]">
-      <div className="flex justify-around items-center h-20 px-4">
-        {navItems.map(item => (
-            <NavItem
-                key={item.to}
-                to={item.to}
-                icon={item.icon}
-                label={item.label}
-                active={location.pathname === item.to || (item.to === '/profile' && location.pathname === '/profile')}
-            />
-        ))}
-      </div>
-       <div className="flex justify-center pb-2">
-            <div className="w-32 h-1 bg-black/20 dark:bg-white/20 rounded-full"></div>
-       </div>
-    </nav>
+    <>
+      {/* Резерв под фиксированную панель: экраны с BNB не обрезают последний блок.
+          Высота = h-20 (80px) + индикатор (12px) + safe-area снизу. */}
+      <div aria-hidden className="h-[calc(92px+env(safe-area-inset-bottom))]" />
+      {createPortal(
+        <nav className="fixed bottom-0 left-0 right-0 z-50 mx-auto max-w-[430px] bg-white/85 backdrop-blur-xl dark:bg-[#0a0a0a]/85 border-t border-gray-100 dark:border-white/10 pb-[env(safe-area-inset-bottom)]">
+          <div className="flex justify-around items-center h-20 px-4">
+            {navItems.map(item => (
+                <NavItem
+                    key={item.to}
+                    to={item.to}
+                    icon={item.icon}
+                    label={item.label}
+                    active={location.pathname === item.to || (item.to === '/profile' && location.pathname === '/profile')}
+                />
+            ))}
+          </div>
+          <div className="flex justify-center pb-2">
+                <div className="w-32 h-1 bg-black/20 dark:bg-white/20 rounded-full"></div>
+          </div>
+        </nav>,
+        document.body,
+      )}
+    </>
   );
 };
 

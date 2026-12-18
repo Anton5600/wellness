@@ -136,7 +136,7 @@ const SignInScreen: React.FC = () => {
   };
 
   return (
-    <div className="font-display bg-background-light dark:bg-background-dark min-h-[100dvh] flex flex-col">
+    <div className="font-display bg-transparent min-h-[100dvh] flex flex-col">
       <div className="flex items-center bg-transparent p-4 pb-2 justify-between">
         <button onClick={() => isForgotPassword ? setIsForgotPassword(false) : navigate(-1)} className="text-forest dark:text-white flex size-12 shrink-0 items-center justify-center">
           <span className="material-symbols-outlined text-2xl">arrow_back_ios</span>
@@ -250,7 +250,7 @@ const SignInScreen: React.FC = () => {
               <>
                 <div className="relative flex items-center justify-center my-1">
                   <div className="border-t border-sage/20 w-full"></div>
-                  <span className="bg-background-light dark:bg-background-dark px-3 text-xs text-sage font-medium uppercase tracking-wider">или</span>
+                  <span className="bg-transparent px-3 text-xs text-sage font-medium uppercase tracking-wider">или</span>
                   <div className="border-t border-sage/20 w-full"></div>
                 </div>
 
