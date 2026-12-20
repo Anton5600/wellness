@@ -7,7 +7,10 @@ import { AuraBlob, AuraScene } from '../services/entryAura';
  */
 const blobGradient = (blob: AuraBlob, hue: number): string => {
   const shade = `hsla(${Math.round(hue + blob.hueOffset)}, ${blob.saturation}%, ${blob.lightness}%, `;
-  return `radial-gradient(circle at 50% 50%, ${shade}${blob.alpha}) 0%, ${shade}0) 70%)`;
+  // `closest-side` — эллипс градиента совпадает с пропорциями элемента; пятно
+  // гарантированно гаснет (alpha 0) до границы border-radius, даже если элемент
+  // вытянут по вертикали (портретный экран). Иначе обрезанный градиент даёт шов.
+  return `radial-gradient(ellipse closest-side at 50% 50%, ${shade}${blob.alpha}) 0%, ${shade}0) 70%)`;
 };
 
 /**
