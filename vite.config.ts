@@ -1,5 +1,8 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { readFileSync } from 'node:fs'
+
+const appVersion = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')).version as string
 
 /**
  * Тяжёлые библиотеки выносим в отдельные чанки: они меняются редко и переживают
@@ -16,6 +19,11 @@ const heavyLibs: Record<string, string[]> = {
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [react()],
+  // Номер версии из package.json вшивается в бандл — экран «О программе» показывает
+  // ровно ту версию, что реально установлена на устройстве.
+  define: {
+    __APP_VERSION__: JSON.stringify(appVersion),
+  },
   build: {
     rollupOptions: {
       output: {

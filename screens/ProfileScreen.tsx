@@ -112,6 +112,9 @@ const ProfileScreen: React.FC = () => {
                         <span className="material-symbols-outlined">info</span>
                         <span>О программе</span>
                     </button>
+                    <p className="text-center text-xs font-semibold text-sage dark:text-gray-400">
+                        Версия {__APP_VERSION__}
+                    </p>
                      <button onClick={signOut} className="w-full flex items-center justify-center gap-3 p-4 rounded-xl bg-red-500/10 text-red-500 font-bold active:scale-[0.98] transition-transform">
                         <span className="material-symbols-outlined">logout</span>
                         <span>Выйти</span>
@@ -129,6 +132,9 @@ const ProfileScreen: React.FC = () => {
                             </button>
                         </div>
                         <div className="space-y-4 text-sage dark:text-gray-300">
+                            <p>
+                                <strong className="text-forest dark:text-white">Версия приложения:</strong> {__APP_VERSION__}
+                            </p>
                             <p>
                                 <strong className="text-forest dark:text-white">Идея и разработка:</strong><br/>
                                 Антон Карпов © 2026
