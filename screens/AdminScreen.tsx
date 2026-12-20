@@ -165,7 +165,7 @@ const AdminScreen: React.FC = () => {
 
   return (
     <div className="min-h-[100dvh] bg-transparent font-display pb-10">
-      <header className="flex justify-between items-center p-4 bg-white dark:bg-[#1a2d18] shadow-sm sticky top-0 z-10">
+      <header className="flex justify-between items-center p-4 bg-white dark:bg-[#1a2d18]/80 shadow-sm sticky top-0 z-10">
         <div className="flex items-center gap-3">
           <button onClick={() => navigate(-1)} className="text-forest dark:text-white flex items-center justify-center p-2 rounded-full hover:bg-gray-100 dark:hover:bg-black/20">
             <span className="material-symbols-outlined">arrow_back</span>
@@ -181,7 +181,7 @@ const AdminScreen: React.FC = () => {
         
         {/* Overview Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          <div className="bg-white dark:bg-[#1f1f1f] rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-800 flex flex-col justify-center">
+          <div className="bg-white dark:bg-[#1f1f1f]/80 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-800 flex flex-col justify-center">
             <div className="flex items-center gap-4 mb-2">
               <div className="size-14 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
                 <span className="material-symbols-outlined text-3xl">analytics</span>
@@ -193,7 +193,7 @@ const AdminScreen: React.FC = () => {
             </div>
           </div>
           
-          <div className="bg-white dark:bg-[#1f1f1f] rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-800 flex flex-col justify-center">
+          <div className="bg-white dark:bg-[#1f1f1f]/80 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-800 flex flex-col justify-center">
             <div className="flex items-center gap-4 mb-2">
               <div className="size-14 rounded-full bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 flex items-center justify-center shrink-0">
                 <span className="material-symbols-outlined text-3xl">favorite</span>
@@ -209,7 +209,7 @@ const AdminScreen: React.FC = () => {
 
           <div 
             onClick={() => navigate('/admin-oils')}
-            className="bg-white dark:bg-[#1f1f1f] cursor-pointer rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-800 flex flex-col justify-center items-center hover:bg-gray-50 dark:hover:bg-black/20 transition-colors group">
+            className="bg-white dark:bg-[#1f1f1f]/80 cursor-pointer rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-800 flex flex-col justify-center items-center hover:bg-gray-50 dark:hover:bg-black/20 transition-colors group">
             <div className="size-14 rounded-full bg-primary/20 text-primary flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
               <span className="material-symbols-outlined text-3xl">inventory_2</span>
             </div>
@@ -219,7 +219,7 @@ const AdminScreen: React.FC = () => {
 
           <div 
             onClick={() => navigate('/admin-cards')}
-            className="bg-white dark:bg-[#1f1f1f] cursor-pointer rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-800 flex flex-col justify-center items-center hover:bg-gray-50 dark:hover:bg-black/20 transition-colors group">
+            className="bg-white dark:bg-[#1f1f1f]/80 cursor-pointer rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-800 flex flex-col justify-center items-center hover:bg-gray-50 dark:hover:bg-black/20 transition-colors group">
             <div className="size-14 rounded-full bg-pink-100 dark:bg-pink-900/30 text-pink-600 dark:text-pink-400 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
               <span className="material-symbols-outlined text-3xl">view_carousel</span>
             </div>
@@ -229,7 +229,7 @@ const AdminScreen: React.FC = () => {
 
           <div 
             onClick={() => navigate('/admin-orders')}
-            className="col-span-1 md:col-span-2 lg:col-span-1 bg-white dark:bg-[#1f1f1f] cursor-pointer rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-800 flex flex-col justify-center items-center hover:bg-gray-50 dark:hover:bg-black/20 transition-colors group">
+            className="col-span-1 md:col-span-2 lg:col-span-1 bg-white dark:bg-[#1f1f1f]/80 cursor-pointer rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-800 flex flex-col justify-center items-center hover:bg-gray-50 dark:hover:bg-black/20 transition-colors group">
             <div className="size-14 rounded-full bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
               <span className="material-symbols-outlined text-3xl">local_shipping</span>
             </div>
@@ -239,7 +239,7 @@ const AdminScreen: React.FC = () => {
         </div>
 
         {/* Emotions Breakdown */}
-        <div className="bg-white dark:bg-[#1f1f1f] rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-800">
+        <div className="bg-white dark:bg-[#1f1f1f]/80 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-800">
           <h2 className="text-lg font-bold text-forest dark:text-white mb-4 flex items-center gap-2">
             <span className="material-symbols-outlined text-primary">pie_chart</span>
             Статистика эмоций
@@ -271,7 +271,7 @@ const AdminScreen: React.FC = () => {
         </div>
 
         {/* Recent Activity */}
-        <div className="bg-white dark:bg-[#1f1f1f] rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-800">
+        <div className="bg-white dark:bg-[#1f1f1f]/80 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-800">
           <h2 className="text-lg font-bold text-forest dark:text-white mb-4 flex items-center gap-2">
             <span className="material-symbols-outlined text-primary">history</span>
             Последние 10 опросов

@@ -119,7 +119,7 @@ const SecurityScreen: React.FC = () => {
             </header>
 
             <main className="px-6 mt-4">
-                <div className="bg-white dark:bg-[#1f1f1f] rounded-xl p-4 shadow-sm border border-gray-100 dark:border-gray-800">
+                <div className="bg-white dark:bg-[#1f1f1f]/80 rounded-xl p-4 shadow-sm border border-gray-100 dark:border-gray-800">
                     <div className="flex items-center justify-between">
                         <div>
                             <h3 className="font-bold text-forest dark:text-white text-lg">Вход по ПИН-коду</h3>
@@ -137,7 +137,7 @@ const SecurityScreen: React.FC = () => {
                 <div className="mt-8">
                     <button 
                         onClick={() => setShowDeleteModal(true)}
-                        className="w-full bg-white dark:bg-[#1f1f1f] rounded-xl p-4 shadow-sm border border-red-100 dark:border-red-900/30 flex items-center justify-between"
+                        className="w-full bg-white dark:bg-[#1f1f1f]/80 rounded-xl p-4 shadow-sm border border-red-100 dark:border-red-900/30 flex items-center justify-between"
                     >
                         <div className="text-left">
                             <h3 className="font-bold text-red-500 text-lg">Удалить аккаунт</h3>
@@ -203,7 +203,7 @@ const SecurityScreen: React.FC = () => {
             {/* Delete Account Modal */}
             {showDeleteModal && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-6 bg-black/50 backdrop-blur-sm" onClick={() => !isDeleting && setShowDeleteModal(false)}>
-                    <div className="bg-white dark:bg-[#1f1f1f] rounded-2xl p-6 w-full max-w-sm shadow-2xl" onClick={e => e.stopPropagation()}>
+                    <div className="bg-white dark:bg-[#1f1f1f]/80 rounded-2xl p-6 w-full max-w-sm shadow-2xl" onClick={e => e.stopPropagation()}>
                         <h2 className="text-xl font-bold text-red-500 mb-2">Удаление аккаунта</h2>
                         <p className="text-sage dark:text-gray-300 mb-6">
                             Вы уверены, что хотите удалить свой аккаунт? Это действие необратимо. Вся ваша история эмоций будет удалена навсегда.

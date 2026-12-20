@@ -11,7 +11,7 @@ const AdminCardsScreen: React.FC = () => {
 
   return (
     <div className="min-h-[100dvh] bg-transparent font-display pb-10">
-      <header className="flex justify-between items-center p-4 bg-white dark:bg-[#1a2d18] shadow-sm sticky top-0 z-10">
+      <header className="flex justify-between items-center p-4 bg-white dark:bg-[#1a2d18]/80 shadow-sm sticky top-0 z-10">
         <div className="flex items-center gap-3">
           <button onClick={() => navigate(-1)} className="text-forest dark:text-white flex items-center justify-center p-2 rounded-full hover:bg-gray-100 dark:hover:bg-black/20">
             <span className="material-symbols-outlined">arrow_back</span>
@@ -31,7 +31,7 @@ const AdminCardsScreen: React.FC = () => {
               <div 
                 key={card.id} 
                 onClick={() => setSelectedCard(card.id)}
-                className="bg-white dark:bg-[#1f1f1f] rounded-2xl overflow-hidden shadow-sm border border-gray-100 dark:border-gray-800 cursor-pointer hover:shadow-md transition-shadow group"
+                className="bg-white dark:bg-[#1f1f1f]/80 rounded-2xl overflow-hidden shadow-sm border border-gray-100 dark:border-gray-800 cursor-pointer hover:shadow-md transition-shadow group"
               >
                 <div className="aspect-[3/4] relative overflow-hidden">
                   <div 
@@ -60,7 +60,7 @@ const AdminCardsScreen: React.FC = () => {
           onClick={() => setSelectedCard(null)}
         >
           <div 
-            className="bg-white dark:bg-[#1a2d18] rounded-3xl w-full max-w-md overflow-hidden relative shadow-2xl flex flex-col border border-[#e2e8e1] dark:border-sage/30"
+            className="bg-white dark:bg-[#1a2d18]/80 rounded-3xl w-full max-w-md overflow-hidden relative shadow-2xl flex flex-col border border-[#e2e8e1] dark:border-sage/30"
             onClick={e => e.stopPropagation()}
           >
             {/* Upper part: Pristine Art Frame */}

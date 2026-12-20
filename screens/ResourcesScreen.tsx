@@ -30,7 +30,7 @@ export const ResourcesScreen: React.FC = () => {
           <h2 className="text-sm font-bold text-sage dark:text-gray-400 uppercase tracking-wider mb-3">Практики самопомощи</h2>
           <div className="space-y-3">
             {GROUNDING_EXERCISES.map((ex) => (
-              <div key={ex.title} className="bg-white dark:bg-[#1f1f1f] rounded-2xl p-4 shadow-sm border border-gray-100 dark:border-gray-800 flex gap-3">
+              <div key={ex.title} className="bg-white dark:bg-[#1f1f1f]/80 rounded-2xl p-4 shadow-sm border border-gray-100 dark:border-gray-800 flex gap-3">
                 <div className="size-11 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
                   <span className="material-symbols-outlined text-primary text-2xl">{ex.icon}</span>
                 </div>
@@ -45,7 +45,7 @@ export const ResourcesScreen: React.FC = () => {
 
         <section>
           <h2 className="text-sm font-bold text-sage dark:text-gray-400 uppercase tracking-wider mb-3">Кризисные контакты</h2>
-          <div className="bg-white dark:bg-[#1f1f1f] rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 divide-y divide-gray-100 dark:divide-gray-800">
+          <div className="bg-white dark:bg-[#1f1f1f]/80 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 divide-y divide-gray-100 dark:divide-gray-800">
             {CRISIS_RESOURCES.map((r) => (
               <div key={r.name} className="flex items-center justify-between p-4">
                 <div className="pr-3">

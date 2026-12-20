@@ -37,7 +37,7 @@ export const Disclosure: React.FC<DisclosureProps> = ({
 
   return (
     <div
-      className={`rounded-2xl bg-white dark:bg-[#1f1f1f] border border-gray-100 dark:border-gray-800 overflow-hidden ${
+      className={`rounded-2xl bg-white dark:bg-[#1f1f1f]/80 border border-gray-100 dark:border-gray-800 overflow-hidden ${
         className ?? ''
       }`}
     >

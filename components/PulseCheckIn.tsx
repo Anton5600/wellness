@@ -183,7 +183,7 @@ export const PulseCheckIn: React.FC<PulseCheckInProps> = ({
 
   if (phase === 'input') {
     return (
-      <div className="bg-white dark:bg-[#1f1f1f] rounded-2xl p-5 shadow-sm border border-gray-100 dark:border-gray-800">
+      <div className="bg-white dark:bg-[#1f1f1f]/80 rounded-2xl p-5 shadow-sm border border-gray-100 dark:border-gray-800">
         <div className="flex items-center gap-2 mb-3">
           <span className="material-symbols-outlined text-primary text-xl">monitor_heart</span>
           <h3 className="text-base font-bold text-forest dark:text-white">Пульс дня</h3>
@@ -251,7 +251,7 @@ export const PulseCheckIn: React.FC<PulseCheckInProps> = ({
 
   // phase === 'result'
   return (
-    <div className="bg-white dark:bg-[#1f1f1f] rounded-2xl p-5 shadow-sm border border-gray-100 dark:border-gray-800">
+    <div className="bg-white dark:bg-[#1f1f1f]/80 rounded-2xl p-5 shadow-sm border border-gray-100 dark:border-gray-800">
       <div className="flex items-center gap-2 mb-3">
         <span className="material-symbols-outlined text-primary text-xl">
           {result?.scenario === 'shift'

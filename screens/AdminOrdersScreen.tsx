@@ -73,7 +73,7 @@ const AdminOrdersScreen: React.FC = () => {
 
   return (
     <div className="min-h-[100dvh] bg-transparent font-display pb-10">
-      <header className="flex justify-between items-center p-4 bg-white dark:bg-[#1a2d18] shadow-sm sticky top-0 z-10">
+      <header className="flex justify-between items-center p-4 bg-white dark:bg-[#1a2d18]/80 shadow-sm sticky top-0 z-10">
         <div className="flex items-center gap-3">
           <button onClick={() => navigate(-1)} className="text-forest dark:text-white flex items-center justify-center p-2 rounded-full hover:bg-gray-100 dark:hover:bg-black/20">
             <span className="material-symbols-outlined">arrow_back</span>
@@ -89,13 +89,13 @@ const AdminOrdersScreen: React.FC = () => {
         {loading ? (
           <div className="text-center p-10"><span className="material-symbols-outlined animate-spin text-4xl text-primary">refresh</span></div>
         ) : orders.length === 0 ? (
-          <div className="bg-white dark:bg-[#1f1f1f] rounded-2xl p-10 text-center border border-gray-100 dark:border-gray-800">
+          <div className="bg-white dark:bg-[#1f1f1f]/80 rounded-2xl p-10 text-center border border-gray-100 dark:border-gray-800">
             <span className="material-symbols-outlined text-6xl text-sage/50 mb-2">inbox</span>
             <p className="text-sage text-lg">Заказов пока нет</p>
           </div>
         ) : (
           orders.map(order => (
-            <div key={order.id} className="bg-white dark:bg-[#1f1f1f] rounded-2xl p-5 shadow-sm border border-gray-100 dark:border-gray-800 flex flex-col gap-4">
+            <div key={order.id} className="bg-white dark:bg-[#1f1f1f]/80 rounded-2xl p-5 shadow-sm border border-gray-100 dark:border-gray-800 flex flex-col gap-4">
               <div className="flex justify-between items-start">
                 <div>
                   <p className="text-xs text-sage font-mono mb-1">Заказ #{order.id?.substring(0, 8).toUpperCase()}</p>

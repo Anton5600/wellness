@@ -126,7 +126,7 @@ export const WearablesScreen: React.FC = () => {
   return (
     <div className="pb-4 bg-transparent min-h-[100dvh]">
       {/* Header */}
-      <header className="p-6 pt-8 bg-white dark:bg-[#1f1f1f] border-b border-gray-100 dark:border-white/10 shadow-sm">
+      <header className="p-6 pt-8 bg-white dark:bg-[#1f1f1f]/80 border-b border-gray-100 dark:border-white/10 shadow-sm">
         <div className="flex items-center justify-between">
           <button 
             onClick={() => navigate(-1)} 
@@ -450,7 +450,7 @@ export const WearablesScreen: React.FC = () => {
       {/* Connect Device Modal */}
       {showConnectModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-fade-in">
-          <div className="bg-white dark:bg-[#1a2d18] w-full max-w-sm rounded-3xl p-6 shadow-2xl border border-white/20 relative">
+          <div className="bg-white dark:bg-[#1a2d18]/80 w-full max-w-sm rounded-3xl p-6 shadow-2xl border border-white/20 relative">
             <div className="flex items-center justify-between mb-3 pb-2 border-b border-gray-100 dark:border-white/10">
               <h3 className="text-base font-extrabold text-forest dark:text-white flex items-center gap-2">
                 <span className="material-symbols-outlined text-primary">watch</span>

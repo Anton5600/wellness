@@ -54,7 +54,7 @@ const WheelColumn: React.FC<WheelColumnProps> = ({ items, selected, onSelect }) 
 
   return (
     <div
-      className="relative overflow-hidden rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-[#1f1f1f]"
+      className="relative overflow-hidden rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-[#1f1f1f]/80"
       style={{ height: ITEM_HEIGHT * VISIBLE, width: 76 }}
     >
       {/* Центральная подсветка выбранного элемента */}

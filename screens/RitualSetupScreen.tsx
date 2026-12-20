@@ -74,7 +74,7 @@ const RitualSetupScreen: React.FC = () => {
         </div>
 
         <div className="mt-8 flex flex-col gap-6">
-          <section className="rounded-2xl bg-white dark:bg-[#1f1f1f] border border-gray-100 dark:border-gray-800 p-5 shadow-sm">
+          <section className="rounded-2xl bg-white dark:bg-[#1f1f1f]/80 border border-gray-100 dark:border-gray-800 p-5 shadow-sm">
             <div className="flex items-center gap-3">
               <span className="material-symbols-outlined text-amber-500 text-3xl">wb_sunny</span>
               <div>
@@ -87,7 +87,7 @@ const RitualSetupScreen: React.FC = () => {
             </div>
           </section>
 
-          <section className="rounded-2xl bg-white dark:bg-[#1f1f1f] border border-gray-100 dark:border-gray-800 p-5 shadow-sm">
+          <section className="rounded-2xl bg-white dark:bg-[#1f1f1f]/80 border border-gray-100 dark:border-gray-800 p-5 shadow-sm">
             <div className="flex items-center gap-3">
               <span className="material-symbols-outlined text-indigo-400 text-3xl">nights_stay</span>
               <div>
@@ -100,7 +100,7 @@ const RitualSetupScreen: React.FC = () => {
             </div>
           </section>
 
-          <section className="rounded-2xl bg-white dark:bg-[#1f1f1f] border border-gray-100 dark:border-gray-800 p-5 shadow-sm">
+          <section className="rounded-2xl bg-white dark:bg-[#1f1f1f]/80 border border-gray-100 dark:border-gray-800 p-5 shadow-sm">
             <div className="flex items-center gap-3">
               <span className="material-symbols-outlined text-primary text-3xl">edit_note</span>
               <div>

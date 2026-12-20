@@ -93,7 +93,7 @@ const ProfileScreen: React.FC = () => {
             )}
 
             <main className="px-6 mt-4">
-                <div className="bg-white dark:bg-[#1f1f1f] rounded-xl overflow-hidden shadow-sm">
+                <div className="bg-white dark:bg-[#1f1f1f]/80 rounded-xl overflow-hidden shadow-sm">
                     {menuItems.map((item, index) => (
                         <button 
                             key={item.name} 
@@ -108,7 +108,7 @@ const ProfileScreen: React.FC = () => {
                 </div>
 
                 <div className="mt-6 flex flex-col gap-3">
-                    <button onClick={() => setShowAbout(true)} className="w-full flex items-center justify-center gap-3 p-4 rounded-xl bg-gray-100 dark:bg-[#1f1f1f] text-forest dark:text-white font-bold active:scale-[0.98] transition-transform shadow-sm">
+                    <button onClick={() => setShowAbout(true)} className="w-full flex items-center justify-center gap-3 p-4 rounded-xl bg-gray-100 dark:bg-[#1f1f1f]/80 text-forest dark:text-white font-bold active:scale-[0.98] transition-transform shadow-sm">
                         <span className="material-symbols-outlined">info</span>
                         <span>О программе</span>
                     </button>
@@ -124,7 +124,7 @@ const ProfileScreen: React.FC = () => {
             
             {showAbout && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-6 bg-black/50 backdrop-blur-sm" onClick={() => setShowAbout(false)}>
-                    <div className="bg-white dark:bg-[#1f1f1f] rounded-2xl p-6 w-full max-w-sm shadow-2xl" onClick={e => e.stopPropagation()}>
+                    <div className="bg-white dark:bg-[#1f1f1f]/80 rounded-2xl p-6 w-full max-w-sm shadow-2xl" onClick={e => e.stopPropagation()}>
                         <div className="flex justify-between items-center mb-4">
                             <h2 className="text-xl font-bold text-forest dark:text-white">О программе</h2>
                             <button onClick={() => setShowAbout(false)} className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
@@ -156,7 +156,7 @@ const ProfileScreen: React.FC = () => {
 
             {showThemeModal && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-6 bg-black/50 backdrop-blur-sm" onClick={() => setShowThemeModal(false)}>
-                    <div className="bg-white dark:bg-[#1f1f1f] rounded-2xl p-6 w-full max-w-sm shadow-2xl" onClick={e => e.stopPropagation()}>
+                    <div className="bg-white dark:bg-[#1f1f1f]/80 rounded-2xl p-6 w-full max-w-sm shadow-2xl" onClick={e => e.stopPropagation()}>
                         <div className="flex justify-between items-center mb-4">
                             <h2 className="text-xl font-bold text-forest dark:text-white">Тема оформления</h2>
                             <button onClick={() => setShowThemeModal(false)} className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
@@ -166,7 +166,7 @@ const ProfileScreen: React.FC = () => {
                         <div className="space-y-3">
                             <button 
                                 onClick={() => { setTheme('light'); setShowThemeModal(false); }}
-                                className={`w-full flex items-center justify-between p-4 rounded-xl border-2 transition-all ${theme === 'light' ? 'border-primary bg-primary/5' : 'border-gray-200 dark:border-gray-700 bg-white dark:bg-[#1f1f1f]'}`}
+                                className={`w-full flex items-center justify-between p-4 rounded-xl border-2 transition-all ${theme === 'light' ? 'border-primary bg-primary/5' : 'border-gray-200 dark:border-gray-700 bg-white dark:bg-[#1f1f1f]/80'}`}
                             >
                                 <div className="flex items-center gap-3">
                                     <span className="material-symbols-outlined text-forest dark:text-white">light_mode</span>
@@ -176,7 +176,7 @@ const ProfileScreen: React.FC = () => {
                             </button>
                             <button 
                                 onClick={() => { setTheme('dark'); setShowThemeModal(false); }}
-                                className={`w-full flex items-center justify-between p-4 rounded-xl border-2 transition-all ${theme === 'dark' ? 'border-primary bg-primary/5' : 'border-gray-200 dark:border-gray-700 bg-white dark:bg-[#1f1f1f]'}`}
+                                className={`w-full flex items-center justify-between p-4 rounded-xl border-2 transition-all ${theme === 'dark' ? 'border-primary bg-primary/5' : 'border-gray-200 dark:border-gray-700 bg-white dark:bg-[#1f1f1f]/80'}`}
                             >
                                 <div className="flex items-center gap-3">
                                     <span className="material-symbols-outlined text-forest dark:text-white">dark_mode</span>
@@ -186,7 +186,7 @@ const ProfileScreen: React.FC = () => {
                             </button>
                             <button 
                                 onClick={() => { setTheme('system'); setShowThemeModal(false); }}
-                                className={`w-full flex items-center justify-between p-4 rounded-xl border-2 transition-all ${theme === 'system' ? 'border-primary bg-primary/5' : 'border-gray-200 dark:border-gray-700 bg-white dark:bg-[#1f1f1f]'}`}
+                                className={`w-full flex items-center justify-between p-4 rounded-xl border-2 transition-all ${theme === 'system' ? 'border-primary bg-primary/5' : 'border-gray-200 dark:border-gray-700 bg-white dark:bg-[#1f1f1f]/80'}`}
                             >
                                 <div className="flex items-center gap-3">
                                     <span className="material-symbols-outlined text-forest dark:text-white">settings_system_daydream</span>

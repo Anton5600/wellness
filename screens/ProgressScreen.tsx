@@ -164,7 +164,7 @@ const ProgressScreen: React.FC = () => {
 
             <main className="px-4 flex-1 flex flex-col">
                 {/* Радар недели */}
-                <div className="bg-white dark:bg-[#1f1f1f] rounded-2xl p-4 shadow-sm border border-gray-100 dark:border-gray-800 mb-4">
+                <div className="bg-white dark:bg-[#1f1f1f]/80 rounded-2xl p-4 shadow-sm border border-gray-100 dark:border-gray-800 mb-4">
                     <h2 className="text-sm font-bold text-sage dark:text-gray-400 uppercase tracking-wider mb-2 px-2">Радар недели</h2>
                     {loading ? (
                         <div className="w-full h-[260px] bg-gray-200 dark:bg-gray-700 rounded-xl animate-pulse"></div>
@@ -188,7 +188,7 @@ const ProgressScreen: React.FC = () => {
                 </div>
 
                 {/* Календарь эмоций */}
-                <div className="bg-white dark:bg-[#1f1f1f] rounded-2xl p-4 shadow-sm border border-gray-100 dark:border-gray-800 mb-4">
+                <div className="bg-white dark:bg-[#1f1f1f]/80 rounded-2xl p-4 shadow-sm border border-gray-100 dark:border-gray-800 mb-4">
                     <h2 className="text-sm font-bold text-sage dark:text-gray-400 uppercase tracking-wider mb-2 px-2">
                         Календарь эмоций · {calNow.toLocaleDateString('ru-RU', { month: 'long', year: 'numeric' })}
                     </h2>
@@ -236,7 +236,7 @@ const ProgressScreen: React.FC = () => {
                     </button>
                 </div>
 
-                <div ref={chartRef} className="w-full h-[450px] bg-white dark:bg-[#1f1f1f] rounded-2xl p-4 pt-6 relative shadow-sm border border-gray-100 dark:border-gray-800 overflow-x-auto overflow-y-hidden">
+                <div ref={chartRef} className="w-full h-[450px] bg-white dark:bg-[#1f1f1f]/80 rounded-2xl p-4 pt-6 relative shadow-sm border border-gray-100 dark:border-gray-800 overflow-x-auto overflow-y-hidden">
                     {loading ? (
                          <div className="w-full h-full flex flex-col animate-pulse p-2">
                             <div className="flex-1 bg-gray-200 dark:bg-gray-700 rounded-xl mb-6"></div>

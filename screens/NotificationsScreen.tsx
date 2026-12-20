@@ -150,7 +150,7 @@ const NotificationsScreen: React.FC = () => {
 
             <main className="px-6 mt-4 space-y-4">
                 {/* Ежедневное напоминание */}
-                <div className="bg-white dark:bg-[#1f1f1f] rounded-xl p-4 shadow-sm border border-gray-100 dark:border-gray-800">
+                <div className="bg-white dark:bg-[#1f1f1f]/80 rounded-xl p-4 shadow-sm border border-gray-100 dark:border-gray-800">
                     <div className="flex items-center justify-between">
                         <div className="pr-4">
                             <h3 className="font-bold text-forest dark:text-white text-lg">Ежедневный квиз</h3>
@@ -172,7 +172,7 @@ const NotificationsScreen: React.FC = () => {
                 </div>
 
                 {/* Напоминание о застревании */}
-                <div className="bg-white dark:bg-[#1f1f1f] rounded-xl p-4 shadow-sm border border-gray-100 dark:border-gray-800">
+                <div className="bg-white dark:bg-[#1f1f1f]/80 rounded-xl p-4 shadow-sm border border-gray-100 dark:border-gray-800">
                     <div className="flex items-center justify-between">
                         <div className="pr-4">
                             <h3 className="font-bold text-forest dark:text-white text-lg">Поддержка при "застревании"</h3>
@@ -183,7 +183,7 @@ const NotificationsScreen: React.FC = () => {
                 </div>
 
                 {/* Утренний настрой */}
-                <div className="bg-white dark:bg-[#1f1f1f] rounded-xl p-4 shadow-sm border border-gray-100 dark:border-gray-800">
+                <div className="bg-white dark:bg-[#1f1f1f]/80 rounded-xl p-4 shadow-sm border border-gray-100 dark:border-gray-800">
                     <div className="flex items-center justify-between">
                         <div className="pr-4">
                             <h3 className="font-bold text-forest dark:text-white text-lg">Утренний настрой</h3>
@@ -205,7 +205,7 @@ const NotificationsScreen: React.FC = () => {
                 </div>
 
                 {/* Вечерний ритуал */}
-                <div className="bg-white dark:bg-[#1f1f1f] rounded-xl p-4 shadow-sm border border-gray-100 dark:border-gray-800">
+                <div className="bg-white dark:bg-[#1f1f1f]/80 rounded-xl p-4 shadow-sm border border-gray-100 dark:border-gray-800">
                     <div className="flex items-center justify-between">
                         <div className="pr-4">
                             <h3 className="font-bold text-forest dark:text-white text-lg">Вечерний ритуал</h3>
@@ -227,7 +227,7 @@ const NotificationsScreen: React.FC = () => {
                 </div>
 
                 {/* Еженедельный отчет */}
-                <div className="bg-white dark:bg-[#1f1f1f] rounded-xl p-4 shadow-sm border border-gray-100 dark:border-gray-800">
+                <div className="bg-white dark:bg-[#1f1f1f]/80 rounded-xl p-4 shadow-sm border border-gray-100 dark:border-gray-800">
                     <div className="flex items-center justify-between">
                         <div className="pr-4">
                             <h3 className="font-bold text-forest dark:text-white text-lg">Еженедельный отчет</h3>

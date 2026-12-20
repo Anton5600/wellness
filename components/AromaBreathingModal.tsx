@@ -109,7 +109,7 @@ export const AromaBreathingModal: React.FC<AromaBreathingModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in">
-      <div className="bg-white dark:bg-[#1a2d18] w-full max-w-sm rounded-3xl p-6 text-center shadow-2xl border border-white/20 relative overflow-hidden flex flex-col items-center">
+      <div className="bg-white dark:bg-[#1a2d18]/80 w-full max-w-sm rounded-3xl p-6 text-center shadow-2xl border border-white/20 relative overflow-hidden flex flex-col items-center">
         
         {/* Close button */}
         <button 

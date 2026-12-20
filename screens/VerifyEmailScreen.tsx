@@ -50,7 +50,7 @@ const VerifyEmailScreen: React.FC = () => {
 
   return (
     <div className="font-display bg-transparent min-h-[100dvh] flex flex-col items-center justify-center p-6 text-center">
-      <div className="bg-white dark:bg-[#1f1f1f] p-8 rounded-3xl shadow-xl max-w-sm w-full flex flex-col items-center">
+      <div className="bg-white dark:bg-[#1f1f1f]/80 p-8 rounded-3xl shadow-xl max-w-sm w-full flex flex-col items-center">
         <div className="size-20 bg-primary/20 rounded-full flex items-center justify-center mb-6">
           <span className="material-symbols-outlined text-4xl text-forest dark:text-white">mark_email_unread</span>
         </div>

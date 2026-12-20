@@ -63,7 +63,7 @@ const OnboardingResultScreen: React.FC = () => {
         </p>
 
         {oil && (
-          <section className="mt-8 rounded-2xl bg-white dark:bg-[#1f1f1f] border border-gray-100 dark:border-gray-800 p-5 shadow-sm">
+          <section className="mt-8 rounded-2xl bg-white dark:bg-[#1f1f1f]/80 border border-gray-100 dark:border-gray-800 p-5 shadow-sm">
             <h3 className="text-forest dark:text-white text-lg font-bold">
               Рекомендуемое масло
             </h3>

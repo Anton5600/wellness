@@ -66,7 +66,7 @@ const LockScreen: React.FC<LockScreenProps> = ({ onUnlock, userUid }) => {
                         <button 
                             key={num} 
                             onClick={() => handleNumberClick(num.toString())}
-                            className="size-16 rounded-full bg-white dark:bg-[#1f1f1f] shadow-sm text-2xl font-bold text-forest dark:text-white flex items-center justify-center active:bg-gray-100 dark:active:bg-gray-800 transition-colors"
+                            className="size-16 rounded-full bg-white dark:bg-[#1f1f1f]/80 shadow-sm text-2xl font-bold text-forest dark:text-white flex items-center justify-center active:bg-gray-100 dark:active:bg-gray-800 transition-colors"
                         >
                             {num}
                         </button>
@@ -74,7 +74,7 @@ const LockScreen: React.FC<LockScreenProps> = ({ onUnlock, userUid }) => {
                     <div className="size-16"></div>
                     <button 
                         onClick={() => handleNumberClick('0')}
-                        className="size-16 rounded-full bg-white dark:bg-[#1f1f1f] shadow-sm text-2xl font-bold text-forest dark:text-white flex items-center justify-center active:bg-gray-100 dark:active:bg-gray-800 transition-colors"
+                        className="size-16 rounded-full bg-white dark:bg-[#1f1f1f]/80 shadow-sm text-2xl font-bold text-forest dark:text-white flex items-center justify-center active:bg-gray-100 dark:active:bg-gray-800 transition-colors"
                     >
                         0
                     </button>

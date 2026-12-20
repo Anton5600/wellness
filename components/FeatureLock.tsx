@@ -32,7 +32,7 @@ export const FeatureLock: React.FC<FeatureLockProps> = ({
   const progress = Math.min(100, Math.round((currentDay / dayRequired) * 100));
 
   return (
-    <div className={inline ? '' : 'bg-white dark:bg-[#1f1f1f] rounded-2xl p-5 shadow-sm border border-gray-100 dark:border-gray-800'}>
+    <div className={inline ? '' : 'bg-white dark:bg-[#1f1f1f]/80 rounded-2xl p-5 shadow-sm border border-gray-100 dark:border-gray-800'}>
       <div className="flex items-start gap-3">
         <div className="size-11 rounded-xl bg-gray-100 dark:bg-gray-800 flex items-center justify-center shrink-0">
           <span className="material-symbols-outlined text-sage dark:text-gray-400 text-2xl">lock</span>

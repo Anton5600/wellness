@@ -84,7 +84,7 @@ const EntryBridgeScreen: React.FC = () => {
   const goToRitual = () => navigate('/');
 
   const yesterdayCard = (
-    <div className="rounded-2xl bg-white dark:bg-[#1f1f1f] border border-gray-100 dark:border-gray-800 p-4 shadow-sm">
+    <div className="rounded-2xl bg-white dark:bg-[#1f1f1f]/80 border border-gray-100 dark:border-gray-800 p-4 shadow-sm">
       <div className="flex items-center gap-3">
         <div
           className="size-10 shrink-0 rounded-full"
@@ -181,7 +181,7 @@ const EntryBridgeScreen: React.FC = () => {
         )}
 
         {decision.scenario === 'pending_feedback' && (
-          <div className="rounded-2xl bg-white dark:bg-[#1f1f1f] border border-gray-100 dark:border-gray-800 p-5 shadow-sm">
+          <div className="rounded-2xl bg-white dark:bg-[#1f1f1f]/80 border border-gray-100 dark:border-gray-800 p-5 shadow-sm">
             <p className="text-sm font-bold text-forest dark:text-white mb-1">Как сработало вчерашнее масло?</p>
             <p className="text-xs text-sage dark:text-gray-400 mb-4">
               Один ответ — и мы учтём его в следующих рекомендациях.
@@ -216,7 +216,7 @@ const EntryBridgeScreen: React.FC = () => {
         )}
 
         {decision.scenario === 'unfinished_practice' && (
-          <div className="rounded-2xl bg-white dark:bg-[#1f1f1f] border border-gray-100 dark:border-gray-800 p-5 shadow-sm">
+          <div className="rounded-2xl bg-white dark:bg-[#1f1f1f]/80 border border-gray-100 dark:border-gray-800 p-5 shadow-sm">
             <p className="text-sm text-forest dark:text-gray-200 leading-relaxed">
               Вчерашняя практика{ctx.yesterday.oil ? ` «${ctx.yesterday.oil}»` : ''} осталась
               {practice ? ` (${practice.title})` : ''} незавершённой. Это тоже забота о себе.
@@ -240,7 +240,7 @@ const EntryBridgeScreen: React.FC = () => {
         )}
 
         {decision.scenario === 'missed_day' && (
-          <div className="rounded-2xl bg-white dark:bg-[#1f1f1f] border border-gray-100 dark:border-gray-800 p-5 shadow-sm space-y-3">
+          <div className="rounded-2xl bg-white dark:bg-[#1f1f1f]/80 border border-gray-100 dark:border-gray-800 p-5 shadow-sm space-y-3">
             <p className="text-sm text-forest dark:text-gray-200 leading-relaxed">
               Вчера был выходной — и это нормально.
             </p>

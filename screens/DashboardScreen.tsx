@@ -391,7 +391,7 @@ const DashboardScreen: React.FC = () => {
                 <p className="text-sage dark:text-[#a0c09d] text-xs text-center mt-2">Метафорическое послание для вас на сегодня</p>
             </div>
         ) : dailyCard && (
-            <div className="bg-white dark:bg-[#1a2d18] rounded-2xl overflow-hidden border border-[#e2e8e1] dark:border-sage/30 shadow-lg flex flex-col group">
+            <div className="bg-white dark:bg-[#1a2d18]/80 rounded-2xl overflow-hidden border border-[#e2e8e1] dark:border-sage/30 shadow-lg flex flex-col group">
                 <div className="relative w-full aspect-[3/4] overflow-hidden bg-gray-900">
                     <div 
                         className="absolute inset-0 bg-cover bg-center blur-md opacity-30 scale-110" 

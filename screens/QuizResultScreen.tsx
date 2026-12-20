@@ -116,8 +116,8 @@ const QuizResultScreen: React.FC = () => {
     const imageUrl = imageMap[result.key] || 'https://images.unsplash.com/photo-1608222351212-18fe0ec7b13b?auto=format&fit=crop&w=800&q=80';
 
     return (
-        <div className="flex flex-col min-h-[100dvh] w-full bg-white dark:bg-[#0a0a0a]">
-             <header className="flex items-center p-4 pb-2 justify-between sticky top-0 bg-white/80 dark:bg-[#0a0a0a]/80 backdrop-blur-md z-50 border-b border-gray-100 dark:border-gray-800/50 shadow-sm">
+        <div className="flex flex-col min-h-[100dvh] w-full bg-transparent">
+             <header className="flex items-center p-4 pb-2 justify-between sticky top-0 bg-white/70 dark:bg-black/50 backdrop-blur-md z-50 border-b border-gray-100 dark:border-gray-800/50 shadow-sm">
                 <button onClick={handleClose} className="text-forest dark:text-white flex size-12 shrink-0 items-center justify-center cursor-pointer">
                     <span className="material-symbols-outlined text-2xl">
                         {fromHistory ? 'arrow_back_ios' : 'close'}
@@ -158,7 +158,7 @@ const QuizResultScreen: React.FC = () => {
                             const isAdding = catalogOil ? addingOilIds.has(catalogOil.id) : false;
 
                             return (
-                                <div key={index} className="flex flex-col p-4 rounded-xl bg-gray-100 dark:bg-[#1f1f1f]">
+                                <div key={index} className="flex flex-col p-4 rounded-xl bg-gray-100 dark:bg-[#1f1f1f]/80">
                                     <div className="flex items-start gap-4">
                                         <div className={`flex-shrink-0 size-12 rounded-lg flex items-center justify-center ${result.color} bg-opacity-20`}>
                                             <span className={`material-symbols-outlined text-3xl ${textColorClass}`}>{oil.icon}</span>
@@ -216,7 +216,7 @@ const QuizResultScreen: React.FC = () => {
                 {result.usage && (
                     <div className="px-6 pb-6">
                         <h3 className="text-forest dark:text-white text-xl font-bold mb-4">Способы применения</h3>
-                        <div className="bg-gray-50 dark:bg-[#1f1f1f] rounded-xl p-5 border border-gray-100 dark:border-gray-800">
+                        <div className="bg-gray-50 dark:bg-[#1f1f1f]/80 rounded-xl p-5 border border-gray-100 dark:border-gray-800">
                             <ul className="space-y-4">
                                 {result.usage.map((item, index) => (
                                     <li key={index} className="flex gap-3">
@@ -232,7 +232,7 @@ const QuizResultScreen: React.FC = () => {
                 )}
             </main>
 
-            <footer className="fixed bottom-0 left-0 right-0 max-w-[430px] mx-auto p-6 pb-[calc(10vh+env(safe-area-inset-bottom))] bg-white/80 dark:bg-[#0a0a0a]/80 backdrop-blur-md z-40 border-t border-gray-200 dark:border-gray-800 flex flex-col gap-3">
+            <footer className="fixed bottom-0 left-0 right-0 max-w-[430px] mx-auto p-6 pb-[calc(10vh+env(safe-area-inset-bottom))] bg-white/70 dark:bg-transparent backdrop-blur-md dark:backdrop-blur-none z-40 border-t border-gray-200 dark:border-transparent flex flex-col gap-3">
                 <button 
                     onClick={() => navigate('/cart')}
                     className={`w-full flex h-14 items-center justify-center gap-2 rounded-xl text-white text-lg font-extrabold shadow-lg hover:opacity-90 transition-transform active:scale-[0.98] ${result.color}`}>

@@ -41,7 +41,7 @@ const BottomNavBar: React.FC = () => {
           Высота = h-20 (80px) + индикатор (12px) + safe-area снизу. */}
       <div aria-hidden className="h-[calc(92px+env(safe-area-inset-bottom))]" />
       {createPortal(
-        <nav className="fixed bottom-0 left-0 right-0 z-50 mx-auto max-w-[430px] bg-white/85 backdrop-blur-xl dark:bg-[#0a0a0a]/85 border-t border-gray-100 dark:border-white/10 pb-[env(safe-area-inset-bottom)]">
+        <nav className="fixed bottom-0 left-0 right-0 z-50 mx-auto max-w-[430px] bg-white/85 dark:bg-transparent backdrop-blur-xl dark:backdrop-blur-none border-t border-gray-100 dark:border-transparent pb-[env(safe-area-inset-bottom)]">
           <div className="flex justify-around items-center h-20 px-4">
             {navItems.map(item => (
                 <NavItem

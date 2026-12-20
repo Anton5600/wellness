@@ -87,7 +87,7 @@ const CartScreen: React.FC = () => {
 
   return (
     <div className="min-h-[100dvh] bg-transparent font-display pb-32">
-      <header className="flex justify-between items-center p-4 bg-white dark:bg-[#1a2d18] shadow-sm sticky top-0 z-10">
+      <header className="flex justify-between items-center p-4 bg-white dark:bg-[#1a2d18]/80 shadow-sm sticky top-0 z-10">
         <button onClick={() => navigate(-1)} className="text-forest dark:text-white flex items-center justify-center p-2 rounded-full hover:bg-gray-100 dark:hover:bg-black/20">
           <span className="material-symbols-outlined">arrow_back</span>
         </button>
@@ -110,7 +110,7 @@ const CartScreen: React.FC = () => {
                 if (!oil) return null;
 
                 return (
-                  <div key={item.oilId} className="flex gap-4 p-4 bg-white dark:bg-[#1f1f1f] rounded-2xl shadow-sm border border-sage/10 dark:border-sage/30">
+                  <div key={item.oilId} className="flex gap-4 p-4 bg-white dark:bg-[#1f1f1f]/80 rounded-2xl shadow-sm border border-sage/10 dark:border-sage/30">
                     <div className="size-16 rounded-xl bg-primary/20 flex items-center justify-center text-primary shrink-0">
                       <span className="material-symbols-outlined text-3xl">{oil.icon}</span>
                     </div>
@@ -142,7 +142,7 @@ const CartScreen: React.FC = () => {
             </div>
 
             {/* Total Block */}
-            <div className="bg-white dark:bg-[#1f1f1f] p-5 rounded-2xl shadow-sm border border-sage/10 dark:border-sage/30 mt-6">
+            <div className="bg-white dark:bg-[#1f1f1f]/80 p-5 rounded-2xl shadow-sm border border-sage/10 dark:border-sage/30 mt-6">
               <div className="flex justify-between mb-2">
                 <span className="text-sage">Товары ({cartCount})</span>
                 <span className="font-medium text-forest dark:text-white">{totalAmount} ₽</span>

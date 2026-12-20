@@ -77,7 +77,7 @@ const AdminOilsScreen: React.FC = () => {
 
   return (
     <div className="min-h-[100dvh] bg-transparent font-display pb-10">
-      <header className="flex justify-between items-center p-4 bg-white dark:bg-[#1a2d18] shadow-sm sticky top-0 z-10">
+      <header className="flex justify-between items-center p-4 bg-white dark:bg-[#1a2d18]/80 shadow-sm sticky top-0 z-10">
         <div className="flex items-center gap-3">
           <button onClick={() => navigate(-1)} className="text-forest dark:text-white flex items-center justify-center p-2 rounded-full hover:bg-gray-100 dark:hover:bg-black/20">
             <span className="material-symbols-outlined">arrow_back</span>
@@ -90,7 +90,7 @@ const AdminOilsScreen: React.FC = () => {
       </header>
 
       <main className="p-4 md:p-6 max-w-4xl mx-auto space-y-6">
-        <div className="flex justify-between items-center bg-white dark:bg-[#1f1f1f] rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-800">
+        <div className="flex justify-between items-center bg-white dark:bg-[#1f1f1f]/80 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-800">
           <div>
             <h2 className="text-lg font-bold text-forest dark:text-white mb-1">База данных масел</h2>
             <p className="text-sm text-sage">Всего масел в базе: {oils.length}</p>
@@ -110,7 +110,7 @@ const AdminOilsScreen: React.FC = () => {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {oils.map((oil) => (
-              <div key={oil.id} className="bg-white dark:bg-[#1f1f1f] border border-gray-100 dark:border-gray-800 rounded-xl p-4 shadow-sm flex flex-col items-center text-center">
+              <div key={oil.id} className="bg-white dark:bg-[#1f1f1f]/80 border border-gray-100 dark:border-gray-800 rounded-xl p-4 shadow-sm flex flex-col items-center text-center">
                 <div className="size-16 bg-primary/20 text-primary rounded-full flex items-center justify-center mb-3">
                   <span className="material-symbols-outlined text-3xl">{oil.icon}</span>
                 </div>
@@ -136,7 +136,7 @@ const AdminOilsScreen: React.FC = () => {
       {/* Edit Price Modal */}
       {editingOil && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm" onClick={() => setEditingOil(null)}>
-          <div className="bg-white dark:bg-[#1f1f1f] p-6 rounded-2xl w-full max-w-sm shadow-xl" onClick={e => e.stopPropagation()}>
+          <div className="bg-white dark:bg-[#1f1f1f]/80 p-6 rounded-2xl w-full max-w-sm shadow-xl" onClick={e => e.stopPropagation()}>
             <h3 className="text-xl font-bold text-forest dark:text-white mb-4">Цена: {editingOil.name}</h3>
             
             <div className="mb-4">

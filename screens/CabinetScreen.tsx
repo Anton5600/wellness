@@ -78,7 +78,7 @@ const CabinetScreen: React.FC = () => {
                 </div>
                 <button 
                     onClick={() => navigate('/cart')}
-                    className="relative flex items-center justify-center rounded-full size-12 bg-white dark:bg-[#1f1f1f] border border-sage/20 text-forest dark:text-primary active:scale-95 transition-transform"
+                    className="relative flex items-center justify-center rounded-full size-12 bg-white dark:bg-[#1f1f1f]/80 border border-sage/20 text-forest dark:text-primary active:scale-95 transition-transform"
                 >
                     <span className="material-symbols-outlined text-[24px]">shopping_bag</span>
                 </button>
@@ -96,7 +96,7 @@ const CabinetScreen: React.FC = () => {
                             placeholder="Поиск масел для добавления..."
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            className="w-full pl-12 pr-10 py-4 rounded-xl bg-white dark:bg-[#1f1f1f] border border-sage/20 dark:border-sage/40 text-forest dark:text-white focus:outline-none focus:ring-2 focus:ring-primary/50 placeholder:text-sage/50"
+                            className="w-full pl-12 pr-10 py-4 rounded-xl bg-white dark:bg-[#1f1f1f]/80 border border-sage/20 dark:border-sage/40 text-forest dark:text-white focus:outline-none focus:ring-2 focus:ring-primary/50 placeholder:text-sage/50"
                         />
                         {searchQuery && (
                             <button 
@@ -114,7 +114,7 @@ const CabinetScreen: React.FC = () => {
                             <h3 className="text-sm font-bold text-forest dark:text-white uppercase tracking-wider">Результаты поиска</h3>
                             {searchResults.length > 0 ? (
                                 searchResults.map(oil => (
-                                    <div key={oil.id} className="flex items-center justify-between p-4 rounded-xl bg-white dark:bg-[#1f1f1f] shadow-sm border border-sage/10 dark:border-sage/30">
+                                    <div key={oil.id} className="flex items-center justify-between p-4 rounded-xl bg-white dark:bg-[#1f1f1f]/80 shadow-sm border border-sage/10 dark:border-sage/30">
                                         <div className="flex items-center gap-4">
                                             <div className="size-10 rounded-full bg-primary/20 flex items-center justify-center text-primary">
                                                 <span className="material-symbols-outlined">{oil.icon}</span>
@@ -151,7 +151,7 @@ const CabinetScreen: React.FC = () => {
                     {loading ? (
                         <div className="space-y-4 animate-pulse">
                             {[1, 2, 3].map(i => (
-                                <div key={i} className="flex items-center gap-4 p-4 rounded-xl bg-white dark:bg-[#1f1f1f] shadow-sm border border-transparent">
+                                <div key={i} className="flex items-center gap-4 p-4 rounded-xl bg-white dark:bg-[#1f1f1f]/80 shadow-sm border border-transparent">
                                     <div className="size-10 rounded-full bg-gray-200 dark:bg-gray-700 flex-shrink-0"></div>
                                     <div className="flex-1 space-y-2">
                                         <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-1/3"></div>
@@ -176,7 +176,7 @@ const CabinetScreen: React.FC = () => {
                                     <div 
                                         key={userOil.id} 
                                         onClick={() => setSelectedOil(oilDetails)}
-                                        className="flex items-center justify-between p-4 rounded-xl bg-white dark:bg-[#1f1f1f] shadow-sm border border-sage/10 dark:border-sage/30 group cursor-pointer hover:bg-gray-50 dark:hover:bg-[#2a2a2a] transition-colors"
+                                        className="flex items-center justify-between p-4 rounded-xl bg-white dark:bg-[#1f1f1f]/80 shadow-sm border border-sage/10 dark:border-sage/30 group cursor-pointer hover:bg-gray-50 dark:hover:bg-[#2a2a2a] transition-colors"
                                     >
                                         <div className="flex items-center gap-4">
                                             <div className="size-10 rounded-full bg-sage/20 dark:bg-sage/10 flex items-center justify-center text-forest dark:text-sage">
@@ -219,7 +219,7 @@ const CabinetScreen: React.FC = () => {
                     onClick={() => setSelectedOil(null)}
                 >
                     <div 
-                        className="bg-white dark:bg-[#1f1f1f] rounded-3xl p-8 w-full max-w-sm shadow-2xl relative transform transition-all"
+                        className="bg-white dark:bg-[#1f1f1f]/80 rounded-3xl p-8 w-full max-w-sm shadow-2xl relative transform transition-all"
                         onClick={e => e.stopPropagation()}
                     >
                         <button 

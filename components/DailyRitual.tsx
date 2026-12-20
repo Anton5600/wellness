@@ -418,7 +418,7 @@ export const DailyRitual: React.FC = () => {
   // «Красная зона» — экран экстренной помощи вместо стандартного инсайта.
   if (crisis) {
     return (
-      <div className="bg-white dark:bg-[#1f1f1f] rounded-2xl p-6 shadow-sm border border-red-200 dark:border-red-500/30">
+      <div className="bg-white dark:bg-[#1f1f1f]/80 rounded-2xl p-6 shadow-sm border border-red-200 dark:border-red-500/30">
         <div className="flex items-center gap-3 mb-4">
           <span className="material-symbols-outlined text-3xl text-red-500">favorite</span>
           <h2 className="text-lg font-bold text-forest dark:text-white">
@@ -469,7 +469,7 @@ export const DailyRitual: React.FC = () => {
   return (
     <>
       {!todayEntry ? (
-        <div className="bg-white dark:bg-[#1f1f1f] rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-800">
+        <div className="bg-white dark:bg-[#1f1f1f]/80 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-800">
           <h2 className="text-lg font-bold text-forest dark:text-white">Как вы себя чувствуете сейчас?</h2>
           <p className="text-sm text-sage dark:text-gray-400 mt-1 mb-4">
             Опишите состояние своими словами — мы подберём одно масло и напишем персональное напутствие.
@@ -589,7 +589,7 @@ export const DailyRitual: React.FC = () => {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="relative overflow-hidden bg-white dark:bg-[#1f1f1f] rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-800"
+            className="relative overflow-hidden bg-white dark:bg-[#1f1f1f]/80 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-800"
           >
             {/* Переход в цвет эмоции: полоса тянется в цвете доминанты (0.5 с). */}
             <motion.div
@@ -757,7 +757,7 @@ export const DailyRitual: React.FC = () => {
           )}
 
           {/* Вечерний фидбек */}
-          <div className="bg-white dark:bg-[#1f1f1f] rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-800">
+          <div className="bg-white dark:bg-[#1f1f1f]/80 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-800">
             <h3 className="text-lg font-bold text-forest dark:text-white">Как масло сработало?</h3>
             <p className="text-sm text-sage dark:text-gray-400 mt-1 mb-4">
               {feedback

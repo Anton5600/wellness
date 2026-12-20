@@ -11,7 +11,7 @@ const SymbolsDictionaryScreen: React.FC = () => {
 
     return (
         <div className="flex flex-col min-h-[100dvh] w-full bg-transparent font-display pb-10">
-            <header className="flex items-center p-4 bg-white dark:bg-[#1f1f1f] shadow-sm sticky top-0 z-10">
+            <header className="flex items-center p-4 bg-white dark:bg-[#1f1f1f]/80 shadow-sm sticky top-0 z-10">
                 <button 
                     onClick={() => navigate(-1)} 
                     className="size-10 flex border items-center justify-center rounded-full bg-white dark:bg-[#2a2a2a] text-forest dark:text-white shadow-sm"
@@ -33,7 +33,7 @@ const SymbolsDictionaryScreen: React.FC = () => {
                     {Object.values(EMOTIONS).map((emotion) => (
                         <div
                             key={emotion.key}
-                            className="bg-white dark:bg-[#1f1f1f] p-6 rounded-3xl shadow-sm border border-sage/10 dark:border-sage/20 flex flex-col items-center justify-center space-y-6"
+                            className="bg-white dark:bg-[#1f1f1f]/80 p-6 rounded-3xl shadow-sm border border-sage/10 dark:border-sage/20 flex flex-col items-center justify-center space-y-6"
                         >
                             <div className="w-full flex justify-center py-4">
                                 <EmotionSymbol

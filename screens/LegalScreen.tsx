@@ -38,7 +38,7 @@ const LegalScreen: React.FC = () => {
 
     return (
         <div className="flex flex-col min-h-[100dvh] w-full bg-transparent font-display">
-            <header className="flex items-center p-4 bg-white dark:bg-[#1f1f1f] shadow-sm sticky top-0 z-10 shrink-0">
+            <header className="flex items-center p-4 bg-white dark:bg-[#1f1f1f]/80 shadow-sm sticky top-0 z-10 shrink-0">
                 <button 
                     onClick={() => navigate(-1)} 
                     className="size-10 flex border border-gray-100 dark:border-gray-800 items-center justify-center rounded-full bg-white dark:bg-[#2a2a2a] text-forest dark:text-white shadow-sm"
@@ -53,7 +53,7 @@ const LegalScreen: React.FC = () => {
             </header>
 
             <main className="flex-1 p-6 overflow-y-auto">
-                <div className="bg-white dark:bg-[#1f1f1f] rounded-2xl p-6 shadow-sm border border-sage/10 dark:border-sage/20">
+                <div className="bg-white dark:bg-[#1f1f1f]/80 rounded-2xl p-6 shadow-sm border border-sage/10 dark:border-sage/20">
                     {formattedText}
                 </div>
             </main>
