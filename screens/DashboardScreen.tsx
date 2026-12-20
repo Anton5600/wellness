@@ -334,7 +334,7 @@ const DashboardScreen: React.FC = () => {
         <button
           type="button"
           onClick={() => navigate('/history')}
-          className="w-full flex items-center gap-3 rounded-2xl bg-white/80 dark:bg-white/5 border border-gray-100 dark:border-gray-800 px-4 py-3 text-left active:scale-[0.99] transition-transform"
+          className="w-full flex items-center gap-3 rounded-2xl bg-white/80 dark:bg-[#1f1f1f]/80 border border-gray-100 dark:border-gray-800 px-4 py-3 text-left active:scale-[0.99] transition-transform"
         >
           {loading ? (
             <span className="h-3 w-40 rounded bg-gray-200 dark:bg-gray-700 animate-pulse" />
