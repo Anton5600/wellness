@@ -605,7 +605,8 @@ async function startServer() {
     res.json({
       clientId: YANDEX_CLIENT_ID,
       redirectUri: redirectUri,
-      isConfigured: YANDEX_CLIENT_ID !== "" && YANDEX_CLIENT_SECRET !== ""
+      isConfigured: YANDEX_CLIENT_ID !== "" && YANDEX_CLIENT_SECRET !== "",
+      firebaseAdminConfigured: ensureAdminAuth() !== null,
     });
   });
 
@@ -701,6 +702,22 @@ async function startServer() {
       const userName = yandexUser.display_name || yandexUser.real_name || `${yandexUser.first_name || ""} ${yandexUser.last_name || ""}`.trim() || yandexUser.login || "Пользователь Яндекс";
 
       const customToken = await mintFirebaseCustomToken(`yandex:${yandexUser.id}`, userName, userEmail);
+
+      if (!customToken) {
+        console.error("[auth] Yandex callback: Firebase Admin не настроен — custom token не выпущен");
+        return res.status(503).send(`
+          <!DOCTYPE html>
+          <html>
+            <head><meta charset="utf-8"><title>Yandex Auth Error</title></head>
+            <body style="font-family: system-ui, sans-serif; padding: 40px; background: #fff5f5; color: #c53030; text-align: center;">
+              <h1>Не удалось завершить вход через Яндекс ID</h1>
+              <p>Сервер авторизации не может создать Firebase-сессию. Проверьте переменные окружения
+              <code>FIREBASE_ADMIN_PROJECT_ID</code>, <code>FIREBASE_ADMIN_CLIENT_EMAIL</code>,
+              <code>FIREBASE_ADMIN_PRIVATE_KEY</code> на хостинге.</p>
+            </body>
+          </html>
+        `);
+      }
 
       const userPayload = JSON.stringify({
         uid: `yandex:${yandexUser.id}`,

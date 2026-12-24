@@ -42,60 +42,66 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Check if user authenticated via VK or Yandex OAuth redirect
-    const savedVkUser = localStorage.getItem('vk_auth_user');
-    const savedYandexUser = localStorage.getItem('yandex_auth_user');
-    if (savedYandexUser) {
-      try {
-        const parsed = JSON.parse(savedYandexUser);
-        if (parsed && parsed.uid) {
-          setUser({
-            uid: parsed.uid,
-            email: parsed.email || 'Yandex User',
-            name: parsed.name || 'Пользователь Яндекс',
-            emailVerified: true,
-          });
-        }
-      } catch (e) {
-        console.error("Error parsing saved Yandex user", e);
-      }
-    } else if (savedVkUser) {
-      try {
-        const parsed = JSON.parse(savedVkUser);
-        if (parsed && parsed.uid) {
-          setUser({
-            uid: parsed.uid,
-            email: parsed.email || 'VK User',
-            name: parsed.name || 'Пользователь VK',
-            emailVerified: true,
-          });
-        }
-      } catch (e) {
-        console.error("Error parsing saved VK user", e);
-      }
-    }
+    // OAuth-вход (VK/Яндекс) должен сначала получить Firebase-сессию через customToken,
+    // иначе Firestore-правила не пустят к профилю и пользователь застрянет на
+    // «Не удалось загрузить профиль». Поэтому user выставляем только после входа в Firebase.
+    // Защита от двойного входа, когда callback прилетает одновременно по postMessage,
+    // BroadcastChannel и storage-событию.
+    let oauthSignInInFlight: Promise<void> | null = null;
 
-    // Helper to set OAuth user
-    const handleOAuthSuccess = (oauthUser: any) => {
+    const applyOAuthUser = async (oauthUser: any) => {
+      if (!oauthUser || !oauthUser.uid) return;
       const isYandex = oauthUser.provider === 'yandex' || oauthUser.uid?.startsWith('yandex:');
+      const storageKey = isYandex ? 'yandex_auth_user' : 'vk_auth_user';
       const appUser: User = {
         uid: oauthUser.uid,
         email: oauthUser.email || (isYandex ? 'Yandex User' : 'VK User'),
         name: oauthUser.name || (isYandex ? 'Пользователь Яндекс' : 'Пользователь VK'),
         emailVerified: true,
       };
-      localStorage.setItem(isYandex ? 'yandex_auth_user' : 'vk_auth_user', JSON.stringify(oauthUser));
-      setUser(appUser);
 
-      // Мост в Firebase Auth: сервер выпустил custom token → входим в Firebase-сессию, чтобы
-      // правила Firestore (`isOwner`) открыли доступ к данным этого пользователя. Без токена
-      // (сервер не настроен) поведение как раньше — данные только в localStorage.
+      localStorage.setItem(storageKey, JSON.stringify(oauthUser));
+
       if (oauthUser.customToken) {
-        signInWithCustomToken(auth, oauthUser.customToken).catch((e) => {
-          console.warn('[auth] signInWithCustomToken failed (local-only fallback):', e);
-        });
+        try {
+          if (auth.currentUser?.uid !== oauthUser.uid) {
+            if (!oauthSignInInFlight) {
+              oauthSignInInFlight = signInWithCustomToken(auth, oauthUser.customToken).then(() => undefined);
+            }
+            await oauthSignInInFlight;
+          }
+        } catch (e) {
+          console.warn('[auth] signInWithCustomToken failed — OAuth-вход без Firebase-сессии', e);
+          localStorage.removeItem(storageKey);
+          return;
+        } finally {
+          oauthSignInInFlight = null;
+        }
+      } else {
+        console.warn('[auth] OAuth-ответ без customToken: проверьте FIREBASE_ADMIN_* на сервере');
       }
+
+      setUser(appUser);
     };
+
+    const handleOAuthSuccess = (oauthUser: any) => {
+      void applyOAuthUser(oauthUser);
+    };
+
+    // Восстановление OAuth-сессии после перезагрузки: если страница вернулась после
+    // redirect (попап был заблокирован), в localStorage уже лежит пользователь с
+    // customToken — входим в Firebase Auth, иначе профиль читать нечем.
+    const savedVkUser = localStorage.getItem('vk_auth_user');
+    const savedYandexUser = localStorage.getItem('yandex_auth_user');
+    const savedOAuthUser = savedYandexUser ?? savedVkUser;
+    if (savedOAuthUser) {
+      try {
+        const parsed = JSON.parse(savedOAuthUser);
+        if (parsed && parsed.uid) void applyOAuthUser(parsed);
+      } catch (e) {
+        console.error("Error parsing saved OAuth user", e);
+      }
+    }
 
     // Listen for postMessage from auth popups
     const handleMessage = (event: MessageEvent) => {
@@ -180,7 +186,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       if (envUrl && envUrl.startsWith('http') && !envUrl.includes('10.0.2.2') && !envUrl.includes('localhost')) {
         return envUrl.replace(/\/$/, '');
       }
-      return "https://wellness-anton56.amvera.io";
+      return "https://wellness-anton56.mia0.amvera.tech";
     }
     return window.location.origin;
   };

@@ -220,7 +220,7 @@ const DashboardScreen: React.FC = () => {
         envUrl.includes('onrender') ||
         !envUrl.startsWith('http');
         
-      primaryUrl = !isLocalOrInvalid ? envUrl : 'https://wellness-anton56.amvera.io';
+      primaryUrl = !isLocalOrInvalid ? envUrl : 'https://wellness-anton56.mia0.amvera.tech';
     } else {
       primaryUrl = '';
     }
@@ -241,9 +241,9 @@ const DashboardScreen: React.FC = () => {
       try {
         fetchResult = await tryFetchSynthesis(primaryUrl);
       } catch (firstErr) {
-        if (primaryUrl && primaryUrl !== 'https://wellness-anton56.amvera.io') {
+        if (primaryUrl && primaryUrl !== 'https://wellness-anton56.mia0.amvera.tech') {
           console.warn(`Запрос на ${primaryUrl} не удался. Пробуем основной сервер...`);
-          fetchResult = await tryFetchSynthesis('https://wellness-anton56.amvera.io');
+          fetchResult = await tryFetchSynthesis('https://wellness-anton56.mia0.amvera.tech');
         } else {
           throw firstErr;
         }
