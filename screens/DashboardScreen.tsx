@@ -220,7 +220,7 @@ const DashboardScreen: React.FC = () => {
         envUrl.includes('onrender') ||
         !envUrl.startsWith('http');
         
-      primaryUrl = !isLocalOrInvalid ? envUrl : 'https://wellness-anton56.mia0.amvera.tech';
+      primaryUrl = !isLocalOrInvalid ? envUrl : 'https://vnutrikompas.ru';
     } else {
       primaryUrl = '';
     }
@@ -241,9 +241,9 @@ const DashboardScreen: React.FC = () => {
       try {
         fetchResult = await tryFetchSynthesis(primaryUrl);
       } catch (firstErr) {
-        if (primaryUrl && primaryUrl !== 'https://wellness-anton56.mia0.amvera.tech') {
+        if (primaryUrl && primaryUrl !== 'https://vnutrikompas.ru') {
           console.warn(`Запрос на ${primaryUrl} не удался. Пробуем основной сервер...`);
-          fetchResult = await tryFetchSynthesis('https://wellness-anton56.mia0.amvera.tech');
+          fetchResult = await tryFetchSynthesis('https://vnutrikompas.ru');
         } else {
           throw firstErr;
         }

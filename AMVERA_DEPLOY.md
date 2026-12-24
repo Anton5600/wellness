@@ -18,7 +18,7 @@
 1. Зайти на <https://amvera.ru> под тем же аккаунтом (`Anton56`).
 2. **Создать проект → Приложение (Node.js)**.
 3. Подключить GitHub-репозиторий `Anton5600/wellness`, ветка `main`. Если предлагают выбрать конфигурацию — «свой `amvera.yml`» (файл уже в репозитории).
-4. Имя проекта: чтобы вернуть старый адрес `https://wellness-anton56.mia0.amvera.tech`, назвать проект `wellness` (в аккаунте `Anton56`). Если адрес выдался другой — записать его, он понадобится ниже.
+4. Технический домен `*.amvera.tech` заблокирован Рег.ру, поэтому к проекту нужно подключить собственный домен **`vnutrikompas.ru`** (раздел «Домены» в Amvera). Пропишите DNS-записи, которые покажет панель, и дождитесь выпуска SSL-сертификата.
 
 ## 2. Переменные окружения
 
@@ -32,7 +32,7 @@ VITE_FIREBASE_PROJECT_ID=
 VITE_FIREBASE_STORAGE_BUCKET=
 VITE_FIREBASE_MESSAGING_SENDER_ID=
 VITE_FIREBASE_APP_ID=
-VITE_API_URL=https://<ваш-домен>.amvera.io
+VITE_API_URL=https://vnutrikompas.ru
 VITE_VK_APP_ID=
 VITE_YANDEX_CLIENT_ID=
 
@@ -72,12 +72,12 @@ node dist/server.cjs
 
 ## 4. Проверка
 
-1. `https://<ваш-домен>.amvera.io/api/health` → `{"status":"ok"}`.
+1. `https://vnutrikompas.ru/api/health` → `{"status":"ok"}`.
 2. Открыть корень сайта — загружается приложение.
 3. Если домен изменился:
    - в настройках VK ID и Яндекс OAuth добавить redirect URI `https://<новый-домен>/api/auth/vk/callback` и `https://<новый-домен>/api/auth/yandex/callback`;
    - обновить `VITE_API_URL` в переменных Amvera (и в локальном `.env`);
-   - в `services/apiBase.ts` запасной адрес `wellness-anton56.mia0.amvera.tech` заменить на новый (или обновить `.env` и пересобрать APK: `npm run android:prepare`, затем `gradlew clean assembleDebug`);
+   - в `services/apiBase.ts` запасной адрес `vnutrikompas.ru` заменить на новый (или обновить `.env` и пересобрать APK: `npm run android:prepare`, затем `gradlew clean assembleDebug`);
 4. Проверить с телефона: ритуал → рекомендация, голос, вход VK/Яндекс, Firestore.
 
 ## 5. Если GitHub-интеграция недоступна

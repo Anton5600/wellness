@@ -19,7 +19,7 @@
 
   // Лендинг и веб-приложение сейчас на разных хостах. Если приложение позже
   // переедет на svoikompas.ru/app, ссылки на /app тоже будут считаться CTA.
-  const APP_HOST = 'wellness-anton56.mia0.amvera.tech';
+  const APP_HOST = 'vnutrikompas.ru';
   const SITE_HOST = 'svoikompas.ru';
 
   window.ym = window.ym || function ymStub() {

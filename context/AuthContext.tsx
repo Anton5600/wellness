@@ -190,7 +190,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       if (envUrl && envUrl.startsWith('http') && !envUrl.includes('10.0.2.2') && !envUrl.includes('localhost')) {
         return envUrl.replace(/\/$/, '');
       }
-      return "https://wellness-anton56.mia0.amvera.tech";
+      return "https://vnutrikompas.ru";
     }
     return window.location.origin;
   };
