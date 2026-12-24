@@ -66,6 +66,13 @@
       body {
         font-family: 'Manrope', sans-serif;
       }
+      /* Вторичный текст в тёмной теме. text-sage (#3a4d39) на тёмных карточках
+         и цветной ауре почти не читается — делаем его светлым. Правило действует
+         только в .dark и не перебивает явные dark:text-* (у них выше специфичность). */
+      html.dark .text-sage,
+      html.dark .dark\:text-sage {
+        color: #c9d7c6;
+      }
       .material-symbols-outlined {
         font-variation-settings:
         'FILL' 0,
