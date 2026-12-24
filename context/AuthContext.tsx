@@ -78,7 +78,11 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
           oauthSignInInFlight = null;
         }
       } else {
+        // Без Firebase-сессии приложение всё равно не сможет прочитать профиль,
+        // поэтому не оставляем «полувход»: чистим сохранённый OAuth-ответ и просим войти снова.
         console.warn('[auth] OAuth-ответ без customToken: проверьте FIREBASE_ADMIN_* на сервере');
+        localStorage.removeItem(storageKey);
+        return;
       }
 
       setUser(appUser);
