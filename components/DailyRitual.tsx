@@ -7,6 +7,7 @@ import { compassService } from '../services/compassService';
 import { getUserOils } from '../services/firestoreService';
 import { SYNC_EVENT } from '../hooks/useFirestoreSync';
 import { findOilById, OIL_DATABASE } from '../data/oilDatabase';
+import { getOilEmotionalProfile } from '../data/oilEmotionalProfiles';
 import { oilsForEmotion } from '../data/emotionOils';
 import { PRACTICE_BY_ID } from '../data/practices';
 import { selectPractice, bannedPracticeIds, preferredPracticeIds } from '../services/recommendation/practice';
@@ -50,6 +51,24 @@ const QUICK_OPTIONS: Array<{ text: string; label: string; emoji: string }> = [
   { text: 'устал, тяжело', label: 'Так себе', emoji: '🟡' },
   { text: 'тревожно, страшно', label: 'Тяжело', emoji: '🔴' },
 ];
+
+/**
+ * Два полюса описания масла. Оформляем одинаково: это не оценка «хорошо/плохо»,
+ * а два состояния, между которыми человек может узнать себя.
+ */
+const OilStateBlock: React.FC<{ title: string; terms: readonly string[]; text: string }> = ({
+  title,
+  terms,
+  text,
+}) => (
+  <div className="rounded-xl border border-primary/15 bg-white/55 dark:bg-black/20 p-3">
+    <p className="text-xs font-bold text-primary">{title}</p>
+    <p className="mt-1.5 text-[11px] leading-relaxed text-sage dark:text-gray-400">
+      {terms.join(' · ')}
+    </p>
+    <p className="mt-2 text-sm leading-relaxed text-forest/90 dark:text-gray-200">{text}</p>
+  </div>
+);
 
 /**
  * Ежедневный ритуал — точка входа в приложение:
@@ -365,6 +384,7 @@ export const DailyRitual: React.FC = () => {
   };
 
   const oil = todayEntry?.aromaId ? findOilById(todayEntry.aromaId) : undefined;
+  const oilProfile = todayEntry?.aromaId ? getOilEmotionalProfile(todayEntry.aromaId) : undefined;
   const dominantLabel = todayEntry
     ? todayEntry.dyad
       ? dyadLabel(todayEntry.dyad)
@@ -630,15 +650,39 @@ export const DailyRitual: React.FC = () => {
               className="mt-3"
               title="Почему это масло"
               icon="spa"
-              subtitle={oil?.instruction ? 'Обоснование и как наносить' : 'Обоснование выбора'}
+              subtitle={
+                oilProfile
+                  ? 'Два состояния и как применять'
+                  : oil?.instruction
+                    ? 'Обоснование и как наносить'
+                    : 'Обоснование выбора'
+              }
             >
               <div className="space-y-3">
                 {matchedWords.length > 0 && (
-                  <p className="text-[11px] text-sage dark:text-gray-500">
+                  <p className="text-[11px] text-sage dark:text-gray-400">
                     Сработало на словах: «{matchedWords.join('», «')}»
                   </p>
                 )}
-                <p className="text-sm text-forest/90 dark:text-gray-200 leading-relaxed">{todayEntry.aromaReason}</p>
+                {oilProfile ? (
+                  <>
+                    <OilStateBlock
+                      title="Если сейчас не хватает…"
+                      terms={oilProfile.minus}
+                      text={oilProfile.minusText}
+                    />
+                    <OilStateBlock
+                      title="Если уже есть…"
+                      terms={oilProfile.plus}
+                      text={oilProfile.plusText}
+                    />
+                    <p className="text-[11px] leading-relaxed text-sage dark:text-gray-400">
+                      Это не оценка и не диагноз. Оба состояния — нормальная часть жизни: смотрите, что откликается.
+                    </p>
+                  </>
+                ) : (
+                  <p className="text-sm text-forest/90 dark:text-gray-200 leading-relaxed">{todayEntry.aromaReason}</p>
+                )}
                 {oil?.instruction && (
                   <p className="text-xs text-sage dark:text-gray-400 italic flex items-center gap-2">
                     <span className="material-symbols-outlined text-primary text-base">touch_app</span>
