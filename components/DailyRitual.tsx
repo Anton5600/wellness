@@ -62,7 +62,7 @@ const OilStateBlock: React.FC<{ title: string; terms: readonly string[]; text: s
   text,
 }) => (
   <div className="rounded-xl border border-primary/15 bg-white/55 dark:bg-black/20 p-3">
-    <p className="text-xs font-bold text-primary">{title}</p>
+    <p className="text-xs font-bold text-forest dark:text-primary">{title}</p>
     <p className="mt-1.5 text-[11px] leading-relaxed text-sage dark:text-gray-400">
       {terms.join(' · ')}
     </p>
