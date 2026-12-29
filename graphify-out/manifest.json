@@ -30,9 +30,9 @@
     "semantic_hash": ""
   },
   "components/DailyRitual.tsx": {
-    "mtime": 1797781796.5755322,
-    "seen": 1797857493.989512,
-    "ast_hash": "1b4f7305eddfd193d855621b3d739866",
+    "mtime": 1798565600.9670773,
+    "seen": 1798565784.1705139,
+    "ast_hash": "998c77a72f55a4ab8ccb81289a3f6841",
     "semantic_hash": ""
   },
   "components/EmotionSymbol.tsx": {
@@ -72,9 +72,9 @@
     "semantic_hash": ""
   },
   "context/AuthContext.tsx": {
-    "mtime": 1788847030.5749805,
-    "seen": 1789066097.4505553,
-    "ast_hash": "5b515ae31e71f0ec3e844466d7568ec1",
+    "mtime": 1798129019.9573658,
+    "seen": 1798565784.1705866,
+    "ast_hash": "87d3824b8981a0072da5e0fbd8c53f34",
     "semantic_hash": ""
   },
   "context/CartContext.tsx": {
@@ -126,9 +126,9 @@
     "semantic_hash": ""
   },
   "firebaseConfig.ts": {
-    "mtime": 1789115358.1360178,
-    "seen": 1789124909.4558194,
-    "ast_hash": "4f29a37f1d8ab18ce826b5cecd1a7058",
+    "mtime": 1798122803.1622107,
+    "seen": 1798565784.1706512,
+    "ast_hash": "78ae7c71bbe52e86f4d732191aaaced4",
     "semantic_hash": ""
   },
   "hooks/useUnlockedFeatures.ts": {
@@ -150,9 +150,9 @@
     "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1797785046.0401332,
-    "seen": 1797857493.9895933,
-    "ast_hash": "6070da6346c7676200ff0d66628141a8",
+    "mtime": 1798565600.995741,
+    "seen": 1798565784.1706798,
+    "ast_hash": "8bf0ada9b92a099ea40b890c8b7f5c86",
     "semantic_hash": ""
   },
   "screens/AdminCardsScreen.tsx": {
@@ -198,9 +198,9 @@
     "semantic_hash": ""
   },
   "screens/DashboardScreen.tsx": {
-    "mtime": 1797785046.0126054,
-    "seen": 1797857493.9896095,
-    "ast_hash": "3b73c1c2950938381d66fd92339403df",
+    "mtime": 1798129019.9583614,
+    "seen": 1798565784.170702,
+    "ast_hash": "4a292b2b304768302ec49e50ee4476cb",
     "semantic_hash": ""
   },
   "screens/HistoryScreen.tsx": {
@@ -306,9 +306,9 @@
     "semantic_hash": ""
   },
   "server.ts": {
-    "mtime": 1797600604.292033,
-    "seen": 1797857493.9896588,
-    "ast_hash": "da1f9584a4d409ec02b281201b54e135",
+    "mtime": 1798129019.956365,
+    "seen": 1798565784.1707883,
+    "ast_hash": "6ac6e83060619a3627195ea1b188a8e3",
     "semantic_hash": ""
   },
   "services/aromaRecommendationService.test.ts": {
@@ -540,9 +540,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1797600604.2930324,
-    "seen": 1797857493.9898844,
-    "ast_hash": "efe1d691f6f6b14935404d2664e1f715",
+    "mtime": 1798129019.9613602,
+    "seen": 1798565784.1709654,
+    "ast_hash": "6eae77c2cdb9ba0d9ba392601a1a3c81",
     "semantic_hash": ""
   },
   "RUSTORE_GUIDE.md": {
@@ -558,9 +558,9 @@
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1797603543.3551302,
-    "seen": 1797857493.9898953,
-    "ast_hash": "9aba2ce9b7d2881e8c28705e9c72a5d3",
+    "mtime": 1798392216.2669926,
+    "seen": 1798565784.170979,
+    "ast_hash": "86c072d777a44c6ea8a53fc7079daaa5",
     "semantic_hash": ""
   },
   "privacy.pdf": {
@@ -888,9 +888,9 @@
     "semantic_hash": ""
   },
   "services/apiBase.ts": {
-    "mtime": 1797600604.2876632,
-    "seen": 1797857493.9896612,
-    "ast_hash": "ff34bd50d7faa1016fe86c24d6075dfa",
+    "mtime": 1798129019.9573658,
+    "seen": 1798565784.1707923,
+    "ast_hash": "3dae7cf8aa2f7500c36c8117d209ed10",
     "semantic_hash": ""
   },
   "services/authErrors.ts": {
@@ -1176,9 +1176,9 @@
     "semantic_hash": ""
   },
   "landing/serve.mjs": {
-    "mtime": 1797856989.7807608,
-    "seen": 1797857493.9895895,
-    "ast_hash": "b1c731b022d8d30149bfad336b28c6a1",
+    "mtime": 1798053126.4800298,
+    "seen": 1798565784.1706736,
+    "ast_hash": "6e27a80018e0bc0fd4540df4a41cfad2",
     "semantic_hash": ""
   },
   "scripts/build-test.mjs": {
@@ -1266,33 +1266,33 @@
     "semantic_hash": ""
   },
   "AMVERA_DEPLOY.md": {
-    "mtime": 1797600604.3040364,
-    "seen": 1797857493.989873,
-    "ast_hash": "b0f71bafb2a87f9b58b1850a1478ef42",
+    "mtime": 1798129033.9712465,
+    "seen": 1798565784.1709566,
+    "ast_hash": "2fdd56a4790c128662fd4a5c188f8526",
     "semantic_hash": ""
   },
   "RUN_ANDROID.md": {
-    "mtime": 1797600604.2940335,
-    "seen": 1797857493.9898868,
-    "ast_hash": "6cb951f604e9d7a178ea5567217949ff",
+    "mtime": 1798129019.9648774,
+    "seen": 1798565784.170967,
+    "ast_hash": "1469d2f3a85aab502233b751885a4c56",
     "semantic_hash": ""
   },
   "TEST_PLAN.md": {
-    "mtime": 1797600604.2950344,
-    "seen": 1797857493.9898908,
-    "ast_hash": "93017514081be16ac05728f117bf57f6",
+    "mtime": 1798129019.967878,
+    "seen": 1798565784.1709704,
+    "ast_hash": "3e1aeecbc245254164e0eb64cfbaaef2",
     "semantic_hash": ""
   },
   "landing/README.md": {
-    "mtime": 1797857001.279455,
-    "seen": 1797857493.9898973,
-    "ast_hash": "892d452d3a1a4c8f7a390a2b8fb37ccd",
+    "mtime": 1798129019.975173,
+    "seen": 1798565784.170982,
+    "ast_hash": "2291510307c46f02df9a03cd5defa61c",
     "semantic_hash": ""
   },
   "landing/index.html": {
-    "mtime": 1797853095.0598729,
-    "seen": 1797857493.989899,
-    "ast_hash": "2af1f8be00ab8cd9d85b40dccae23736",
+    "mtime": 1798129019.9718802,
+    "seen": 1798565784.1709847,
+    "ast_hash": "14129f4009081cc78ca0f2dd21bcad9c",
     "semantic_hash": ""
   },
   "docs/entry-aura-frames.png": {
@@ -1305,6 +1305,48 @@
     "mtime": 1796569197.009,
     "seen": 1797857493.9899313,
     "ast_hash": "19c640bca406a1411fdb4c7b2d6433e0",
+    "semantic_hash": ""
+  },
+  "data/oilEmotionalProfiles.test.ts": {
+    "mtime": 1798565295.2782102,
+    "seen": 1798565784.1706145,
+    "ast_hash": "ac50d71e2816cc033a94e70c6e1830b1",
+    "semantic_hash": ""
+  },
+  "data/oilEmotionalProfiles.ts": {
+    "mtime": 1798565280.0941226,
+    "seen": 1798565784.1706188,
+    "ast_hash": "6030a11127073b418a727726978a6123",
+    "semantic_hash": ""
+  },
+  "docs/oil-templates-draft.json": {
+    "mtime": 1798565275.8917463,
+    "seen": 1798565784.170643,
+    "ast_hash": "f3dcd0ca8cfcb80d85dc2b95c9f27c76",
+    "semantic_hash": ""
+  },
+  "landing/js/analytics.js": {
+    "mtime": 1798129019.975173,
+    "seen": 1798565784.1706648,
+    "ast_hash": "f3956c3ca4f2d4e63ca2927147ed10a7",
+    "semantic_hash": ""
+  },
+  "docs/MARKETING_PLAN.md": {
+    "mtime": 1798053149.6665227,
+    "seen": 1798565784.170974,
+    "ast_hash": "0b9b228655ee453aeb643f41b5bb051f",
+    "semantic_hash": ""
+  },
+  "docs/oil-templates-draft.md": {
+    "mtime": 1798565275.8963747,
+    "seen": 1798565784.1709764,
+    "ast_hash": "1b6b9cbfcca72bf7dbaeca302b75cee6",
+    "semantic_hash": ""
+  },
+  "landing/robots.txt": {
+    "mtime": 1798053103.2511048,
+    "seen": 1798565784.1709864,
+    "ast_hash": "9eee953633bb7dd98e460fd20beec458",
     "semantic_hash": ""
   }
 }

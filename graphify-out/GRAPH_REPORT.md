@@ -1,16 +1,16 @@
-# Graph Report - wellness  (2026-12-21)
+# Graph Report - wellness  (2026-12-29)
 
 ## Corpus Check
-- 180 files · ~151,375 words
+- 186 files · ~164,802 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 1072 nodes · 2618 edges · 62 communities (51 shown, 11 thin omitted)
+- 1154 nodes · 2704 edges · 66 communities (55 shown, 11 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 14 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `bc01384e`
+- Built from commit: `9495075d`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -23,7 +23,7 @@
 - WearableService
 - dependencies
 - «Внутренний Компас» — защита проекта перед экспертами
-- DashboardScreen.tsx
+- ProgressScreen.tsx
 - aromaRecommendationService.ts
 - compilerOptions
 - server.ts
@@ -32,27 +32,27 @@
 - Интеграция автообновлений Capgo (Capacitor Updater)
 - Как опубликовать приложение в Apple App Store
 - Как опубликовать приложение в RuStore
-- OperationType
+- Черновик шаблонов для 44 масел
 - BreathingCircle.tsx
 - capacitor.config.ts
 - CLAUDE.md
 - vite.config.ts
-- types.ts
+- compassService.ts
 - practices/index.ts
-- useAuth
+- AuthContext.tsx
 - firestoreService.ts
 - App.tsx
 - ProfileScreen.tsx
-- compassService.ts
+- CompassService
 - devBridgeOverride.ts
-- oilDatabase.ts
+- Продвижение «Внутреннего компаса»: аудит и план на 90 дней
 - scene.js
-- QuizResultScreen.tsx
+- types.ts
 - scripts
-- HistoryScreen.tsx
+- constants.ts
 - localRecommendation.ts
 - inference.ts
-- oilReasons.test.ts
+- oilDatabase.ts
 - sync-version.mjs
 - «Внутренний компас» — лендинг
 - Запуск и проверка приложения в Android Studio
@@ -74,20 +74,25 @@
 - vite
 - vitest
 - build-test.mjs
+- patternMemory.ts
+- DashboardScreen.tsx
+- useAuth
 
 ## God Nodes (most connected - your core abstractions)
 1. `useAuth()` - 49 edges
-2. `CompassService` - 43 edges
-3. `EmotionKey` - 41 edges
-4. `DailyRitual()` - 24 edges
-5. `EmotionalGraphEntry` - 24 edges
-6. `PlutchikVector` - 22 edges
-7. `startServer()` - 20 edges
-8. `devToolsEnabled()` - 20 edges
-9. `inferEmotionState()` - 20 edges
-10. `WearableService` - 19 edges
+2. `Черновик шаблонов для 44 масел` - 45 edges
+3. `CompassService` - 43 edges
+4. `EmotionKey` - 41 edges
+5. `DailyRitual()` - 25 edges
+6. `EmotionalGraphEntry` - 24 edges
+7. `PlutchikVector` - 22 edges
+8. `startServer()` - 21 edges
+9. `devToolsEnabled()` - 20 edges
+10. `inferEmotionState()` - 20 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `PatternCardProps` --references--> `TimeOfDayPattern`  [EXTRACTED]
+  components/PatternCard.tsx → services/recommendation/pattern.ts
 - `EmotionMeta` --references--> `EmotionKey`  [EXTRACTED]
   components/PlutchikWheel.tsx → types.ts
 - `HistoryScreen()` --calls--> `useAuth()`  [EXTRACTED]
@@ -96,17 +101,15 @@
   screens/DashboardScreen.tsx → context/CartContext.tsx
 - `OilSelection` --references--> `EmotionKey`  [EXTRACTED]
   server.ts → types.ts
-- `AromaRecommendation` --references--> `EmotionKey`  [EXTRACTED]
-  services/aromaRecommendationService.ts → types.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (62 total, 11 thin omitted)
+## Communities (66 total, 11 thin omitted)
 
 ### Community 0 - "DailyRitual.tsx"
-Cohesion: 0.08
-Nodes (41): DailyRitual(), findCrossedUnlock(), QUICK_OPTIONS, UNLOCK_FEATURE_LABELS, PracticePlayer(), PulseCheckIn(), findOilById(), resolveApiBaseUrl() (+33 more)
+Cohesion: 0.07
+Nodes (33): CheckInScreen, ResourcesScreen, BottomNavBar(), NavItemProps, DailyRitual(), findCrossedUnlock(), QUICK_OPTIONS, UNLOCK_FEATURE_LABELS (+25 more)
 
 ### Community 1 - "initBreathing"
 Cohesion: 0.14
@@ -121,8 +124,8 @@ Cohesion: 0.30
 Nodes (12): findScroller(), isAtTop(), PullToRefresh(), PullToRefreshProps, ENGAGE_AT, isRefreshTriggered(), MAX_PULL, PULL_RESISTANCE (+4 more)
 
 ### Community 4 - "shortlist.ts"
-Cohesion: 0.16
-Nodes (19): OnboardingResultScreen, OnboardingResultScreen(), dominantEmotionOf(), DEFAULT_CONFIG, RecommendationConfig, bannedOilIds(), EveningFeedbackEntry, now (+11 more)
+Cohesion: 0.15
+Nodes (19): chronotypeForHour(), DEFAULT_CONFIG, RecommendationConfig, bannedOilIds(), EveningFeedbackEntry, now, candidateShortlist(), CandidateShortlistInput (+11 more)
 
 ### Community 5 - "WearableService"
 Cohesion: 0.10
@@ -136,117 +139,117 @@ Nodes (41): @capacitor/android, @capacitor/app, @capacitor/browser, @capacitor/c
 Cohesion: 0.17
 Nodes (12): 0. Резюме (elevator pitch), 10. Качество и сопровождение, 11. Статус реализации (честная карта), 12. Честные ограничения (называем сами, до вопросов), 1. Проблема и решение, 2. Научно-методологическая база, 4. Путь пользователя по дням (временной UX, progressive disclosure), 6. Техническая архитектура (+4 more)
 
-### Community 8 - "DashboardScreen.tsx"
-Cohesion: 0.09
-Nodes (26): AdminCardsScreen, ProgressScreen, SymbolsDictionaryScreen, Disclosure(), DisclosureProps, EmotionSymbol(), EmotionSymbolProps, FeatureLock() (+18 more)
+### Community 8 - "ProgressScreen.tsx"
+Cohesion: 0.18
+Nodes (12): ProgressScreen, SymbolsDictionaryScreen, EmotionSymbol(), EmotionSymbolProps, FeatureLock(), FeatureLockProps, FEATURE_DAYS, FeatureKey (+4 more)
 
 ### Community 9 - "aromaRecommendationService.ts"
 Cohesion: 0.10
-Nodes (30): pad2(), TimeWheelPicker(), TimeWheelPickerProps, WheelColumnProps, WheelItem, OILS_CATALOG, NotificationsScreen(), RitualSetupScreen() (+22 more)
+Nodes (32): NotificationsScreen, RitualSetupScreen, pad2(), TimeWheelPicker(), TimeWheelPickerProps, WheelColumnProps, WheelItem, OILS_CATALOG (+24 more)
 
 ### Community 10 - "compilerOptions"
 Cohesion: 0.10
 Nodes (20): DOM, DOM.Iterable, ES2022, node, compilerOptions, allowImportingTsExtensions, allowJs, experimentalDecorators (+12 more)
 
 ### Community 11 - "server.ts"
-Cohesion: 0.21
-Nodes (16): defaultAromaReason(), defaultInsight(), defaultTomorrowTeaser(), ensureAdminAuth(), mintFirebaseCustomToken(), MODE_REASON, modeFor(), OilSelection (+8 more)
+Cohesion: 0.20
+Nodes (19): findOilByName(), defaultAromaReason(), defaultInsight(), defaultTomorrowTeaser(), ensureAdminAuth(), mintFirebaseCustomToken(), MODE_REASON, modeFor() (+11 more)
 
 ### Community 12 - "EntryBridgeScreen.tsx"
 Cohesion: 0.06
-Nodes (32): App(), EntryBridgeScreen, AuraBackdrop(), blobGradient(), readIsDark(), useIsDarkTheme(), root, rootElement (+24 more)
+Nodes (31): App(), EntryBridgeScreen, AuraBackdrop(), blobGradient(), readIsDark(), useIsDarkTheme(), root, rootElement (+23 more)
 
 ### Community 13 - "MyTrackerService"
-Cohesion: 0.20
-Nodes (4): LegalScreen, privacyPolicyText, termsOfServiceText, MyTrackerService
+Cohesion: 0.18
+Nodes (5): LegalScreen, privacyPolicyText, termsOfServiceText, MyTrackerService, Window
 
 ### Community 14 - "Интеграция автообновлений Capgo (Capacitor Updater)"
 Cohesion: 0.18
 Nodes (10): 1. Подготовка архива обновлений, 1. Подготовка и вход, 2. Вызов обновления из React, 2. Первая инициализация приложения в облаке, 3. Сборка и отправка обновления, Вариант 1: Использование облака Capgo (Рекомендуется), Вариант 2: Самостоятельный хостинг (Self-Hosting), Интеграция автообновлений Capgo (Capacitor Updater) (+2 more)
 
 ### Community 15 - "Как опубликовать приложение в Apple App Store"
-Cohesion: 0.29
+Cohesion: 0.25
 Nodes (7): Важные нюансы, Как опубликовать приложение в Apple App Store, Шаг 1: Подготовка, Шаг 2: Сборка проекта, Шаг 3: Настройка в Xcode, Шаг 4: Тестирование на iPhone, Шаг 5: Публикация в App Store
 
 ### Community 16 - "Как опубликовать приложение в RuStore"
 Cohesion: 0.29
 Nodes (6): Как опубликовать приложение в RuStore, Полезные советы, Шаг 1: Подготовка на компьютере, Шаг 2: Сборка приложения, Шаг 3: Создание APK/AAB файла, Шаг 4: Публикация в RuStore
 
-### Community 17 - "OperationType"
-Cohesion: 0.29
-Nodes (7): OperationType, CREATE, DELETE, GET, LIST, UPDATE, WRITE
+### Community 17 - "Черновик шаблонов для 44 масел"
+Cohesion: 0.04
+Nodes (45): Бергамот (`bergamot`), Бессмертник (`helichrysum`), Ветивер (`vetiver`), Гвоздика (`clove`), Герань (`geranium`), Грейпфрут (`grapefruit`), Дикий апельсин (`wild_orange`), Дип Блю (смесь) (`deep_blue`) (+37 more)
 
-### Community 25 - "types.ts"
-Cohesion: 0.06
-Nodes (60): QuizQuestionScreen, Phase, PracticePlayerProps, CARE_OPTIONS, PulseCheckInProps, PulseResult, QUICK_OPTIONS, QUIZ_QUESTIONS (+52 more)
+### Community 25 - "compassService.ts"
+Cohesion: 0.05
+Nodes (75): Phase, PracticePlayer(), PracticePlayerProps, CARE_OPTIONS, PulseCheckIn(), PulseCheckInProps, PulseResult, QUICK_OPTIONS (+67 more)
 
 ### Community 26 - "practices/index.ts"
 Cohesion: 0.15
 Nodes (30): BodyScanPractice(), zoneIndexFor(), ZONES, ExpressiveWritingPractice(), LOCAL_STARTERS, breathPhase(), buildPath(), FingerTracingPractice() (+22 more)
 
-### Community 27 - "useAuth"
-Cohesion: 0.09
-Nodes (31): AdminOilsScreen, AdminOrdersScreen, AdminScreen, SecurityScreen, VerifyEmailScreen, AuthContext, AuthContextType, AuthProvider() (+23 more)
+### Community 27 - "AuthContext.tsx"
+Cohesion: 0.10
+Nodes (24): AdminOilsScreen, AdminScreen, AuthContext, AuthContextType, AuthProvider(), app, auth, db (+16 more)
 
 ### Community 28 - "firestoreService.ts"
 Cohesion: 0.17
 Nodes (34): checkPlutchikProfile(), getEmotionalGraphEntries(), getEmotionalGraphEntry(), getEmotionHistory(), getLocalHistory(), getPlutchikProfile(), getStreakInfo(), graphKey() (+26 more)
 
 ### Community 29 - "App.tsx"
-Cohesion: 0.10
-Nodes (20): AppRoutes(), AppShell(), CabinetScreen, CartScreen, NotificationsScreen, PracticeScreen, ProfileGateState, QuizResultScreen (+12 more)
+Cohesion: 0.14
+Nodes (14): AppRoutes(), AppShell(), PracticeScreen, ProfileGateState, RequireNoOnboarding(), RequireOnboarding(), sleep(), usePlutchikProfileGate() (+6 more)
 
 ### Community 30 - "ProfileScreen.tsx"
 Cohesion: 0.28
 Nodes (7): ProfileScreen, Theme, ThemeContext, ThemeContextType, ThemeProvider(), useTheme(), ProfileScreen()
 
-### Community 31 - "compassService.ts"
-Cohesion: 0.06
-Nodes (38): formatTime(), PatternCard(), PatternCardProps, CompassService, DEFAULT_PLUTCHIK, defaultProfile(), defaultStreak(), buildDevEntryContext() (+30 more)
+### Community 31 - "CompassService"
+Cohesion: 0.09
+Nodes (14): CompassService, defaultProfile(), defaultStreak(), breathingPatternFor(), parseBreathPattern(), PATTERN_DEFAULT, PATTERN_STUCK, TimeOfDayPattern (+6 more)
 
 ### Community 32 - "devBridgeOverride.ts"
-Cohesion: 0.17
-Nodes (24): DevBridgeTester(), PATTERN_OPTIONS, SCENARIO_LABELS, UNLOCK_OPTIONS, DevDateTraveller(), shiftDays(), toDateStr(), StreakDayScroller() (+16 more)
+Cohesion: 0.16
+Nodes (25): DevBridgeTester(), PATTERN_OPTIONS, SCENARIO_LABELS, UNLOCK_OPTIONS, DevDateTraveller(), shiftDays(), toDateStr(), StreakDayScroller() (+17 more)
 
-### Community 33 - "oilDatabase.ts"
-Cohesion: 0.15
-Nodes (13): OIL_DATABASE, EXPECTED_BY_DYAD, dyadFor(), DYADS, isAdjacent(), LocalRecommendation, circle, crescent (+5 more)
+### Community 33 - "Продвижение «Внутреннего компаса»: аудит и план на 90 дней"
+Cohesion: 0.07
+Nodes (26): 10. Что можно внедрить в коде сразу, 11. Статус на 24.12.2026, 1. Коротко: что делать в первую очередь, 2. Позиционирование, 3. Аудит текущей воронки, 4. Метрики и события, 5.1. Продуктовый рост (делать в первую очередь), 5.2. Партнёры и B2B2C — недооценённый канал (+18 more)
 
 ### Community 34 - "scene.js"
 Cohesion: 0.18
 Nodes (13): clamp(), compile(), draw(), frame(), initCurrent(), lerp(), measure(), program() (+5 more)
 
-### Community 35 - "QuizResultScreen.tsx"
-Cohesion: 0.19
-Nodes (17): TELEGRAM_USERNAME, CartContext, CartContextType, useCart(), CabinetScreen(), CartScreen(), QuizResultScreen(), addUserOil() (+9 more)
+### Community 35 - "types.ts"
+Cohesion: 0.12
+Nodes (27): AdminOrdersScreen, CabinetScreen, CartScreen, QuizResultScreen, TELEGRAM_USERNAME, CartContext, CartContextType, CartProvider() (+19 more)
 
 ### Community 36 - "scripts"
 Cohesion: 0.11
 Nodes (18): scripts, android, android:prepare, android:prepare:test, android:run, build, build:test, check:devtools (+10 more)
 
-### Community 37 - "HistoryScreen.tsx"
-Cohesion: 0.14
-Nodes (10): CheckInScreen, HistoryScreen, ResourcesScreen, BottomNavBar(), NavItemProps, CRISIS_RESOURCES, CrisisResource, GROUNDING_EXERCISES (+2 more)
+### Community 37 - "constants.ts"
+Cohesion: 0.17
+Nodes (10): AdminCardsScreen, HistoryScreen, QuizQuestionScreen, EMOTIONS, QUIZ_QUESTIONS, HistoryScreen(), QuizQuestionScreen(), vectorFromAnswers() (+2 more)
 
 ### Community 38 - "localRecommendation.ts"
-Cohesion: 0.23
-Nodes (12): oilsForEmotion(), findOilByName(), DailyOilCandidate, DailyPickContext, pickDailyOil(), oils, buildFeedbackEntries(), buildLocalRecommendation() (+4 more)
+Cohesion: 0.27
+Nodes (9): DailyOilCandidate, DailyPickContext, pickDailyOil(), oils, buildLocalRecommendation(), INSIGHT_BY_EMOTION, oilIdOf(), pickContextFromHistory() (+1 more)
 
 ### Community 39 - "inference.ts"
-Cohesion: 0.32
-Nodes (11): bumpDominant(), bumpPair(), DEFAULT_PLUTCHIK, DOMINANT_BUMP, hasKeyword(), inferEmotionState(), isNegated(), KEYWORD_RULES (+3 more)
+Cohesion: 0.21
+Nodes (14): parseDyad(), dyadFor(), DYADS, isAdjacent(), DOMINANT_BUMP, hasKeyword(), inferEmotionState(), isNegated() (+6 more)
 
-### Community 40 - "oilReasons.test.ts"
-Cohesion: 0.27
-Nodes (7): EMOTION_OILS, EmotionOilBinding, primaryOilFor(), EMOTIONS, emotionalReasonFor(), OIL_EMOTIONAL_REASONS, EMOTIONS
+### Community 40 - "oilDatabase.ts"
+Cohesion: 0.18
+Nodes (12): EMOTION_OILS, EmotionOilBinding, oilsForEmotion(), primaryOilFor(), EMOTIONS, findOilById(), OIL_DATABASE, EXPECTED_BY_DYAD (+4 more)
 
 ### Community 41 - "sync-version.mjs"
 Cohesion: 0.18
 Nodes (9): args, changes, codeArg, dryRun, [, major, minor, patch], match, pkg, pkgPath (+1 more)
 
 ### Community 42 - "«Внутренний компас» — лендинг"
-Cohesion: 0.20
-Nodes (9): 3D-сцена, «Внутренний компас» — лендинг, Данные и ссылки, Деплой, Запуск, Интерактив, Структура, Что внутри (+1 more)
+Cohesion: 0.18
+Nodes (10): 3D-сцена, SEO, аналитика и индексация, «Внутренний компас» — лендинг, Данные и ссылки, Деплой, Запуск, Интерактив, Структура (+2 more)
 
 ### Community 43 - "Запуск и проверка приложения в Android Studio"
 Cohesion: 0.22
@@ -265,8 +268,8 @@ Cohesion: 0.25
 Nodes (7): 0. Перед началом, 1. Создать приложение, 2. Переменные окружения, 3. Сборка и запуск, 4. Проверка, 5. Если GitHub-интеграция недоступна, Передеплой на Amvera (после удаления приложения)
 
 ### Community 47 - "PlutchikVector"
-Cohesion: 0.29
-Nodes (7): EmotionMeta, EMOTIONS, PlutchikWheel(), PlutchikWheelProps, EMOTION_LABELS, LocalRecommendationInput, PlutchikVector
+Cohesion: 0.11
+Nodes (19): OnboardingResultScreen, EmotionMeta, EMOTIONS, PlutchikWheel(), PlutchikWheelProps, OnboardingResultScreen(), dominantEmotionOf(), EMOTION_KEYS (+11 more)
 
 ### Community 48 - "package.json"
 Cohesion: 0.25
@@ -296,25 +299,37 @@ Nodes (3): port, root, types
 Cohesion: 0.50
 Nodes (4): 5.1 «У меня нет масла», 5.2 «Красная зона» (кризис, self-harm), 5.3 Офлайн, 5. Критические микро-сценарии (краевые случаи)
 
+### Community 62 - "patternMemory.ts"
+Cohesion: 0.24
+Nodes (14): AppliedPattern, applyPattern(), dismissPattern(), getPatternMemory(), hasEveningHarderBias(), markPatternSeen(), PatternMemory, readLocal() (+6 more)
+
+### Community 63 - "DashboardScreen.tsx"
+Cohesion: 0.19
+Nodes (12): Disclosure(), DisclosureProps, METAPHORIC_CARDS, MetaphoricCard, getQuoteForDay(), getRandomQuote(), LOCAL_QUOTES, Quote (+4 more)
+
+### Community 64 - "useAuth"
+Cohesion: 0.26
+Nodes (9): SecurityScreen, VerifyEmailScreen, useAuth(), AdminOrdersScreen(), SecurityScreen(), SignInScreen(), VerifyEmailScreen(), AUTH_ERROR_MESSAGES (+1 more)
+
 ## Knowledge Gaps
-- **288 isolated node(s):** `ProfileGateState`, `config`, `AromaBreathingModalProps`, `Phase`, `NavItemProps` (+283 more)
+- **356 isolated node(s):** `ProfileGateState`, `config`, `AromaBreathingModalProps`, `Phase`, `NavItemProps` (+351 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **11 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `EmotionKey` connect `types.ts` to `DailyRitual.tsx`, `oilDatabase.ts`, `QuizResultScreen.tsx`, `shortlist.ts`, `localRecommendation.ts`, `inference.ts`, `oilReasons.test.ts`, `DashboardScreen.tsx`, `aromaRecommendationService.ts`, `server.ts`, `PlutchikVector`, `practices/index.ts`, `firestoreService.ts`, `compassService.ts`?**
-  _High betweenness centrality (0.031) - this node is a cross-community bridge._
-- **Why does `BottomNavBar()` connect `HistoryScreen.tsx` to `QuizResultScreen.tsx`, `shortlist.ts`, `WearableService`, `DashboardScreen.tsx`, `ProfileScreen.tsx`?**
-  _High betweenness centrality (0.019) - this node is a cross-community bridge._
+- **Why does `CompassService` connect `CompassService` to `DailyRitual.tsx`, `constants.ts`, `ProgressScreen.tsx`, `aromaRecommendationService.ts`, `EntryBridgeScreen.tsx`, `PlutchikVector`, `compassService.ts`, `App.tsx`, `DashboardScreen.tsx`?**
+  _High betweenness centrality (0.026) - this node is a cross-community bridge._
+- **Why does `EmotionKey` connect `compassService.ts` to `types.ts`, `shortlist.ts`, `constants.ts`, `localRecommendation.ts`, `inference.ts`, `oilDatabase.ts`, `ProgressScreen.tsx`, `aromaRecommendationService.ts`, `server.ts`, `PlutchikVector`, `practices/index.ts`, `firestoreService.ts`, `patternMemory.ts`, `CompassService`?**
+  _High betweenness centrality (0.024) - this node is a cross-community bridge._
+- **Why does `useAuth()` connect `useAuth` to `DailyRitual.tsx`, `types.ts`, `constants.ts`, `ProgressScreen.tsx`, `aromaRecommendationService.ts`, `EntryBridgeScreen.tsx`, `PlutchikVector`, `compassService.ts`, `AuthContext.tsx`, `App.tsx`, `ProfileScreen.tsx`, `DashboardScreen.tsx`?**
+  _High betweenness centrality (0.020) - this node is a cross-community bridge._
 - **What connects `ProfileGateState`, `config`, `AromaBreathingModalProps` to the rest of the system?**
-  _288 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _356 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `DailyRitual.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.08246753246753247 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.0660377358490566 - nodes in this community are weakly interconnected._
 - **Should `initBreathing` be split into smaller, more focused modules?**
   _Cohesion score 0.14285714285714285 - nodes in this community are weakly interconnected._
 - **Should `devDependencies` be split into smaller, more focused modules?**
   _Cohesion score 0.13333333333333333 - nodes in this community are weakly interconnected._
-- **Should `WearableService` be split into smaller, more focused modules?**
-  _Cohesion score 0.09523809523809523 - nodes in this community are weakly interconnected._
