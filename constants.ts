@@ -114,7 +114,7 @@ export const EMOTIONS: Record<EmotionKey, EmotionData> = {
     color: 'bg-red-500',
     oils: [
       { name: 'Пачули', description: 'Заземляет и балансирует эмоции.', icon: 'compost' },
-      { name: 'Римская ромашка', description: 'Успокаивает и помогает унять гнев.', icon: 'camera_iris' },
+      { name: 'Римская ромашка', description: 'Успокаивает и помогает унять гнев.', icon: 'local_florist' },
       { name: 'Иланг-иланг', description: 'Помогает освободиться от негативных эмоций.', icon: 'filter_vintage' },
     ],
     usage: [

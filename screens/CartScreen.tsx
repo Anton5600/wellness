@@ -180,7 +180,7 @@ const CartScreen: React.FC = () => {
                     }}
                     className="w-full bg-indigo-500 text-white font-bold py-4 rounded-xl text-md shadow-lg shadow-indigo-500/30 hover:bg-indigo-600 transition-colors flex items-center justify-center gap-2"
                   >
-                    <span className="material-symbols-outlined text-lg">discount</span>
+                    <span className="material-symbols-outlined text-lg">local_offer</span>
                     Заказ со скидкой 25% • {Math.round(totalAmount * 0.75)} ₽
                   </button>
                 </div>

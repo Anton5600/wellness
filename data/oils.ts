@@ -17,7 +17,7 @@ export const OILS_CATALOG: OilCatalogItem[] = [
   { id: 'eucalyptus', name: 'Эвкалипт', description: 'Способствует ясности ума.', icon: 'energy_savings_leaf', price: 1700 },
   { id: 'juniper_berry', name: 'Можжевельник', description: 'Действует как природное очищающее средство.', icon: 'local_florist', price: 2200 },
   { id: 'patchouli', name: 'Пачули', description: 'Заземляет и балансирует эмоции.', icon: 'compost', price: 3100 },
-  { id: 'roman_chamomile', name: 'Римская ромашка', description: 'Успокаивает и помогает унять гнев.', icon: 'camera_iris', price: 4500 },
+  { id: 'roman_chamomile', name: 'Римская ромашка', description: 'Успокаивает и помогает унять гнев.', icon: 'local_florist', price: 4500 },
   { id: 'clary_sage', name: 'Шалфей мускатный', description: 'Способствует расслаблению и равновесию.', icon: 'balance', price: 3800 },
   { id: 'geranium', name: 'Герань', description: 'Помогает сбалансировать эмоции и успокоить нервы.', icon: 'spa', price: 3400 },
 ];

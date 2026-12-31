@@ -236,7 +236,7 @@ export const OIL_DATABASE: OilEntry[] = [
     id: 'roman_chamomile',
     name: 'Римская ромашка',
     description: 'Успокаивает и помогает унять гнев.',
-    icon: 'camera_iris',
+    icon: 'local_florist',
     effects: [
       { emotion: 'anger', mode: 'calm' },
       { emotion: 'anger', mode: 'support' },
