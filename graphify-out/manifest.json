@@ -1164,9 +1164,9 @@
     "semantic_hash": ""
   },
   "landing/js/main.js": {
-    "mtime": 1797856971.3966641,
-    "seen": 1797857493.9895873,
-    "ast_hash": "5ec7c2f2a62cc214b4a8a162f80acb9d",
+    "mtime": 1798815379.716239,
+    "seen": 1798816193.7815435,
+    "ast_hash": "2191e2153c3f168424323a7025924c9d",
     "semantic_hash": ""
   },
   "landing/js/scene.js": {
@@ -1284,15 +1284,15 @@
     "semantic_hash": ""
   },
   "landing/README.md": {
-    "mtime": 1798129019.975173,
-    "seen": 1798565784.170982,
-    "ast_hash": "2291510307c46f02df9a03cd5defa61c",
+    "mtime": 1798816147.0882409,
+    "seen": 1798816193.7817805,
+    "ast_hash": "44b69e0e65664f4dda78de507106ebc2",
     "semantic_hash": ""
   },
   "landing/index.html": {
-    "mtime": 1798129019.9718802,
-    "seen": 1798565784.1709847,
-    "ast_hash": "14129f4009081cc78ca0f2dd21bcad9c",
+    "mtime": 1798815922.2142668,
+    "seen": 1798816193.781782,
+    "ast_hash": "121392dce6609e022e834360128d2c92",
     "semantic_hash": ""
   },
   "docs/entry-aura-frames.png": {
@@ -1347,6 +1347,12 @@
     "mtime": 1798053103.2511048,
     "seen": 1798565784.1709864,
     "ast_hash": "9eee953633bb7dd98e460fd20beec458",
+    "semantic_hash": ""
+  },
+  "docs/landing-carousel-preview.jpg": {
+    "mtime": 1798816069.797,
+    "seen": 1798816193.7818444,
+    "ast_hash": "dbd61f459c44ad39051f95afee722ebb",
     "semantic_hash": ""
   }
 }
