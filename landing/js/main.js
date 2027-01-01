@@ -543,6 +543,138 @@
   }
 
   /* ------------------------------------------------------------------ */
+  /* Карусель экранов дневника                                           */
+  /* ------------------------------------------------------------------ */
+
+  function initDiaryCarousel() {
+    var root = $('[data-diary-carousel]');
+    if (!root) return;
+
+    var track = $('[data-carousel-track]', root);
+    var slides = $$('[data-carousel-slide]', root);
+    var dots = $$('[data-carousel-dot]', root);
+    var prev = $('[data-carousel-prev]', root);
+    var next = $('[data-carousel-next]', root);
+    var status = $('[data-carousel-status]', root);
+    if (!track || !slides.length) return;
+
+    var activeIndex = 0;
+    slides.forEach(function (slide, index) {
+      if (slide.classList.contains('is-active')) activeIndex = index;
+    });
+
+    var scrollTicking = false;
+    var resizeTimer = null;
+
+    function slideTitle(index) {
+      var slide = slides[index];
+      if (!slide) return '';
+      var title = slide.getAttribute('data-carousel-title');
+      if (title) return title;
+      var label = $('.diary-slide__label strong', slide);
+      return label ? label.textContent.trim() : 'Экран ' + (index + 1);
+    }
+
+    function updateUi(index) {
+      activeIndex = (index + slides.length) % slides.length;
+      slides.forEach(function (slide, i) {
+        slide.classList.toggle('is-active', i === activeIndex);
+      });
+      dots.forEach(function (dot, i) {
+        var active = i === activeIndex;
+        dot.classList.toggle('is-active', active);
+        if (active) dot.setAttribute('aria-current', 'true');
+        else dot.removeAttribute('aria-current');
+      });
+      if (status) {
+        status.textContent = 'Экран ' + (activeIndex + 1) + ' из ' + slides.length + ': ' + slideTitle(activeIndex);
+      }
+    }
+
+    function centerSlide(index, behavior) {
+      var slide = slides[index];
+      if (!slide) return;
+      var trackRect = track.getBoundingClientRect();
+      var slideRect = slide.getBoundingClientRect();
+      var target = track.scrollLeft + (slideRect.left - trackRect.left) - (track.clientWidth - slideRect.width) / 2;
+      var max = Math.max(0, track.scrollWidth - track.clientWidth);
+      track.scrollTo({
+        left: Math.max(0, Math.min(max, target)),
+        behavior: behavior || (reduceMotion.matches ? 'auto' : 'smooth')
+      });
+    }
+
+    function goTo(index) {
+      var target = (index + slides.length) % slides.length;
+      updateUi(target);
+      centerSlide(target);
+    }
+
+    function nearestSlide() {
+      var trackRect = track.getBoundingClientRect();
+      var centerPoint = track.scrollLeft + track.clientWidth / 2;
+      var bestIndex = activeIndex;
+      var bestDistance = Infinity;
+      slides.forEach(function (slide, index) {
+        var rect = slide.getBoundingClientRect();
+        var slideCenter = track.scrollLeft + (rect.left - trackRect.left) + rect.width / 2;
+        var distance = Math.abs(slideCenter - centerPoint);
+        if (distance < bestDistance) {
+          bestDistance = distance;
+          bestIndex = index;
+        }
+      });
+      return bestIndex;
+    }
+
+    function onScroll() {
+      scrollTicking = false;
+      var nearest = nearestSlide();
+      if (nearest !== activeIndex) updateUi(nearest);
+    }
+
+    function requestScrollUpdate() {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        window.requestAnimationFrame(onScroll);
+      }
+    }
+
+    if (prev) prev.addEventListener('click', function () { goTo(activeIndex - 1); });
+    if (next) next.addEventListener('click', function () { goTo(activeIndex + 1); });
+
+    dots.forEach(function (dot) {
+      dot.addEventListener('click', function () {
+        var index = parseInt(dot.getAttribute('data-carousel-dot'), 10);
+        if (!isNaN(index)) goTo(index);
+      });
+    });
+
+    track.addEventListener('keydown', function (event) {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        goTo(activeIndex - 1);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        goTo(activeIndex + 1);
+      }
+    });
+
+    track.addEventListener('scroll', requestScrollUpdate, { passive: true });
+    window.addEventListener('resize', function () {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(function () {
+        centerSlide(activeIndex, 'auto');
+      }, 120);
+    });
+
+    updateUi(activeIndex);
+    window.requestAnimationFrame(function () {
+      centerSlide(activeIndex, 'auto');
+    });
+  }
+
+  /* ------------------------------------------------------------------ */
   /* Старт                                                               */
   /* ------------------------------------------------------------------ */
 
@@ -552,6 +684,7 @@
   initBreathing();
   initMenu();
   initScrollUI();
+  initDiaryCarousel();
 
   window.addEventListener('load', function () {
     if (scene && typeof scene.refresh === 'function') scene.refresh();

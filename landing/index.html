@@ -60,7 +60,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preload" href="assets/fonts/Montserrat-Light.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/fonts/Montserrat-Regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=20270101">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
 </head>
 <body>
@@ -82,6 +82,12 @@
     </symbol>
     <symbol id="icon-chevron-down" viewBox="0 0 24 24">
       <path d="m5 9 7 7 7-7"/>
+    </symbol>
+    <symbol id="icon-chevron-left" viewBox="0 0 24 24">
+      <path d="m15 5-7 7 7 7"/>
+    </symbol>
+    <symbol id="icon-chevron-right" viewBox="0 0 24 24">
+      <path d="m9 5 7 7-7 7"/>
     </symbol>
     <symbol id="icon-lock" viewBox="0 0 24 24">
       <rect x="5" y="10" width="14" height="10" rx="3"/>
@@ -290,54 +296,143 @@
         </div>
 
         <div class="ritual__visual reveal" style="--delay:.12s">
-          <div class="phone-stage">
+          <div class="phone-stage phone-stage--carousel">
             <div class="orb-target orb-target--phone" aria-hidden="true"></div>
             <div class="phone-stage__glow" aria-hidden="true"></div>
 
-            <div class="phone" aria-hidden="true">
-              <div class="phone__notch"></div>
-              <div class="phone__screen">
-                <div class="phone__status"><span>Сегодня</span><span>9:41</span></div>
-
-                <div class="phone__content">
-                  <p class="phone__hello">Добрый вечер</p>
-                  <h3 class="phone__question">Как вы себя чувствуете?</h3>
-
-                  <div class="phone__mood">
-                    <div class="mood-ring">
-                      <div class="mood-ring__inner">
-                        <span>сейчас</span>
-                        <strong>Спокойствие</strong>
-                      </div>
+            <div class="diary-carousel" data-diary-carousel>
+              <div
+                class="diary-carousel__track"
+                id="diaryCarouselTrack"
+                data-carousel-track
+                tabindex="0"
+                role="region"
+                aria-roledescription="карусель"
+                aria-label="Примеры экранов приложения"
+              >
+                <figure class="diary-slide is-active" data-carousel-slide data-carousel-title="Главная">
+                  <div class="diary-phone">
+                    <div class="diary-phone__screen">
+                      <img
+                        src="assets/screens/screen-home.webp"
+                        width="720"
+                        height="1502"
+                        alt="Главный экран приложения: рекомендация масла, колесо эмоций и напутствие"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      >
                     </div>
                   </div>
+                  <figcaption class="diary-slide__caption">
+                    <span class="diary-slide__index">01</span>
+                    <span class="diary-slide__label">
+                      <strong>Главная</strong>
+                      <span>Рекомендация и колесо эмоций</span>
+                    </span>
+                  </figcaption>
+                </figure>
 
-                  <div class="phone__tags">
-                    <span>сон 7 ч</span>
-                    <span>прогулка</span>
-                    <span>без спешки</span>
-                  </div>
-
-                  <div class="phone__ritual">
-                    <div>
-                      <span class="phone__ritual-label">Ритуал на сегодня</span>
-                      <strong>Дыхание 4–6</strong>
-                      <span class="phone__ritual-meta">2 минуты · перед сном</span>
+                <figure class="diary-slide" data-carousel-slide data-carousel-title="Вечерний чек-ин">
+                  <div class="diary-phone">
+                    <div class="diary-phone__screen">
+                      <img
+                        src="assets/screens/screen-evening.webp"
+                        width="720"
+                        height="1505"
+                        alt="Вечерний чек-ин: обратная связь о масле, карта дня и фраза дня"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      >
                     </div>
-                    <span class="phone__play"><svg class="icon" aria-hidden="true"><use href="#icon-play"></use></svg></span>
                   </div>
-                </div>
+                  <figcaption class="diary-slide__caption">
+                    <span class="diary-slide__index">02</span>
+                    <span class="diary-slide__label">
+                      <strong>Вечерний чек-ин</strong>
+                      <span>Обратная связь и карта дня</span>
+                    </span>
+                  </figcaption>
+                </figure>
 
-                <div class="phone__nav">
-                  <span></span><span class="is-active"></span><span></span><span></span>
-                </div>
+                <figure class="diary-slide" data-carousel-slide data-carousel-title="Динамика">
+                  <div class="diary-phone">
+                    <div class="diary-phone__screen">
+                      <img
+                        src="assets/screens/screen-dynamics.webp"
+                        width="720"
+                        height="1510"
+                        alt="Экран динамики: радар недели и календарь эмоций"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      >
+                    </div>
+                  </div>
+                  <figcaption class="diary-slide__caption">
+                    <span class="diary-slide__index">03</span>
+                    <span class="diary-slide__label">
+                      <strong>Динамика</strong>
+                      <span>Радар недели и календарь</span>
+                    </span>
+                  </figcaption>
+                </figure>
+
+                <figure class="diary-slide" data-carousel-slide data-carousel-title="Результат">
+                  <div class="diary-phone">
+                    <div class="diary-phone__screen">
+                      <img
+                        src="assets/screens/screen-result.webp"
+                        width="720"
+                        height="1547"
+                        alt="Экран результата состояния «Доверие» с описанием и рекомендациями масел"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      >
+                    </div>
+                  </div>
+                  <figcaption class="diary-slide__caption">
+                    <span class="diary-slide__index">04</span>
+                    <span class="diary-slide__label">
+                      <strong>Результат</strong>
+                      <span>Состояние и рекомендации</span>
+                    </span>
+                  </figcaption>
+                </figure>
               </div>
-            </div>
 
-            <span class="phone-badge phone-badge--top"><span class="phone-badge__dot"></span>2 минуты в день</span>
-            <span class="phone-badge phone-badge--bottom"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>чек-ин сохранён</span>
+              <div class="diary-carousel__controls">
+                <button
+                  class="diary-carousel__arrow"
+                  type="button"
+                  data-carousel-prev
+                  aria-label="Предыдущий экран"
+                  aria-controls="diaryCarouselTrack"
+                >
+                  <svg class="icon" aria-hidden="true"><use href="#icon-chevron-left"></use></svg>
+                </button>
+                <div class="diary-carousel__dots" role="group" aria-label="Выбор экрана">
+                  <button class="diary-carousel__dot is-active" type="button" data-carousel-dot="0" aria-label="Экран 1: Главная" aria-current="true"></button>
+                  <button class="diary-carousel__dot" type="button" data-carousel-dot="1" aria-label="Экран 2: Вечерний чек-ин"></button>
+                  <button class="diary-carousel__dot" type="button" data-carousel-dot="2" aria-label="Экран 3: Динамика"></button>
+                  <button class="diary-carousel__dot" type="button" data-carousel-dot="3" aria-label="Экран 4: Результат"></button>
+                </div>
+                <button
+                  class="diary-carousel__arrow"
+                  type="button"
+                  data-carousel-next
+                  aria-label="Следующий экран"
+                  aria-controls="diaryCarouselTrack"
+                >
+                  <svg class="icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg>
+                </button>
+              </div>
+              <p class="visually-hidden" aria-live="polite" data-carousel-status></p>
+            </div>
           </div>
-          <p class="phone-caption">пример экрана дневника</p>
+          <p class="phone-caption">реальные экраны приложения</p>
         </div>
       </div>
     </section>
@@ -559,6 +654,6 @@
   </noscript>
 
   <script src="js/scene.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=20270101"></script>
 </body>
 </html>
